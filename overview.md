@@ -6,13 +6,13 @@ A physics-honest digital twin of a warp-drive starship, a traversable wormhole p
 
 **100% non-fiction, stated plainly.** No props, no homage parts, no decoration: every mesh in the model is functional hardware whose spec card describes a real job. Every billed component has a mass, a power draw, a duty cycle, a failure mode and a buildability rating -- all derived, all selftest-enforced. Barriers are quantified engineering gaps (the Alcubierre bill is printed in joules next to the onboard supply and the 41-order shortfall is stated, not hidden), not fictional workarounds. The Field Car runs the same discipline at road scale: real hub motors, a real fusion cell, a real transition sequencer, and an arming setpoint that is engineering, not physics.
 
-This is the seventh refit pass. Passes 1-5 (WD-1m through WD-1m5 "Miniframe V") progressively shrank the ship to 0.4586x linear -- mass down 87%, cruise speed up from 0.562c to 0.857c against an unchanged 100 PW beam. Pass 6 (WD-1u2) upscaled every component ~2x linear back to near-full scale (0.9172x, 125,416 t). Pass 7 (WD-1u4) upscales ~2x again to 1.8344x the original WD-1: every hull, ring, coil, radiator and mount dimension is the pass-6 value x 2.0; every component count was re-derived from the doubled geometry (96 ring sectors/coils, 12 decks, 12 pylons, 60 radiator panels, 16 cryo units, 32 RCS pods, 8 antimatter traps, 96 Casimir cassettes, crew 24); every wall/shell/skin thickness scaled x2 once more for structural similarity; and the external beam tap was re-specified at 6.4 EW (x8) to carry the ~8.6x heavier hull. Dry mass: 1,081,381 t -- the million-tonne ship, fully specified part by part. See `Engineering notes` below.
+This is the seventh refit pass. Passes 1-5 (WD-1m through WD-1m5 "Miniframe V") progressively shrank the ship to 0.4586x linear -- mass down 87%, cruise speed up from 0.562c to 0.857c against an unchanged 100 PW beam. Pass 6 (WD-1u2) upscaled every component ~2x linear back to near-full scale (0.9172x, 125,416 t). Pass 7 (WD-1u4) upscales ~2x again to 1.8344x the original WD-1: every hull, ring, coil, radiator and mount dimension is the pass-6 value x 2.0; every component count was re-derived from the doubled geometry (96 ring sectors/coils, 12 decks, 12 pylons, 60 radiator panels, 16 cryo units, 32 RCS pods, 8 antimatter traps, 96 Casimir cassettes, crew 24); every wall/shell/skin thickness scaled x2 once more for structural similarity; and the external beam tap was re-specified at 6.4 EW (x8) to carry the ~8.6x heavier hull. Mass: 1,081,421 t -- the million-tonne ship, fully specified part by part across 20 billed mass lines (the refit's 17 plus the fuel load, fuel tank and comms dish the newer ledgers proved were being spent unbilled). See `Engineering notes` below.
 
 ## The ship
 
 | Parameter | Value |
 |-----------|-------|
-| Mass | 1.082 x 10^9 kg (1,081,381 tonnes) -- was 127,000 t (WD-1), 16,602 t at pass-5 minimum, 125,416 t at pass 6 |
+| Mass | 1.082 x 10^9 kg (1,081,421 tonnes, fueled) -- was 127,000 t (WD-1), 16,602 t at pass-5 minimum, 125,416 t at pass 6; +40 t since: the fuel load (30 t D-3He), its cryo tank (3.6 t) and the comm dish (6.3 t) are now BILLED mass lines, not free payloads |
 | Bubble radius | 183.44 m -- was 100 m WD-1, 45.86 m at passes 3-5, 91.72 m at pass 6 |
 | Wall thickness | 0.2 m -- unchanged (spacetime, not structure) |
 | Flat interior | 182.2 m |
@@ -41,7 +41,23 @@ The pass rescales every geometric `DIMS` entry by x2.0 again (`SCALE_S = 0.9172 
 
 **The one thing every pass deliberately did NOT do:** let the thermal barrier flip from FAIL to PASS at 2c. `--selftest` hard-asserts `T_at_2c > rad_limit_k` -- the model is built to keep demonstrating that superluminal flight cooks the radiators, not to quietly erase that finding. At this scale T(2c) = 1961 K vs a 1900 K limit -- still fails, by design, now needing +13.5% radiator area to clear.
 
-Every number here is re-verified by `--selftest` (417/417) after each change -- nothing was hand-typed to make the story work.
+Every number here is re-verified by `--selftest` (551/551) after each change -- nothing was hand-typed to make the story work.
+
+## The mission ledgers -- what the crossing actually costs
+
+Beyond the propulsion physics, the model now books the mission the way a real program review would -- every bill derived from the billed geometry, and every shortfall stated rather than hidden:
+
+| Ledger | The honest number |
+|--------|-------------------|
+| `ship_ism_dose_ledger` | Hull areal shield (derived) = **118.8 g/cm^2** -- attenuates 86% of the ISM proton flux, yet 0.5c still doses the crew lethally in ~38 s. A survivable crossing needs ~1,033 g/cm^2 (~10 m water). The deficit is priced, not smoothed. |
+| `gcr_dose_ledger` | Ambient galactic cosmic rays (the real 0.66 Sv/yr MSL/RAD figure) add **0.45 Sv** behind the billed hull over the crossing -- 9% of the 5-Sv limit, *additive* with the ISM dose, not folded into it. |
+| `crew_stores_ledger` | Billed 76.8 t of consumables buys **1,067 days** at ISS-class closed-loop rates -- the ~9-yr Proxima manifest is **160 t SHORT**; the ledger says so and names the fixes (gate resupply, deeper closed loop). |
+| `fuel_boiloff_ledger` | Tank surface derived from the 30-t fuel volume: passive MLI boil-off would vent **334% of the load** -- active zero-boil-off by the billed cryoplant is mandatory, exactly the depot conclusion. |
+| `ism_dust_ledger` | **5.4 x 10^8 grain strikes** on the bow face per crossing at ~1.4 kJ each; bulk erosion is Whipple-face negligible but every strike is a real kinetic event. |
+| `ship_downlink_ledger` | Talking home before the gate opens: X-band at 4.25 ly is **0.005 bps -- dead**; the same apertures at 1 um return 1.9e3 photons/s (kbps-class, DSOC practice). The carried mouth IS the comm plan. |
+| `nav_drift_ledger` | Unaided dead reckoning grows 15.7 km of sigma over the crossing; star fixes bound it to km-class. |
+
+All eight are selftest-pinned and fail-closed on hostile inputs.
 
 ## The six visualization modes
 
@@ -209,8 +225,9 @@ Quantum teleportation is real (Bennett 1993, Micius satellite 2017, 1400 km). It
 
 | Suite | Count | Result |
 |-------|-------|--------|
-| Self-test | 417/417 | ALL PHYSICS CHECKS PASS |
-| Portal/time-travel | 66/66 | 0 FAILURES |
+| Self-test | 551/551 | ALL CHECKS PASS (model + portal + field car + parts/dims glossaries + mission ledgers) |
+| Shared physics (stargate twin) | 569/569 | warp_physics.py byte-identical both sides |
+| Stargate fuzz harness | 11,832 inputs | 0 crashes (has caught real latent bugs) |
 | Honesty layer | 12/12 | HONEST -- nothing created from nothing |
 | Draw paths | 7/7 | ALL OK |
 | Info panel sections | 39 | 10 math/barrier proof sections + component-by-component breakdowns (15b/15c/15d) + Field Car 20b/20c |
@@ -223,8 +240,8 @@ Quantum teleportation is real (Bennett 1993, Micius satellite 2017, 1400 km). It
 
 | File | Purpose |
 |------|---------|
-| `Warpdrive.py` | The model (Python + Pygame, ~17,000 lines: ship + portal + time machine + the WD-88 Field Car) |
+| `Warpdrive.py` | The model (Python + Pygame, ~20,700 lines: ship + portal + time machine + the WD-88 Field Car) |
 | `README.md` | Full formulas, proofs, and computed values |
 | `overview.md` | This file -- what it is, what changed, why |
 | `howitworks.md` | Step-by-step walkthrough of the physics pipeline |
-| `Infornmational.md` | Everything documented, generated live by `_gen_info.py`: components, all 120 spec keys, derived quantities, barriers, feasibility, honesty checks, portals, time machines, state machines, controls, CLI, all functions/classes, mesh budget, self-test map, spec cards and the verbatim info panel |
+| `Infornmational.md` | Everything documented, generated live by `_gen_info.py`: components, all 133 spec keys, derived quantities, barriers, feasibility, honesty checks, portals, time machines, state machines, controls, CLI, all functions/classes, mesh budget, self-test map, spec cards and the verbatim info panel (~22,000 lines) |

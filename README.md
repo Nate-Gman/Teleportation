@@ -8,7 +8,7 @@ A physics-honest digital twin of a warp-drive starship, a traversable wormhole p
 
 ```
 python Warpdrive.py                  # interactive 3D viewer (needs pygame)
-python Warpdrive.py --selftest       # 417 physics checks
+python Warpdrive.py --selftest       # 551 checks
 python Warpdrive.py --spec           # component-by-component spec sheet
 python Warpdrive.py --send           # portal traversal: send things through
 python Warpdrive.py --portal         # wormhole construction report
@@ -259,7 +259,7 @@ And you would still arrive at light speed at best. [Self-test: PASS]
 
 ## Math proofs (every formula, verified)
 
-The UI info panel (press `I` in the visualizer) now contains 39 sections -- 10 proof sections with 47+ individual proofs, component-by-component breakdowns (15b/15c) generated live from the mass, buildability and operations ledgers, every DIMS/PLANT/DRIVE key with its source comment (15d), the full WarpCore/Voyage runtime state, envelope check, controls and CLI (15e), the complete model function registry (15f), and the Field Car sections 20b/20c (the car-scale system map and the full same-road-spot ephemeris with the frame-carrying heading solve). The same data plus the barrier table, feasibility scorecard, honesty-audit checks, portal constructions, time-machine constructions, traversal tests, clock ledger, fuel economy, the mesh budget, module tables, the self-test coverage map, every hover spec-card, and the complete info-panel text verbatim (all 39 sections, all proofs) is emitted to `Infornmational.md` via `python _gen_info.py`. Each proof states the formula, the computed value, and the self-test check that verifies it. The self-test has been expanded from 95 to 417 checks, including 34 numerical-stability edge-case tests, 13 amplification-mechanism tests (chained wormholes, nested wormholes, Tipler cylinder, Gott cosmic strings, Kerr CTC, max-displacement), 23 multi-jump ledger tests (cycle time, breakeven fixed point, backward/forward recurrences, ISM scoop flux, isotope yield, sustainability, fuel-out detection), 30 hostile-input regression tests (zero/negative walls and throats, out-of-domain separations and masses, signed-|beta| superluminal guards, direction validation, rate-diff and body-size clamping), 1 cross-integrator consistency test pinning the voyage boost lock to the `boost_profile` ceiling, 8 TEST-mode demo state-machine tests, and 30+ Field Car checks (exact 88 mph trigger, derived mass/power/ops ledgers, live thermal balance, injected fault fidelity, hostile speed/thermal/ephemeris inputs, pole and 32,000-year solves, lane-heading carry, and hostile build-detail factors).
+The UI info panel (press `I` in the visualizer) now contains 39 sections -- 10 proof sections with 47+ individual proofs, component-by-component breakdowns (15b/15c) generated live from the mass, buildability and operations ledgers, every DIMS/PLANT/DRIVE key with its source comment (15d), the full WarpCore/Voyage runtime state, envelope check, controls and CLI (15e), the complete model function registry (15f), and the Field Car sections 20b/20c (the car-scale system map and the full same-road-spot ephemeris with the frame-carrying heading solve). The same data plus the barrier table, feasibility scorecard, honesty-audit checks, portal constructions, time-machine constructions, traversal tests, clock ledger, fuel economy, the mesh budget, module tables, the self-test coverage map, every hover spec-card, and the complete info-panel text verbatim (all 39 sections, all proofs) is emitted to `Infornmational.md` via `python _gen_info.py`. Each proof states the formula, the computed value, and the self-test check that verifies it. The self-test has been expanded from 95 to 551 checks, including the parts book (20 billed mass lines + 5 portal parts + 18 car parts, each with material/purpose/ops), the 133-key DIMS glossary (zero unglossed is a failing check), and the eight mission ledgers (`ship_ism_dose_ledger`, `gcr_dose_ledger`, `crew_stores_ledger`, `fuel_boiloff_ledger`, `ism_dust_ledger`, `ship_downlink_ledger`, `nav_drift_ledger`), plus 34 numerical-stability edge-case tests, 13 amplification-mechanism tests (chained wormholes, nested wormholes, Tipler cylinder, Gott cosmic strings, Kerr CTC, max-displacement), 23 multi-jump ledger tests (cycle time, breakeven fixed point, backward/forward recurrences, ISM scoop flux, isotope yield, sustainability, fuel-out detection), 30 hostile-input regression tests (zero/negative walls and throats, out-of-domain separations and masses, signed-|beta| superluminal guards, direction validation, rate-diff and body-size clamping), 1 cross-integrator consistency test pinning the voyage boost lock to the `boost_profile` ceiling, 8 TEST-mode demo state-machine tests, and 30+ Field Car checks (exact 88 mph trigger, derived mass/power/ops ledgers, live thermal balance, injected fault fidelity, hostile speed/thermal/ephemeris inputs, pole and 32,000-year solves, lane-heading carry, and hostile build-detail factors).
 
 ## Hostile-input hardening (post-stress)
 
@@ -517,7 +517,7 @@ These proofs back the `--send` scenarios 7-9, which push the time-travel levers 
 These proofs show how the ship reaches beta = 0.855 (85.5% of lightspeed) -- not as a declared parameter, but as an emergent result of a race between two clocks. 7 proof blocks, 7 new self-test checks (162 -> 169).
 
 1. **The energy clock** (what the ship needs) KE = (gamma - 1) M c^2
-   - M = 1,081,381 t (derived from geometry x density, not declared)
+   - M = 1,081,421 t fueled (1,081,381 t refit dry mass + 30 t fuel load + 3.6 t fuel tank + 6.3 t comm dish -- billed after the mission-ledger audit proved they were being spent unbilled; all derived from geometry x density, not declared)
    - gamma = 1/sqrt(1-beta^2) -- diverges at beta=1 (infinite energy)
    - At beta=0.855: KE = 9.00 x 10^25 J = 90.0 YJ [PASS]
    - At beta=0.9: KE = 125.9 YJ (40% more for 5% more speed) [PASS]
@@ -695,7 +695,7 @@ m_component = surface_area x wall_thickness x density    (shells)
 m_component = volume x density                            (solids)
 ```
 
-**Total ship mass (WD-1u4, SCALE_S = 1.8344 overall):** 1.082 x 10^9 kg (1,081,381 tonnes) -- was 1.270 x 10^8 kg (126,986 t) at full WD-1 scale, 4.272 x 10^7 kg (42,719 t) after pass 1, 2.700 x 10^7 kg (27,003 t) after pass 2, 1.837 x 10^7 kg (18,374 t) after pass 3, 1.821 x 10^7 kg (18,215 t) after pass 4, 1.660 x 10^7 kg (16,602 t) after pass 5, 1.254 x 10^8 kg (125,416 t) after pass 6. Pass 7 upscaled every linear dimension ~2x again, with every component count re-derived from the doubled geometry (96 ring sectors/coils, 12 decks, 12 pylons, 60 radiator panels, 16 cryo units, 32 RCS pods, 8 antimatter traps, 96 Casimir cassettes) and every wall/shell/skin thickness scaled x2 once more for geometric similarity. [Self-test: PASS]
+**Total ship mass (WD-1u4 + post-refit billing):** 1.081 x 10^9 kg (1,081,421 tonnes fueled = 1,081,381 t refit mass + 30 t fuel load + 3.6 t tank + 6.3 t comm dish) -- was 1.270 x 10^8 kg (126,986 t) at full WD-1 scale, 4.272 x 10^7 kg (42,719 t) after pass 1, 2.700 x 10^7 kg (27,003 t) after pass 2, 1.837 x 10^7 kg (18,374 t) after pass 3, 1.821 x 10^7 kg (18,215 t) after pass 4, 1.660 x 10^7 kg (16,602 t) after pass 5, 1.254 x 10^8 kg (125,416 t) after pass 6. Pass 7 upscaled every linear dimension ~2x again, with every component count re-derived from the doubled geometry (96 ring sectors/coils, 12 decks, 12 pylons, 60 radiator panels, 16 cryo units, 32 RCS pods, 8 antimatter traps, 96 Casimir cassettes) and every wall/shell/skin thickness scaled x2 once more for geometric similarity. [Self-test: PASS]
 
 | Component | Mass (kg) | % | Formula |
 |-----------|-----------|---|---------|
@@ -988,9 +988,69 @@ time = bits / channel_bps = 7e29 / 1e12 = 7e17 s
 
 ---
 
+## Mission ledgers -- the crossing's real bills (section 19m)
+
+Beyond the drive physics, eight ledgers book the voyage the way a program review would. Every input is the *billed* geometry/mass, and every shortfall is printed, not smoothed.
+
+### 17. ISM crew dose vs the billed hull (`ship_ism_dose_ledger`)
+
+```
+areal shield rho_A = hull_mass_kg / projected_area_m2   -> 118.8 g/cm2 (86% attenuation)
+dose rate D(beta) ~ ISM proton flux at the swept density x surviving fraction
+lethal time = 6 Sv / D(beta)
+```
+- 0.5c: lethal in ~38 s. A survivable crossing wants ~1,033 g/cm2 (~10 m water) -- the ~8.7x hull deficit is stated as a deficit [Self-test: PASS]
+
+### 18. Ambient GCR dose (`gcr_dose_ledger`)
+
+```
+D_gcr = 0.66 Sv/yr (measured MSL/RAD cruise figure) x crossing years x hull attenuation
+```
+- 0.45 Sv over the crossing = 9% of the 5-Sv career limit -- *additive* with the ISM ledger, not folded into it [Self-test: PASS]
+
+### 19. Crew stores coverage (`crew_stores_ledger`)
+
+```
+days covered = stores_kg / (crew x 3 kg/crew-day ISS closed-loop)
+```
+- 76.8 t billed buys 1,067 d; the ~9-yr manifest is 160 t SHORT -- the ledger names the honest fixes (gate resupply, deeper closed loop) [Self-test: PASS]
+
+### 20. Cryo boil-off (`fuel_boiloff_ledger`)
+
+```
+tank area derived from billed fuel volume; MLI leak ~0.5 W/m2 -> 96 W into 30 t of LH2-class cryo
+passive boil-off = leak x hold time / latent heat  -> 334% of the load
+```
+- Insulation alone cannot hold cryogens for years; the billed active cryoplant (2.5 GW vs a 96 W leak) is mandatory -- the same conclusion every real depot study reaches [Self-test: PASS]
+
+### 21. ISM dust strikes (`ism_dust_ledger`)
+
+```
+strikes = grain column density (cm-2 x path) x bow face area   -> 5.4e8 per crossing
+energy/strike = 0.5 m_grain v^2 ~ 1.4 kJ at 0.5c
+```
+- Bulk erosion is Whipple-face negligible, but every strike is a real kinetic event [Self-test: PASS]
+
+### 22. Ship downlink, RF vs optical (`ship_downlink_ledger`)
+
+```
+RF:  prx = ptx + Gt + Gr - FSPL(4.25 ly, 8.4 GHz) -> 0.005 bps  -- DEAD
+OPT: photons/s = ptx eta (D_rx/lambda)^2 ... -> 1.9e3 ph/s (kbps class, DSOC practice)
+```
+- Verdict: the carried gate mouth is the comm plan; the radio is a beacon at best [Self-test: PASS]
+
+### 23. Navigation drift (`nav_drift_ledger`)
+
+```
+sigma_unaided ~ 0.5 a_gyro t^2 + v_star-tracker budget -> 15.7 km over the crossing
+```
+- Star fixes bound the drift to km-class; the ledger states both numbers [Self-test: PASS]
+
+---
+
 ## Test results
 
-### Self-test: 169 / 169 checks pass
+### Self-test: 551 / 551 checks pass
 
 ```
 python Warpdrive.py --selftest
@@ -1017,6 +1077,9 @@ Covers:
 - Formula-level proofs: every function verified against its closed-form expectation
 - Cross-formula consistency: density x volume = energy, tidal = profile at throat, E = mc^2, beta^2 scaling, 1/delta scaling, gamma = 1/sqrt(1-beta^2), QI derivation, mouth rate = grav x kinematic
 - Barrier engineering analysis: 8 barriers, each with exact value, threshold, gap, passability, and route assessment
+- Parts book: every billed mass line (20), portal part (5) and car part (18) carries material + purpose + ops + buildability -- an unspecified part is a failing check
+- DIMS glossary: all 133 DIMS/PLANT/DRIVE keys defined (units + purpose); an unglossed key is a failing check
+- Mission ledgers: ISM dose vs billed hull, GCR dose, crew-stores coverage, fuel boil-off, dust strikes, RF-vs-optical downlink, nav drift -- every shortfall reported, none smoothed
 
 ### Portal traversal tests: 66 / 66 pass
 
@@ -1238,7 +1301,7 @@ The speedometer reads PARKED / ROLLING / ROLLING--ARMING / FIELD TRANSITION / BU
 
 Plus the geometry audit pass: deck fittings ride a `deck_top(z)` helper derived from the loft stations (buried conduit, field drivers, service cap, He-3 filler, sloped louver bank, sail louvers on the chamfer faces, aft-facing RCS bells, magsail clear of the tail, seated charge port, flush headlamp doors, canted steering wheel, roof-mounted whip, elliptical shaping hoops that actually wrap the body sections).
 
-### Field Car self-test coverage (~30 of the 417 checks)
+### Field Car self-test coverage (~30 of the 551 checks)
 
 - Builds finite at every detail factor; the whole car fits inside its own 2.9 m shell; four hub drives stand at the corners
 - Trigger exactness: 87.9 mph held unfired, one-step crossing fires, real 39.33952 m/s

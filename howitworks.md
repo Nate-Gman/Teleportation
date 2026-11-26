@@ -4,7 +4,7 @@ A logical, step-by-step explanation of how the warp drive model works, from the 
 
 **A note on the model's discipline: it is 100% non-fiction.** Everything described below is a real, functionally-modelled system -- every part has a job, a mass, a power budget, a failure mode and a buildability rating that the selftest enforces. Where a concept exists only in published physics (negative energy, traversable wormholes, the time machine a wormhole becomes), the model says exactly that, computes the bill, and reports the quantified gap -- it never presents theory as built hardware and never dresses a decorative part up as a working one.
 
-This revision covers the seventh refit pass, WD-1u4. Passes 1-5 shrank the ship to 0.4586x linear (mass 127,000 t -> 16,602 t, cruise 0.562c -> 0.857c against a fixed 100 PW beam); pass 6 upscaled ~2x back to near-full scale (125,416 t); pass 7 upscales ~2x again to 1.8344x WD-1 (crew 24), re-specifying every part rather than merely multiplying: component counts were re-derived from the doubled geometry (96 ring sectors/coils, 12 decks, 12 pylons, 60 radiator panels, 16 cryo units, 32 RCS pods, 8 traps, 96 Casimir cassettes), every wall/shell/skin thickness scaled x2 again for geometric/structural similarity, the magsail loop doubled to 2,800 km to restore drag on the x8-heavier hull, and the external tap was re-specified at 6.4 EW. The mass landed at 1,081,381 t. Reactor/radiator/coil power are re-derived from physical scaling laws rather than hand-typed throughout. The physics and the barrier verdicts are unchanged (the thermal barrier is deliberately kept failing at 2c by `--selftest`); the numbers below are the current ship's.
+This revision covers the seventh refit pass, WD-1u4. Passes 1-5 shrank the ship to 0.4586x linear (mass 127,000 t -> 16,602 t, cruise 0.562c -> 0.857c against a fixed 100 PW beam); pass 6 upscaled ~2x back to near-full scale (125,416 t); pass 7 upscales ~2x again to 1.8344x WD-1 (crew 24), re-specifying every part rather than merely multiplying: component counts were re-derived from the doubled geometry (96 ring sectors/coils, 12 decks, 12 pylons, 60 radiator panels, 16 cryo units, 32 RCS pods, 8 traps, 96 Casimir cassettes), every wall/shell/skin thickness scaled x2 again for geometric/structural similarity, the magsail loop doubled to 2,800 km to restore drag on the x8-heavier hull, and the external tap was re-specified at 6.4 EW. The mass landed at 1,081,381 t at refit closeout; a later audit round billed the three lines the mission ledgers proved were being spent unbilled -- the 30 t D-3He fuel load, its 3.6 t cryo tank and the 6.3 t comm dish -- for a fueled 1,081,421 t across 20 mass lines. Reactor/radiator/coil power are re-derived from physical scaling laws rather than hand-typed throughout. The physics and the barrier verdicts are unchanged (the thermal barrier is deliberately kept failing at 2c by `--selftest`); the numbers below are the current ship's.
 
 ---
 
@@ -58,7 +58,7 @@ This is **negative** -- it requires exotic matter. That is the first and most fa
 
 ## 3. The hardware: what the ship actually looks like
 
-The major subsystems are explained below. For the complete bill of materials -- all 17 mass-budget lines plus the external infrastructure, each with spec, mass share, power draw, duty cycle, failure mode and buildability rating -- see `Infornmational.md` (generated from the same ledgers the model uses, via `python _gen_info.py`).
+The major subsystems are explained below. For the complete bill of materials -- all 20 mass-budget lines plus the external infrastructure, each with spec, mass share, power draw, duty cycle, failure mode and buildability rating -- see `Infornmational.md` (generated from the same ledgers the model uses, via `python _gen_info.py`).
 
 ### The warp ring (the drive)
 
@@ -185,6 +185,20 @@ The real plan is to use the magsail for the initial deceleration and the photon 
 At Proxima Centauri b, the ship drops the bubble. The accumulated ISM particles (4.25 x 10^26 protons, was 1.26 x 10^26 at full scale -- the 183.44 m bubble sweeps ~3.4x the full-scale cross-section) are released forward as a blast of about 8.0 PJ (was 2.37 PJ at full scale) -- roughly 1.9 megatons of TNT. This is a hazard for anything ahead of the ship, but it is a *floor* -- the true spectrum is worse.
 
 The crew arrive having aged about 6.0 years plus roughly 1.6 seconds of gravitational drift (from climbing out of Sol's well and descending into Proxima's, over a shorter crossing than the full-scale ship's 8.49 years). The ship's own gravity contributes about -4.4 x 10^-21 -- two orders of magnitude below the best clock ever built, and stronger than the full-scale ship's -9.43 x 10^-22.
+
+### The mission ledgers: what the crossing actually costs
+
+Alongside the propulsion phases, eight ledgers book the mission the way a program review would -- every input is the *billed* geometry or mass, and every shortfall is printed rather than smoothed (full proofs in `README.md` section 19m):
+
+- **Crew dose (`ship_ism_dose_ledger`):** the billed hull gives 118.8 g/cm^2 of areal shielding, attenuating 86% of the ISM proton flux -- and at 0.5c the crew dose is still lethal in ~38 s. A survivable crossing wants ~1,033 g/cm^2 (~10 m water); the ~8.7x hull deficit is stated as a deficit. This is the published "no-go" for unprotected >~0.3c flight, priced in ship mass.
+- **Ambient GCR (`gcr_dose_ledger`):** the measured 0.66 Sv/yr cruise figure adds ~0.45 Sv behind the hull over the crossing -- 9% of the career limit, *additive* with the ISM dose, not folded into it.
+- **Stores coverage (`crew_stores_ledger`):** the billed 76.8 t of consumables buys 1,067 days at ISS-class closed-loop rates -- the ~9-year manifest is 160 t SHORT. The ledger says so and names the honest fixes.
+- **Cryo truth (`fuel_boiloff_ledger`):** passive MLI on the derived tank area would vent 334% of the 30-t load -- the billed active cryoplant is mandatory, exactly the depot conclusion.
+- **Dust (`ism_dust_ledger`):** 5.4 x 10^8 grain strikes per crossing at ~1.4 kJ each; bulk erosion is Whipple-face negligible, every strike real.
+- **Comms (`ship_downlink_ledger`):** X-band at 4.25 ly is 0.005 bps -- dead; the same apertures at 1 um return ~1.9e3 photons/s (kbps-class). The carried gate mouth IS the comm plan.
+- **Nav (`nav_drift_ledger`):** unaided dead reckoning grows 15.7 km of sigma over the crossing; star fixes bound it to km-class.
+
+The fuel, tank and dish these ledgers spend are now billed mass lines -- the audit's rule is that anything spent must be paid for in the BOM.
 
 ### TEST mode: the mission flies itself
 
