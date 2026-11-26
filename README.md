@@ -8,7 +8,7 @@ A physics-honest digital twin of a warp-drive starship, a traversable wormhole p
 
 ```
 python Warpdrive.py                  # interactive 3D viewer (needs pygame)
-python Warpdrive.py --selftest       # 551 checks
+python Warpdrive.py --selftest       # 580 checks
 python Warpdrive.py --spec           # component-by-component spec sheet
 python Warpdrive.py --send           # portal traversal: send things through
 python Warpdrive.py --portal         # wormhole construction report
@@ -16,10 +16,16 @@ python Warpdrive.py --metric         # Alcubierre metric report
 python Warpdrive.py --dilation       # time dilation report
 python Warpdrive.py --feasibility    # feasibility scorecard
 python Warpdrive.py --voyage 0.5     # headless Sol -> Proxima flight
+python Warpdrive.py --flyby          # Sol flyby report (approach, slingshot, departure)
+python Warpdrive.py --ladder         # the amplification ladder: wormhole -> time machine -> CTC
+python Warpdrive.py --de440 PATH     # load a real JPL DE440 SPK kernel (upgrades the ephemeris)
+python Warpdrive.py --selftest-count # print the check count only
 python Warpdrive.py --all            # every report in order
 ```
 
 Headless mode works without pygame. All reports and self-tests run on pure Python + NumPy.
+
+`Warpdrive.py` is a **monolith**: every function it calls is implemented inside the file, so it runs identically with or without `warp_physics.py` on the path. The module's only role is the canonical reference -- `verify_sync` compares 17 shared functions between the two files and is the one check that skips when the module is absent (standalone selftest: 579/579; in-repo: 580/580). The DE440 upgrade needs no extra code: `--de440 PATH` feeds a real JPL SPK kernel (e.g. `de440.bsp`) to the inline NAIF DAF/SPK reader, swapping the first-order Kepler Earth for the actual ephemeris -- ~2 km position accuracy down to metre-class -- and `de440_unload()` restores the Kepler fallback.
 
 ## What this is
 
@@ -259,7 +265,7 @@ And you would still arrive at light speed at best. [Self-test: PASS]
 
 ## Math proofs (every formula, verified)
 
-The UI info panel (press `I` in the visualizer) now contains 39 sections -- 10 proof sections with 47+ individual proofs, component-by-component breakdowns (15b/15c) generated live from the mass, buildability and operations ledgers, every DIMS/PLANT/DRIVE key with its source comment (15d), the full WarpCore/Voyage runtime state, envelope check, controls and CLI (15e), the complete model function registry (15f), and the Field Car sections 20b/20c (the car-scale system map and the full same-road-spot ephemeris with the frame-carrying heading solve). The same data plus the barrier table, feasibility scorecard, honesty-audit checks, portal constructions, time-machine constructions, traversal tests, clock ledger, fuel economy, the mesh budget, module tables, the self-test coverage map, every hover spec-card, and the complete info-panel text verbatim (all 39 sections, all proofs) is emitted to `Infornmational.md` via `python _gen_info.py`. Each proof states the formula, the computed value, and the self-test check that verifies it. The self-test has been expanded from 95 to 551 checks, including the parts book (20 billed mass lines + 5 portal parts + 18 car parts, each with material/purpose/ops), the 133-key DIMS glossary (zero unglossed is a failing check), and the eight mission ledgers (`ship_ism_dose_ledger`, `gcr_dose_ledger`, `crew_stores_ledger`, `fuel_boiloff_ledger`, `ism_dust_ledger`, `ship_downlink_ledger`, `nav_drift_ledger`), plus 34 numerical-stability edge-case tests, 13 amplification-mechanism tests (chained wormholes, nested wormholes, Tipler cylinder, Gott cosmic strings, Kerr CTC, max-displacement), 23 multi-jump ledger tests (cycle time, breakeven fixed point, backward/forward recurrences, ISM scoop flux, isotope yield, sustainability, fuel-out detection), 30 hostile-input regression tests (zero/negative walls and throats, out-of-domain separations and masses, signed-|beta| superluminal guards, direction validation, rate-diff and body-size clamping), 1 cross-integrator consistency test pinning the voyage boost lock to the `boost_profile` ceiling, 8 TEST-mode demo state-machine tests, and 30+ Field Car checks (exact 88 mph trigger, derived mass/power/ops ledgers, live thermal balance, injected fault fidelity, hostile speed/thermal/ephemeris inputs, pole and 32,000-year solves, lane-heading carry, and hostile build-detail factors).
+The UI info panel (press `I` in the visualizer) now contains 39 sections -- 10 proof sections with 47+ individual proofs, component-by-component breakdowns (15b/15c) generated live from the mass, buildability and operations ledgers, every DIMS/PLANT/DRIVE key with its source comment (15d), the full WarpCore/Voyage runtime state, envelope check, controls and CLI (15e), the complete model function registry (15f), and the Field Car sections 20b/20c (the car-scale system map and the full same-road-spot ephemeris with the frame-carrying heading solve). The same data plus the barrier table, feasibility scorecard, honesty-audit checks, portal constructions, time-machine constructions, traversal tests, clock ledger, fuel economy, the mesh budget, module tables, the self-test coverage map, every hover spec-card, and the complete info-panel text verbatim (all 39 sections, all proofs) is emitted to `Infornmational.md` via `python _gen_info.py`. Each proof states the formula, the computed value, and the self-test check that verifies it. The self-test has been expanded from 95 to 580 checks, including the parts book (20 billed mass lines + 5 portal parts + 18 car parts, each with material/purpose/ops), the 133-key DIMS glossary (zero unglossed is a failing check), and the eight mission ledgers (`ship_ism_dose_ledger`, `gcr_dose_ledger`, `crew_stores_ledger`, `fuel_boiloff_ledger`, `ism_dust_ledger`, `ship_downlink_ledger`, `nav_drift_ledger`), plus 34 numerical-stability edge-case tests, 13 amplification-mechanism tests (chained wormholes, nested wormholes, Tipler cylinder, Gott cosmic strings, Kerr CTC, max-displacement), 23 multi-jump ledger tests (cycle time, breakeven fixed point, backward/forward recurrences, ISM scoop flux, isotope yield, sustainability, fuel-out detection), 30 hostile-input regression tests (zero/negative walls and throats, out-of-domain separations and masses, signed-|beta| superluminal guards, direction validation, rate-diff and body-size clamping), 1 cross-integrator consistency test pinning the voyage boost lock to the `boost_profile` ceiling, 8 TEST-mode demo state-machine tests, and 30+ Field Car checks (exact 88 mph trigger, derived mass/power/ops ledgers, live thermal balance, injected fault fidelity, hostile speed/thermal/ephemeris inputs, pole and 32,000-year solves, lane-heading carry, and hostile build-detail factors).
 
 ## Hostile-input hardening (post-stress)
 
@@ -1050,7 +1056,7 @@ sigma_unaided ~ 0.5 a_gyro t^2 + v_star-tracker budget -> 15.7 km over the cross
 
 ## Test results
 
-### Self-test: 551 / 551 checks pass
+### Self-test: 580 / 580 checks pass
 
 ```
 python Warpdrive.py --selftest
@@ -1260,7 +1266,7 @@ d_spin = S(t1)p - S(t0)p the sidereal leg (~4,000 km on that hop)
 
 **And the clock face.** `road_solar_hour()` tracks local mean solar time: the same pavement is a different time of day at t1 -- the panel prints it (e.g. 16.1h -> 7.1h across the default hop).
 
-**Honest limits, stated not hidden:** eccentricity carried to first order only (the missing e^2 term is ~2 km in position); lunar perturbation, nutation, polar motion and the equatorial bulge are neglected; radius is the 6,371 km mean. A production run would swap this for JPL DE440 -- the frame structure is the same, only the tables change.
+**Honest limits, stated not hidden:** eccentricity carried to first order only (the missing e^2 term is ~2 km in position); lunar perturbation, nutation, polar motion and the equatorial bulge are neglected; radius is the 6,371 km mean. The upgrade path is implemented: `python Warpdrive.py --de440 PATH` feeds a real JPL DE440 SPK kernel to the inline SPK reader -- the frame structure is the same, only the tables change.
 
 ### The TRANSIT panel -- a live preview, not a post-hoc report
 
@@ -1301,7 +1307,7 @@ The speedometer reads PARKED / ROLLING / ROLLING--ARMING / FIELD TRANSITION / BU
 
 Plus the geometry audit pass: deck fittings ride a `deck_top(z)` helper derived from the loft stations (buried conduit, field drivers, service cap, He-3 filler, sloped louver bank, sail louvers on the chamfer faces, aft-facing RCS bells, magsail clear of the tail, seated charge port, flush headlamp doors, canted steering wheel, roof-mounted whip, elliptical shaping hoops that actually wrap the body sections).
 
-### Field Car self-test coverage (~30 of the 551 checks)
+### Field Car self-test coverage (~30 of the 580 checks)
 
 - Builds finite at every detail factor; the whole car fits inside its own 2.9 m shell; four hub drives stand at the corners
 - Trigger exactness: 87.9 mph held unfired, one-step crossing fires, real 39.33952 m/s

@@ -41,7 +41,7 @@ The pass rescales every geometric `DIMS` entry by x2.0 again (`SCALE_S = 0.9172 
 
 **The one thing every pass deliberately did NOT do:** let the thermal barrier flip from FAIL to PASS at 2c. `--selftest` hard-asserts `T_at_2c > rad_limit_k` -- the model is built to keep demonstrating that superluminal flight cooks the radiators, not to quietly erase that finding. At this scale T(2c) = 1961 K vs a 1900 K limit -- still fails, by design, now needing +13.5% radiator area to clear.
 
-Every number here is re-verified by `--selftest` (551/551) after each change -- nothing was hand-typed to make the story work.
+Every number here is re-verified by `--selftest` (580/580) after each change -- nothing was hand-typed to make the story work.
 
 ## The mission ledgers -- what the crossing actually costs
 
@@ -102,7 +102,7 @@ hull -> stainless monocoque | ring + 96 coils -> beltline field conduit run | py
 
 ### The same-road-spot solve (the reason the ephemeris unit exists)
 
-The landing zone is fixed to **Earth**, not to space: between departure and arrival the same pavement rides Earth's orbit (~29.79 km/s) and sidereal spin (~0.385 km/s at the road's latitude) to a completely different inertial position. `car_transit()` solves both frames live -- first-order Kepler for heliocentric Earth (e = 0.0167 carried), sidereal rotation about a pole tilted 23.44 deg out of the ecliptic -- and stamps `dep`/`arr` on the same lat/lon/alt. The delta is split into the orbital leg (~2 AU on a half-year hop) and the spin leg (~4,000 km). **And heading:** S(t) rotates the whole local frame, so the lane's east vector lands as S(t1)*east -- the car arrives facing down the lane (45 deg of inertial lane rotation over a 3.7-day hop), not sideways. The TRANSIT panel previews the whole solve live before firing, with an ecliptic mini-map; under the nav fault it shows "EPHEMERIS LOST" instead of a frozen solve -- the one failure the whole machine exists to prevent. Stated limits: first-order e only (~2 km), no lunar perturbation/nutation/polar motion/bulge, mean 6,371 km radius -- a production run would swap in JPL DE440.
+The landing zone is fixed to **Earth**, not to space: between departure and arrival the same pavement rides Earth's orbit (~29.79 km/s) and sidereal spin (~0.385 km/s at the road's latitude) to a completely different inertial position. `car_transit()` solves both frames live -- first-order Kepler for heliocentric Earth (e = 0.0167 carried), sidereal rotation about a pole tilted 23.44 deg out of the ecliptic -- and stamps `dep`/`arr` on the same lat/lon/alt. The delta is split into the orbital leg (~2 AU on a half-year hop) and the spin leg (~4,000 km). **And heading:** S(t) rotates the whole local frame, so the lane's east vector lands as S(t1)*east -- the car arrives facing down the lane (45 deg of inertial lane rotation over a 3.7-day hop), not sideways. The TRANSIT panel previews the whole solve live before firing, with an ecliptic mini-map; under the nav fault it shows "EPHEMERIS LOST" instead of a frozen solve -- the one failure the whole machine exists to prevent. Stated limits: first-order e only (~2 km), no lunar perturbation/nutation/polar motion/bulge, mean 6,371 km radius -- the DE440 upgrade is implemented: `--de440 PATH` loads a real JPL SPK kernel through the inline DAF/SPK reader.
 
 ### Live faults and thermal honesty
 
@@ -225,8 +225,9 @@ Quantum teleportation is real (Bennett 1993, Micius satellite 2017, 1400 km). It
 
 | Suite | Count | Result |
 |-------|-------|--------|
-| Self-test | 551/551 | ALL CHECKS PASS (model + portal + field car + parts/dims glossaries + mission ledgers) |
-| Shared physics (stargate twin) | 569/569 | warp_physics.py byte-identical both sides |
+| Self-test | 580/580 | ALL CHECKS PASS (model + portal + field car + parts/dims glossaries + mission ledgers) |
+| Self-test, standalone | 579/579 | all checks pass with warp_physics.py unreachable -- only the sync check itself skips |
+| Shared physics (stargate twin) | 606/606 | warp_physics.py byte-identical both sides |
 | Stargate fuzz harness | 11,832 inputs | 0 crashes (has caught real latent bugs) |
 | Honesty layer | 12/12 | HONEST -- nothing created from nothing |
 | Draw paths | 7/7 | ALL OK |
@@ -240,8 +241,11 @@ Quantum teleportation is real (Bennett 1993, Micius satellite 2017, 1400 km). It
 
 | File | Purpose |
 |------|---------|
-| `Warpdrive.py` | The model (Python + Pygame, ~20,700 lines: ship + portal + time machine + the WD-88 Field Car) |
+| `Warpdrive.py` | The model (Python + Pygame, ~21,700 lines: ship + portal + time machine + the WD-88 Field Car). **Monolith**: every function implemented inline -- runs identically with or without `warp_physics.py` on the path |
+| `warp_physics.py` | Canonical physics reference (17 shared functions). Not a runtime dependency -- `verify_sync` cross-checks the monolith's inline copies against it, and is the only check that skips when it's absent |
 | `README.md` | Full formulas, proofs, and computed values |
 | `overview.md` | This file -- what it is, what changed, why |
 | `howitworks.md` | Step-by-step walkthrough of the physics pipeline |
-| `Infornmational.md` | Everything documented, generated live by `_gen_info.py`: components, all 133 spec keys, derived quantities, barriers, feasibility, honesty checks, portals, time machines, state machines, controls, CLI, all functions/classes, mesh budget, self-test map, spec cards and the verbatim info panel (~22,000 lines) |
+| `Infornmational.md` | Everything documented, generated live by `_gen_info.py`: components, all 133 spec keys, derived quantities, barriers, feasibility, honesty checks, portals, time machines, state machines, controls, CLI, all functions/classes, mesh budget, self-test map, spec cards and the verbatim info panel (~22,600 lines) |
+| `Stargate Program/` | The sister monolith (`stargate.py`, ~14,500 lines) -- same physics core, applied to a gate network |
+| `unified_viewer.py` | Menu launcher for both programs (not a dependency) |

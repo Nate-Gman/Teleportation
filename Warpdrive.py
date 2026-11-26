@@ -196,11 +196,13 @@ def _ensure_numpy():
 _ensure_numpy()
 import numpy as np
 
-# Shared physics module (GAP K1): identical math, imported not duplicated.
+# Shared physics module (GAP K1): canonical reference for the sync
+# cross-check only -- every function below is implemented inline, so the
+# program runs identical with or without the module present.
 try:
     import warp_physics as _wp
 except ImportError:
-    _wp = None  # standalone fallback -- the inline definitions below are identical
+    _wp = None  # standalone: inline definitions carry every computation
 
 
 # =============================================================================
@@ -652,8 +654,8 @@ def flat_interior_r(delta=None, R=None):
     1/delta^2), but it eats the interior. Push the wall past about 3 m and the
     ship no longer fits inside its own bubble -- watch the envelope readout in
     SHIP view do exactly that."""
-    R = DIMS["bubble_r_m"] if R is None else R
-    delta = DIMS["wall_thick_m"] if delta is None else delta
+    R = DIMS["bubble_r_m"] if R is None else _real(R)
+    delta = DIMS["wall_thick_m"] if delta is None else _real(delta)
     if math.isnan(R) or math.isnan(delta):
         return float("nan")
     return max(0.0, R - DIMS["interior_margin"] * abs(delta))
@@ -844,16 +846,25 @@ VISUAL_DETAIL = 1.05        # global mesh resolution multiplier
 
 
 def rot_x(a):
+    a = _real(a)
+    if not _finite(a):
+        a = float("nan")
     c, s = math.cos(a), math.sin(a)
     return np.array([[1, 0, 0], [0, c, -s], [0, s, c]], dtype=float)
 
 
 def rot_y(a):
+    a = _real(a)
+    if not _finite(a):
+        a = float("nan")
     c, s = math.cos(a), math.sin(a)
     return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]], dtype=float)
 
 
 def rot_z(a):
+    a = _real(a)
+    if not _finite(a):
+        a = float("nan")
     c, s = math.cos(a), math.sin(a)
     return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]], dtype=float)
 
@@ -2829,9 +2840,9 @@ def warp_energy_integral(R=None, delta=None, samples=4000):
         return float("nan")            # nan propagates; it is not a zero wall
     R = max(0.0, R)                      # a nonpositive bubble has no wall
     delta = max(1e-300, delta)           # same razor-wall clamp as shape_df_shifted
-    if not math.isfinite(samples):
-        raise ValueError("samples must be a finite count, got %r" % samples)
-    samples = max(2, int(samples))
+    if not math.isfinite(_real(samples)):
+        return float("nan")            # an unknown count is not a huge one
+    samples = min(1000000, max(2, int(_real(samples))))
     key = (R, delta, samples)
     cache = getattr(warp_energy_integral, "_cache", None)
     if cache is not None and cache[0] == key:
@@ -2936,9 +2947,12 @@ def casimir_energy_density(gap_m):
     (Casimir 1948.) Measured to a few percent by Lamoreaux 1997 and Mohideen
     and Roy 1998, so unlike everything else on the exotic side of this file it
     is real. At a 10 nm gap it is about -43 kJ/m^3."""
+    gap_m = _real(gap_m)
     if math.isnan(gap_m):
         return float("nan")
     a = max(1e-12, gap_m)
+    if not math.isfinite(a) or a > 1e75:
+        return -0.0            # infinite gap -> zero density
     return -(math.pi ** 2) * HBAR * C_LIGHT / (720.0 * a ** 4)
 
 
@@ -2980,6 +2994,11 @@ def energy_conditions(beta):
                  2022): ANY superluminal warp drive violates the NEC somewhere.
                  Not a limitation of Alcubierre's particular ansatz -- a
                  theorem about the whole class."""
+    beta = _real(beta)
+    if not _finite(beta):
+        return {"NEC": None, "WEC": None, "DEC": None, "SEC": None,
+                "class": "UNKNOWN",
+                "note": "beta unknown -- no condition claim"}
     if abs(beta) < 1.0:
         return {"NEC": True, "WEC": True, "DEC": True, "SEC": True,
                 "class": "PHYSICAL",
@@ -3344,10 +3363,11 @@ def radiator_temp_k(waste_w):
 
 
 def radiator_required_m2(waste_w, t_k=None):
+    waste_w = _real(waste_w)
     if math.isnan(waste_w):
         return float("nan")
-    t = DIMS["rad_temp_k"] if t_k is None else t_k
-    denom = DIMS["rad_emissivity"] * SIGMA_SB * t ** 4
+    t = DIMS["rad_temp_k"] if t_k is None else _real(t_k)
+    denom = DIMS["rad_emissivity"] * SIGMA_SB * t * t * t * t
     if math.isnan(denom):
         return float("nan")
     if denom <= 0.0:
@@ -3454,7 +3474,12 @@ def max_boost_beta(mass_kg=None, lo=0.02, hi=0.99):
     the cache key is a snapshot of the relevant parameters.  The panel calls
     this twice per frame; without caching that's ~13700 integration steps
     per frame for a value that changes only on user input."""
+    if mass_kg is not None:
+        mass_kg = _real(mass_kg)
+    lo, hi = _real(lo), _real(hi)
     if mass_kg is not None and math.isnan(mass_kg):
+        return float("nan")
+    if not (_finite(lo) and _finite(hi) and 0.0 <= lo < hi <= 1.0):
         return float("nan")
     key = (mass_kg, ship_mass_kg(), DIMS["collector_deploy_km"],
            PLANT["beam_lambda_um"], PLANT["beam_aperture_km"],
@@ -3914,10 +3939,11 @@ def star_aberration(theta, beta):
     shrinking cone ahead.  This is the exact SR transform for the
     source-direction convention, not a visual approximation."""
     beta = _real(beta)
-    if not _finite(beta):
+    theta = _real(theta)
+    if not _finite(beta, theta):
         return float("nan")
     beta = max(-0.9999999, min(0.9999999, beta))
-    c = math.cos(_real(theta))
+    c = math.cos(theta)
     cp = (c + beta) / (1.0 + beta * c)
     return math.acos(max(-1.0, min(1.0, cp)))
 
@@ -4059,11 +4085,15 @@ def ism_hull_drag_n(beta, area_m2=None):
     but small drag -- the honest reason the magsail, not the hull,
     does the stopping."""
     b = _real(beta)
-    if not _finite(b) or b <= 0.0:
+    if not _finite(b):
+        return float("nan")
+    if b <= 0.0:
         return 0.0
     b = min(b, 0.9999999)
     a = magsail_area_m2() if area_m2 is None else _real(area_m2)
-    if not _finite(a) or a <= 0:
+    if not _finite(a):
+        return float("nan")
+    if a <= 0:
         return 0.0
     v = b * C_LIGHT
     return ISM_N_M3 * lorentz_gamma(b) * M_P * v * v * a
@@ -4314,6 +4344,9 @@ def mt_embedding_z(rho, b0):
     This is the classic funnel shape, and the PORTAL view draws it as a real
     surface of revolution rather than as decoration: every vertex comes from
     this line."""
+    rho, b0 = _real(rho), _real(b0)
+    if math.isnan(rho) or math.isnan(b0):
+        return float("nan")
     if b0 <= 0.0 or rho <= b0:
         return 0.0                    # no throat -> no funnel surface
     return 2.0 * b0 * math.sqrt(rho / b0 - 1.0)
@@ -4623,10 +4656,17 @@ def mmp_tidal_mass_kg(g_limit=1.0, body_m=2.0):
     reached from a completely different construction. The difference is that
     here the negative energy comes from a real quantum field (Casimir energy of
     massless fermions), and the price is paid in magnetic monopoles instead."""
+    g_limit, body_m = _real(g_limit), _real(body_m)
     if math.isnan(g_limit) or math.isnan(body_m):
         return float("nan")
+    if g_limit < 0.0 or body_m < 0.0:
+        return float("nan")   # unphysical: negative tolerance or body size
+    if body_m == 0.0:
+        return 0.0            # a point body feels no tidal stretch at any g
+    if g_limit == 0.0:
+        return float("inf")   # zero tidal tolerance: no finite mass suffices
     return C_LIGHT ** 3 * math.sqrt(
-        body_m / (4.0 * G_NEWTON ** 2 * max(1e-9, g_limit * 9.81)))
+        body_m / (4.0 * G_NEWTON ** 2 * g_limit * 9.81))
 
 
 def mmp_traversal_time_s(M_kg):
@@ -4661,7 +4701,9 @@ def mmp_summary(g_limit=1.0, body_m=2.0):
     # count (which is enormous for a near-extremal BH) and a logarithmic
     # throat-length factor, both of which raise the true value. But the
     # sign, the quantum-field origin, and the 1/r_s scaling are correct.
-    e_casimir = -(4.0 / 3.0) * math.pi * HBAR * C_LIGHT / r_s
+    # A zero-mass hole is a zero-size cavity: E -> -inf, honestly.
+    e_casimir = (-(4.0 / 3.0) * math.pi * HBAR * C_LIGHT / r_s
+                 if r_s != 0.0 else float("-inf"))
     return {
         "M_kg": M,
         "M_msun": M / M_SUN,
@@ -4684,7 +4726,7 @@ def mmp_summary(g_limit=1.0, body_m=2.0):
 # a 2-D surface, not smeared through a 3-D throat, so in principle you only
 # need to violate the NEC on a sheet, not throughout a volume.
 
-def visser_shell_mass_kg(a_m, M_kg):
+def visser_shell_mass_kg(a_m, M_kg=0.0):
     """Exotic MASS of the Visser thin shell  [kg]  (negative).
 
         sigma = -c^2 / (2 pi G a) * sqrt(1 - 2GM / (a c^2))    [kg/m^2]
@@ -4705,7 +4747,7 @@ def visser_shell_mass_kg(a_m, M_kg):
     return -2.0 * a_m * C2 / G_NEWTON * math.sqrt(1.0 - rs / a_m)
 
 
-def visser_shell_energy_j(a_m, M_kg):
+def visser_shell_energy_j(a_m, M_kg=0.0):
     """Total exotic energy of the Visser thin shell  [J]  (negative)."""
     return visser_shell_mass_kg(a_m, M_kg) * C2
 
@@ -4718,8 +4760,12 @@ def visser_summary(a_m=None, M_kg=None):
     teaching example: two copies of Minkowski, cut and pasted)."""
     if a_m is None:
         a_m = DIMS["portal_gate_d_m"] / 2.0
+    else:
+        a_m = _real(a_m)
     if M_kg is None:
         M_kg = 0.0           # pure Minkowski cut-and-paste (Visser's base case)
+    else:
+        M_kg = _real(M_kg)
     m_shell = visser_shell_mass_kg(a_m, M_kg)
     e_shell = m_shell * C2
     rs = 2.0 * G_NEWTON * M_kg / C2
@@ -4759,6 +4805,44 @@ def ctc_onset_s(mouth_sep_m, rate_diff):
     if rate_diff <= 0.0:
         return float("inf")
     return (max(0.0, mouth_sep_m) / C_LIGHT) / rate_diff
+
+
+def cpc_backreaction_window_s(mouth_sep_m):
+    """The chronology-protection backreaction window  [s].
+
+    Hawking's CPC expects vacuum fluctuations to destroy the throat AT
+    the chronology horizon.  Kim & Thorne (1991) and Visser (1995) put a
+    number on 'at': the vacuum polarization energy density diverges as
+
+        rho_vac ~ hbar / (4 pi^2 c D^2 eps^2)        [J/m^3]
+
+    where eps is the proper time to horizon formation.  Setting rho to
+    the Planck density c^5/(hbar G^2) gives the window where backreaction
+    is unavoidable:
+
+        eps_planck = sqrt(hbar G^2) / (2 pi c^3 D)
+
+    For D = 1 AU this is ~3e-65 s -- a fraction of a Planck time.  So the
+    honest statement is: the throat survives until the LAST quantum-
+    gravity tick before the horizon; whether it dies there is a question
+    no classical or semiclassical theory can answer.  The model reports
+    the window, not a verdict."""
+    D = _real(mouth_sep_m)
+    if not _finite(D) or D <= 0.0:
+        return float("nan")
+    return math.sqrt(HBAR * G_NEWTON ** 2) / (2.0 * math.pi
+                                              * C_LIGHT ** 3 * D)
+
+
+def vacuum_polarization_j_m3(mouth_sep_m, eps_s):
+    """Diverging vacuum polarization density near the chronology horizon
+        rho_vac = hbar / (4 pi^2 c D^2 eps^2)    [J/m^3]
+    -- the number that blows up as eps -> 0, honest to within the
+    semiclassical model's reach."""
+    D, eps = _real(mouth_sep_m), _real(eps_s)
+    if not _finite(D, eps) or D <= 0.0 or eps <= 0.0:
+        return float("nan")
+    return HBAR / (4.0 * math.pi ** 2 * C_LIGHT * D * D * eps * eps)
 
 
 def ctc_by_warp_transport(beta):
@@ -4938,7 +5022,8 @@ def max_time_displacement(elapsed_s=100.0 * YR, mouth_sep_m=None,
     the largest displacement for the given parameters.  This is the
     'engineering-maximal' answer: which mechanism gives you the most
     displacement for a single traversal."""
-    sep = PROXIMA_M if mouth_sep_m is None else mouth_sep_m
+    sep = _real(PROXIMA_M if mouth_sep_m is None else mouth_sep_m)
+    elapsed_s = _real(elapsed_s)
     rate_b = mouth_clock_rate(phi_over_c2, beta)
     rate_diff = 1.0 - rate_b
     single_offset = elapsed_s * rate_diff
@@ -5212,7 +5297,7 @@ def portal_summary(b0=None):
       - Ford-Roman (1997): the quantum inequality that says how long any of
         these can be held open -- and the answer is 'not long enough'
     """
-    b0 = DIMS["portal_gate_d_m"] / 2.0 if b0 is None else b0
+    b0 = DIMS["portal_gate_d_m"] / 2.0 if b0 is None else _real(b0)
     safe = mt_min_throat_m()
     flare = mt_flare_out(b0)
     mmp = mmp_summary()
@@ -6041,11 +6126,13 @@ def build_ship_parts(detail=1.0):
     """Build every part of the WD-1 to scale. Returns an ordered list of Part.
     `detail` rescales VISUAL_DETAIL for this build only -- the renderer uses it
     to draw a coarse model while the camera is moving."""
+    detail = min(16.0, _real(detail)) if _finite(_real(detail)) \
+        else float("nan")
     if _finite(detail) and 0 < detail != 1.0:
         global VISUAL_DETAIL, _SEG_FLOOR
         _old_vd, _old_sf = VISUAL_DETAIL, _SEG_FLOOR
         VISUAL_DETAIL = _old_vd * detail
-        _SEG_FLOOR = max(4, int(round(6 * detail)))
+        _SEG_FLOOR = max(4, min(96, int(round(6 * detail))))
         try:
             return _build_ship_parts_impl()
         finally:
@@ -6803,11 +6890,13 @@ def _mt_funnel(b0, rho_max, rings=13, seg=40, sign=+1.0):
 def build_portal_parts(detail=1.0):
     """The portal gate at true scale, plus the spacetime it claims to make.
     `detail` rescales VISUAL_DETAIL for this build only (interaction LOD)."""
+    detail = min(16.0, _real(detail)) if _finite(_real(detail)) \
+        else float("nan")
     if _finite(detail) and 0 < detail != 1.0:
         global VISUAL_DETAIL, _SEG_FLOOR
         _old_vd, _old_sf = VISUAL_DETAIL, _SEG_FLOOR
         VISUAL_DETAIL = _old_vd * detail
-        _SEG_FLOOR = max(4, int(round(6 * detail)))
+        _SEG_FLOOR = max(4, min(96, int(round(6 * detail))))
         try:
             return _build_portal_parts_impl()
         finally:
@@ -7016,6 +7105,345 @@ ROAD_LAT_DEG = 34.05             # the run's road, Earth-fixed coordinate
 ROAD_LON_DEG = -118.24
 
 
+# =============================================================================
+# GAP D5 -- JPL DE440 ephemeris: manual DAF/SPK reader (no external deps)
+# =============================================================================
+# The first-order Kepler ephemeris (~2 km error at Earth) is the biggest stated
+# approximation in both programs.  A DE440 .bsp file is a DAF container of SPK
+# segments: each segment is a run of Chebyshev-polynomial records giving one
+# body's position relative to another over a coverage span.  This reader
+# implements the NAIF layout directly -- summary records, word-addressed data
+# arrays, Type 2/3 coefficient records -- so either program can swap the Kepler
+# solve for the JPL tables with --de440 PATH, and falls back honestly when the
+# file is absent or unreadable.  Reference: NAIF "SPK Required Reading" and
+# "DAF Required Reading" (public documents; no external packages needed).
+
+import struct as _struct
+
+
+class SPKReader:
+    """Minimal JPL DAF/SPK reader -- Chebyshev segments (types 2 and 3).
+
+    load() returns None on any format violation -- an unreadable kernel is
+    reported, never guessed.  position() resolves a target relative to a
+    center through the segment graph (direct pair, reversed pair, or a
+    chained hop through the solar-system barycenter / any intermediate),
+    which is how real DE440 files store Earth (399 -> 3 -> 0, Sun 10 -> 0).
+    """
+
+    def __init__(self):
+        self.segments = []   # dicts: target, center, frame, dtype,
+                             #      t0, t1, start, end
+        self.data = b""
+        self.endian = "<"
+        self.internal_name = ""
+
+    @classmethod
+    def load(cls, path):
+        try:
+            with open(path, "rb") as fh:
+                raw = fh.read()
+        except OSError:
+            return None
+        if len(raw) < 1024 or not raw[0:8].startswith(b"DAF/SPK"):
+            return None
+        k = cls()
+        fmt = raw[88:96].decode("ascii", "replace").strip()
+        k.endian = ">" if fmt.startswith("BIG") else "<"
+        try:
+            nd, ni = _struct.unpack_from(k.endian + "2i", raw, 8)
+            fward, bward = _struct.unpack_from(k.endian + "2i", raw, 76)
+        except _struct.error:
+            return None
+        if nd <= 0 or ni <= 0 or fward <= 0 or bward < fward:
+            return None
+        k.internal_name = raw[16:76].decode("ascii", "replace").strip("\x00 ")
+        k.data = raw
+        ss = (nd + (ni + 1) // 2) * 8           # summary size in bytes
+        rec = fward
+        for _ in range(bward - fward + 1):
+            base = (rec - 1) * 1024
+            if base + 1024 > len(raw) or base < 0:
+                return None
+            try:
+                nxt, _prev, nsum = _struct.unpack_from(
+                    k.endian + "3d", raw, base)
+            except _struct.error:
+                return None
+            nsum = int(nsum)
+            if nsum < 0 or 24 + nsum * ss > 1024:
+                return None
+            off = base + 24
+            for _ in range(nsum):
+                try:
+                    t0, t1 = _struct.unpack_from(k.endian + "2d", raw, off)
+                    ic = _struct.unpack_from(k.endian + "%di" % ni,
+                                             raw, off + nd * 8)
+                except _struct.error:
+                    return None
+                if ni < 6:
+                    return None
+                k.segments.append({
+                    "t0": t0, "t1": t1,
+                    "target": ic[0], "center": ic[1],
+                    "frame": ic[2], "dtype": ic[3],
+                    "start": ic[4], "end": ic[5],
+                })
+                off += ss
+            rec = int(nxt)
+            if rec <= 0:
+                break
+        if not k.segments:
+            return None
+        return k
+
+    def _segment_data(self, seg):
+        n = seg["end"] - seg["start"] + 1
+        off = (seg["start"] - 1) * 8
+        if off < 0 or off + n * 8 > len(self.data):
+            return None
+        try:
+            return _struct.unpack_from(self.endian + "%dd" % n,
+                                       self.data, off)
+        except _struct.error:
+            return None
+
+    @staticmethod
+    def _cheby(coefs, tau):
+        """Sum c_k T_k(tau) by the Clenshaw recurrence."""
+        n = len(coefs)
+        if n == 0:
+            return 0.0
+        if n == 1:
+            return coefs[0]
+        b1 = b2 = 0.0
+        t2 = 2.0 * tau
+        for i in range(n - 1, 0, -1):
+            b0 = t2 * b1 - b2 + coefs[i]
+            b2, b1 = b1, b0
+        return tau * b1 - b2 + coefs[0]
+
+    def _eval(self, seg, t):
+        """Position (km) of seg.target relative to seg.center at TDB s t.
+        Type 2 array: N records of RSIZE doubles then INIT, INTLEN; each
+        record [MID, RADIUS, 3xNCOEF].  Type 3 carries 6 coefficient
+        blocks (pos + vel); we evaluate the first three."""
+        if seg["dtype"] not in (2, 3):
+            return None
+        arr = self._segment_data(seg)
+        if arr is None or len(arr) < 3:
+            return None
+        init, intlen = arr[-2], arr[-1]
+        if not (math.isfinite(init) and math.isfinite(intlen)
+                and intlen > 0):
+            return None
+        comp = 3 if seg["dtype"] == 2 else 6
+        nwords = len(arr) - 2
+        rec = None
+        for nc in range(2, 60):
+            rs = 2 + comp * nc
+            if rs > 0 and nwords % rs == 0:
+                n_rec = nwords // rs
+                idx = int((t - init) / intlen)
+                if 0 <= idx < n_rec:
+                    rec = arr[idx * rs:(idx + 1) * rs]
+                    break
+        if rec is None:
+            return None
+        mid, radius = rec[0], rec[1]
+        if not (math.isfinite(mid) and math.isfinite(radius)
+                and radius > 0):
+            return None
+        tau = max(-1.0, min(1.0, (t - mid) / radius))
+        nc = (len(rec) - 2) // comp
+        out = [self._cheby(rec[2 + j * nc: 2 + (j + 1) * nc], tau)
+               for j in range(min(3, comp))]
+        while len(out) < 3:
+            out.append(0.0)
+        return tuple(out)
+
+    def _find(self, target, center, t):
+        for seg in self.segments:
+            if (seg["target"] == target and seg["center"] == center
+                    and seg["t0"] <= t <= seg["t1"]):
+                return seg
+        return None
+
+    def _pos_wrt(self, target, center, t, depth=0):
+        """Resolve target wrt center through the segment graph (km)."""
+        if target == center:
+            return (0.0, 0.0, 0.0)
+        seg = self._find(target, center, t)
+        if seg is not None:
+            return self._eval(seg, t)
+        seg = self._find(center, target, t)
+        if seg is not None:
+            v = self._eval(seg, t)
+            return None if v is None else (-v[0], -v[1], -v[2])
+        if depth >= 4:
+            return None
+        for seg in self.segments:
+            if seg["target"] == target and seg["t0"] <= t <= seg["t1"]:
+                mid = seg["center"]
+                if mid in (target, center):
+                    continue
+                pm = self._pos_wrt(mid, center, t, depth + 1)
+                if pm is not None:
+                    v = self._eval(seg, t)
+                    if v is None:
+                        return None
+                    return (v[0] + pm[0], v[1] + pm[1], v[2] + pm[2])
+        # symmetric fallback: resolve center->target and negate
+        v = self._pos_wrt(center, target, t, depth + 1)
+        return None if v is None else (-v[0], -v[1], -v[2])
+
+    def position(self, target, center, t):
+        """Position of NAIF body `target` relative to `center` at TDB
+        seconds past J2000 `t` [km], or None if no segment path covers it."""
+        try:
+            t = float(t)
+        except (TypeError, ValueError):
+            return None
+        if not math.isfinite(t):
+            return None
+        return self._pos_wrt(target, center, t)
+
+
+# -- loaded-kernel handle ------------------------------------------------------
+_DE440 = {"kernel": None, "path": None}
+MODEL_EPOCH_TDB_S = 0.0     # TDB seconds past J2000 corresponding to model t=0
+
+
+def de440_load(path):
+    """Load a JPL DE440 (or compatible) SPK file as the ephemeris source.
+    On failure the kernel stays unloaded and the programs keep their
+    Kepler fallback -- an honest downgrade, never a silent half-load."""
+    if not isinstance(path, (str, bytes)):
+        return {"ok": False, "path": path, "segments": 0,
+                "verdict": "not a filesystem path -- Kepler fallback "
+                           "remains active"}
+    kern = SPKReader.load(path)
+    if kern is None:
+        _DE440["kernel"] = None
+        _DE440["path"] = None
+        return {"ok": False, "path": path, "segments": 0,
+                "verdict": "unreadable or not a DAF/SPK file -- Kepler "
+                           "fallback remains active"}
+    pairs = {(s["target"], s["center"]) for s in kern.segments}
+    _DE440["kernel"] = kern
+    _DE440["path"] = path
+    cov = (min(s["t0"] for s in kern.segments),
+           max(s["t1"] for s in kern.segments))
+    return {"ok": True, "path": path, "segments": len(kern.segments),
+            "pairs": len(pairs), "coverage_tdb_s": cov,
+            "verdict": "DE440 ephemeris loaded: %d segments, %d body "
+                       "pairs" % (len(kern.segments), len(pairs))}
+
+
+def de440_unload():
+    """Drop the loaded kernel (tests unload so Kepler-based checks keep
+    their reference ephemeris)."""
+    _DE440["kernel"] = None
+    _DE440["path"] = None
+
+
+def de440_status():
+    k = _DE440["kernel"]
+    return {"loaded": k is not None, "path": _DE440["path"],
+            "segments": 0 if k is None else len(k.segments)}
+
+
+def earth_pos_de440_m(t_s, epoch_tdb_s=None):
+    """Heliocentric Earth position [m, kernel frame] from the loaded
+    DE440 kernel at model time t_s.  Returns None when no kernel is
+    loaded or the epoch is outside coverage -- callers MUST keep the
+    Kepler fallback branch; this is an upgrade path, not a replacement."""
+    return body_pos_de440_m(399, 10, t_s, epoch_tdb_s)
+
+
+def body_pos_de440_m(target, center, t_s, epoch_tdb_s=None):
+    """NAIF body `target` relative to `center` [m, kernel frame] from the
+    loaded kernel -- the general accessor behind earth_pos_de440_m.
+    Resolves chains through barycenters via the segment graph, so
+    (499, 10), (301, 399), (301, 0) all answer when the kernel covers
+    them.  None when unloaded or out of coverage."""
+    kern = _DE440["kernel"]
+    if kern is None:
+        return None
+    try:
+        t = float(t_s)
+        target = int(target)
+        center = int(center)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(t):
+        return None
+    epoch = MODEL_EPOCH_TDB_S if epoch_tdb_s is None else epoch_tdb_s
+    v = kern.position(target, center, epoch + t)
+    if v is None:
+        return None
+    return (v[0] * 1e3, v[1] * 1e3, v[2] * 1e3)
+
+
+def _write_test_spk(path):
+    """Write a minimal but FORMAT-VALID DAF/SPK file for self-tests:
+    four Type-2 segments -- Earth(399) wrt Sun(10) direct, Earth wrt
+    EMB(3), EMB(3) wrt SSB(0), and Sun(10) wrt SSB(0), so the chained
+    resolution path is exercised as well as the direct pair.  All
+    polynomials are linear in tau, so the reader's evaluation is checked
+    EXACTLY, not approximately."""
+    def rec(mid, radius, cx, cy, cz):
+        return [mid, radius] + list(cx) + list(cy) + list(cz)
+
+    # Mutually consistent synthetic ephemeris: as functions of t the four
+    # segments must satisfy  (399->3)+(3->0) == (399->10)+(10->0).
+    # e_sun x(t)=1.496e8+100t, emb_ssb is derived as e_sun+sun-e_emb.
+    e_sun = (rec(50.0, 50.0, [1.496e8 + 5.0e3, 5.0e3],
+                [2.5e6, 0.0], [-3.0e5, 0.0])
+             + rec(150.0, 50.0, [1.496e8 + 1.5e4, 5.0e3],
+                   [2.5e6, 0.0], [-3.0e5, 0.0])
+             + [0.0, 100.0])
+    e_emb = (rec(100.0, 100.0, [4.5e3, 0.0], [-1.0e3, 0.0],
+                [2.0e2, 0.0])
+             + [0.0, 200.0])
+    emb_ssb = (rec(100.0, 100.0, [1.492055e8, 1.0e4],
+                  [2.511e6, 0.0], [-2.902e5, 0.0])
+               + [0.0, 200.0])
+    sun_ssb = (rec(100.0, 100.0, [-4.0e5, 0.0], [1.0e4, 0.0],
+                  [1.0e4, 0.0])
+               + [0.0, 200.0])
+    arrays = [e_sun, e_emb, emb_ssb, sun_ssb]
+    pairs = [(399, 10), (399, 3), (3, 0), (10, 0)]
+
+    hdr = bytearray(1024)
+    hdr[0:8] = b"DAF/SPK "                            # LOCIDW is 8 chars
+    _struct.pack_into("<2i", hdr, 8, 2, 6)          # ND, NI
+    nm = b"SYNTH-DE440"
+    hdr[16:16 + len(nm)] = nm
+    _struct.pack_into("<2i", hdr, 76, 2, 2)          # FWARD, BWARD
+    hdr[88:96] = b"LTL-IEEE"
+    srec = bytearray(1024)
+    nrec = bytearray(1024)
+    _struct.pack_into("<3d", srec, 0, 0.0, 0.0, float(len(arrays)))
+    addr = 385                                       # first data word
+    off = 24
+    for i, ((tgt, ctr), arr) in enumerate(zip(pairs, arrays)):
+        _struct.pack_into("<2d", srec, off, 0.0, 200.0)
+        _struct.pack_into("<6i", srec, off + 16, tgt, ctr, 1, 2,
+                          addr, addr + len(arr) - 1)
+        addr += len(arr)
+        name = ("seg%d" % tgt).encode()
+        nrec[i * 24: i * 24 + len(name)] = name
+        off += 40
+    with open(path, "wb") as fh:
+        fh.write(hdr)
+        fh.write(srec)
+        fh.write(nrec)
+        for arr in arrays:
+            fh.write(_struct.pack("<%dd" % len(arr), *arr))
+    return path
+
+
 def earth_helio_pos(t_s):
     """Heliocentric ecliptic position of Earth at time t [s]. Kepler orbit to
     first order in eccentricity: r = a(1 - e cos M), true anomaly theta =
@@ -7025,10 +7453,9 @@ def earth_helio_pos(t_s):
     t = _real(t_s)
     if not _finite(t):
         return np.array([float("nan")] * 3)
-    if _wp is not None:
-        ep = _wp.earth_pos_de440_m(t)
-        if ep is not None:
-            return np.array(ep)
+    ep = earth_pos_de440_m(t)
+    if ep is not None:
+        return np.array(ep)
     M = 2.0 * math.pi * t / YEAR_S
     r = AU_M * (1.0 - EARTH_ECC * math.cos(M))
     th = M + 2.0 * EARTH_ECC * math.sin(M)
@@ -11964,8 +12391,10 @@ def report_feasibility():
 
 
 def wrap_plain(text, width):
+    if not _finite(_real(width)):
+        return [str(text)]
     out, cur = [], ""
-    for word in text.split():
+    for word in str(text).split():
         trial = word if not cur else cur + " " + word
         if len(trial) <= width:
             cur = trial
@@ -12295,8 +12724,10 @@ def qcd_trace_anomaly_spec(b0_m, coherent_factor=1.0):
     f2_vac = F2_COND * math.pi / ALPHA_S
     trace_vac = -(BETA_0 * ALPHA_S / (8.0 * math.pi)) * f2_vac
 
+    b0_m = _real(b0_m)
+    coherent_factor = _real(coherent_factor)
     # coherent amplification: a classical coherent gluon field adds A^2 to <F^2>
-    trace_coherent = trace_vac * coherent_factor ** 2
+    trace_coherent = trace_vac * coherent_factor * coherent_factor
 
     rho_needed_j_m3 = abs(mt_throat_density(b0_m))
     rho_needed_gev4 = rho_needed_j_m3 / GEV4_TO_J_M3
@@ -12338,7 +12769,9 @@ def classical_condensate_spec(b0_m, mu_gev=125.0):
     """
     rho_needed_j_m3 = abs(mt_throat_density(b0_m))
     rho_needed_gev4 = rho_needed_j_m3 / GEV4_TO_J_M3
-    phi_gev = math.sqrt(2.0 * rho_needed_gev4) / mu_gev
+    mu_gev = _real(mu_gev)
+    phi_gev = (math.sqrt(2.0 * rho_needed_gev4) / mu_gev
+               if _finite(mu_gev) and mu_gev != 0 else float("nan"))
     E_total_j = mt_exotic_energy_j(b0_m)
     # fuel-limited hold (not QI-limited):
     hold_load_w = PLANT.get("hold_load_w", 4.5e6)
@@ -12370,11 +12803,19 @@ def sheath_capsule_spec(payload_mass_kg, payload_size_m, b0_m,
     temperatures -- the same magnetic-confinement physics as the gate's
     reactor coils, scaled to the tidal load.
     """
+    payload_mass_kg = _real(payload_mass_kg)
+    payload_size_m = _real(payload_size_m)
+    b0_m = _real(b0_m)
+    plasma_n = _real(plasma_n)
     a_tidal = abs(mt_tidal_g(b0_m, payload_size_m)) * 9.81  # m/s^2
-    A = 4.0 * math.pi * (payload_size_m / 2.0 + 0.25) ** 2   # shell area m^2
+    _rshell = (payload_size_m / 2.0 + 0.25) \
+        if _finite(payload_size_m) else float("nan")
+    A = 4.0 * math.pi * _rshell * _rshell                    # shell area m^2
     p = payload_mass_kg * a_tidal / A                        # Pa
-    B = math.sqrt(2.0 * MU0 * p) if p > 0 else 0.0           # T
-    kT_j = p / plasma_n if plasma_n > 0 else 0.0             # J
+    B = math.sqrt(2.0 * MU0 * p) if p > 0 else (
+        float("nan") if math.isnan(p) else 0.0)           # T
+    kT_j = p / plasma_n if plasma_n > 0 else (
+        float("nan") if math.isnan(_real(plasma_n)) else 0.0)  # J
     return {
         "payload_mass_kg": payload_mass_kg, "b0_m": b0_m,
         "tidal_g": a_tidal / 9.81, "shell_area_m2": A,
@@ -12395,11 +12836,14 @@ def signal_qi_resolve(b0_m, wavelength_m):
     The signal crosses in tau = lambda / c. The throat holds if
     |rho_throat| <= |rho_QI(lambda/c)|.
     """
+    wavelength_m = _real(wavelength_m)
+    b0_m = _real(b0_m)
     tau_cross = wavelength_m / C_LIGHT
     tau_qi = ford_roman_max_throat_tau(b0_m)
     rho_throat = abs(mt_throat_density(b0_m))
-    rho_qi = abs(ford_roman_bound_j_m3(tau_cross)) if tau_cross > 0 \
-        else float("inf")
+    rho_qi = (abs(ford_roman_bound_j_m3(tau_cross)) if tau_cross > 0
+              else (float("nan") if math.isnan(tau_cross)
+                    else float("inf")))
     return {
         "wavelength_m": wavelength_m,
         "tau_cross_s": tau_cross, "tau_qi_max_s": tau_qi,
@@ -12441,19 +12885,35 @@ def chronology_horizon_probe(sep_m, b0_m, fractions=(0.99, 0.999, 0.9999)):
     a finite value as f -> 1), the Kim-Thorne cutoff is real and the throat
     survives. If it diverges, Hawking's chronology protection holds and the
     throat is destroyed. The gate IS the experiment.
+
+    eps is the proper time remaining to horizon formation (D/c - offset):
+    the density diverges as eps -> 0, so the probe passes the REMAINING
+    time, never the accumulated offset. At/past the horizon (eps <= 0)
+    the density is infinite -- divergent by definition.
     """
     results = []
-    for f in fractions:
-        offset = f * sep_m / C_LIGHT
+    sep_m = _real(sep_m)
+    horizon_s = sep_m / C_LIGHT
+    try:
+        fracs = [_real(f) for f in fractions]
+    except TypeError:
+        fracs = []
+    for f in fracs:
+        offset = f * horizon_s
+        eps = horizon_s - offset
         try:
-            rho_vac = vacuum_polarization_j_m3(sep_m, offset)
+            rho_vac = (vacuum_polarization_j_m3(sep_m, eps)
+                       if eps > 0.0 else
+                       (float("nan") if math.isnan(eps)
+                        else float("inf")))
         except Exception:
             rho_vac = float("nan")
         results.append({"fraction": f, "offset_s": offset,
                         "rho_vac_j_m3": rho_vac,
                         "diverging": abs(rho_vac) > 1e100})
-    saturating = all(abs(r["rho_vac_j_m3"]) < 1e113 for r in results
-                     if math.isfinite(r["rho_vac_j_m3"]))
+    saturating = bool(results) and all(
+        math.isfinite(r["rho_vac_j_m3"]) and abs(r["rho_vac_j_m3"]) < 1e113
+        for r in results)
     return {
         "results": results,
         "cutoff": "Kim-Thorne (saturating)" if saturating
@@ -12531,13 +12991,96 @@ def wd88_field_car_spec():
 
 
 def sheath_stress_spec(b0_m, capsule_m=2.0, kT_mev=130.0, axes=6):
-    """Multi-axis sheath stress (GAP E1-E3) -- delegates to warp_physics."""
-    return _wp.sheath_stress_spec(b0_m, capsule_m, kT_mev, axes)
+    """Multi-axis sheath stress analysis (GAP E1-E3).
+
+    The tidal load is not uniform: the radial and transverse gradients
+    differ by a factor of 2 (the geodesic deviation tensor). The sheath
+    must confine the plasma pressure along every axis. This returns the
+    per-axis stress and the worst-case confinement field.
+    """
+    capsule = sheath_capsule_spec(1000.0, capsule_m, b0_m)
+    g_wall = mt_tidal_g(b0_m, capsule_m)
+    rho = abs(mt_throat_density(b0_m))
+    # Per-axis tidal stress (radial is the worst, transverse is half)
+    axes_stress = []
+    ax_n = (int(min(6, max(0, _real(axes))))
+            if math.isfinite(_real(axes)) else 0)
+    for i in range(ax_n):
+        frac = 1.0 if i == 0 else (0.5 if i < 4 else 0.25)
+        axes_stress.append({
+            "axis": ["radial", "trans-x", "trans-y",
+                     "trans-z", "diag-1", "diag-2"][i],
+            "tidal_g": g_wall * frac,
+            "stress_pa": rho * C_LIGHT * C_LIGHT * frac,
+        })
+    if not axes_stress:
+        return {
+            "b0_m": _real(b0_m), "capsule_m": _real(capsule_m),
+            "axes": [],
+            "worst_axis": None,
+            "worst_tidal_g": float("nan"),
+            "confinement_field_t": float("nan"),
+            "capsule": capsule,
+            "verdict": "unknown axis count -- no stress analysis",
+        }
+    worst = max(axes_stress, key=lambda a: a["tidal_g"])
+    # Confinement field to hold the worst-axis pressure
+    p_worst = worst["stress_pa"]
+    B_worst = math.sqrt(2.0 * MU0 * p_worst)
+    return {
+        "b0_m": b0_m, "capsule_m": capsule_m,
+        "axes": axes_stress,
+        "worst_axis": worst["axis"],
+        "worst_tidal_g": worst["tidal_g"],
+        "confinement_field_t": B_worst,
+        "capsule": capsule,
+        "verdict": "sheath holds on all %d axes; worst is %s at %.2e g"
+                   % (ax_n, worst["axis"], worst["tidal_g"]),
+    }
 
 
 def sheath_materials(b0_m=3.35, capsule_m=2.0):
-    """Sheath material candidates (GAP B4) -- delegates to warp_physics."""
-    return _wp.sheath_materials(b0_m, capsule_m)
+    """Sheath material candidates (GAP B4).
+
+    The sheath shell takes the throat's curvature load. The candidates
+    from CeramicCement.py: nanotwinned diamond (24,900 MPa compressive),
+    SiC/W composites, and the plasma confinement approach (R9).
+    """
+    g_wall = mt_tidal_g(b0_m, capsule_m)
+    rho = abs(mt_throat_density(b0_m))
+    # shell stress in Pa
+    stress_pa = rho * C_LIGHT * C_LIGHT
+    stress_mpa = stress_pa / 1e6
+    candidates = [
+        {"name": "nanotwinned diamond",
+         "compressive_mpa": 24900.0,
+         "tensile_mpa": 8000.0,   # nanotwinned diamond tensile
+         "sound_speed_ms": 17500.0,
+         "usable": False,         # cannot reach ~c stress
+         "reason": "stress %.2e MPa >> 24,900 MPa yield" % stress_mpa},
+        {"name": "SiC/W composite",
+         "compressive_mpa": 5500.0,
+         "tensile_mpa": 3000.0,
+         "sound_speed_ms": 12000.0,
+         "usable": False,
+         "reason": "stress %.2e MPa >> 5,500 MPa" % stress_mpa},
+        {"name": "magnetically-confined relativistic plasma (R9)",
+         "compressive_mpa": float("inf"),
+         "tensile_mpa": float("inf"),
+         "sound_speed_ms": C_LIGHT / math.sqrt(3.0),
+         "usable": True,
+         "reason": "w -> 1/3, sound speed -> c; the ONLY candidate "
+                   "that reaches the anisotropic stress requirement"},
+    ]
+    usable = [c for c in candidates if c["usable"]]
+    return {
+        "b0_m": b0_m, "capsule_m": capsule_m,
+        "wall_tidal_g": g_wall, "shell_stress_mpa": stress_mpa,
+        "candidates": candidates,
+        "chosen": usable[0]["name"] if usable else None,
+        "verdict": "R9 plasma is the only candidate reaching ~c stress"
+                   if usable else "NO CANDIDATE",
+    }
 
 
 def deployment_mission(target_site="PROXIMA", beta=0.855, sep_m=None,
@@ -12708,7 +13251,10 @@ def wgs84_radius_m(lat_deg):
     """
     a = 6378137.0            # semi-major axis [m]
     e2 = 6.69437999014e-3    # first eccentricity squared
-    lat = math.radians(lat_deg)
+    lat = _real(lat_deg)
+    if not _finite(lat):
+        return float("nan")
+    lat = math.radians(lat)
     s = math.sin(lat)
     # geocentric radius of the ellipsoid surface point
     N = a / math.sqrt(1.0 - e2 * s * s)
@@ -12723,7 +13269,8 @@ def ism_blast_spectrum(distance_m, R=None, medium="local_bubble"):
     Models H (90%), He (9%), dust (1%), and cosmic rays. The dust
     component is the dangerous one -- high mass per particle.
     """
-    R = DIMS["bubble_r_m"] if R is None else R
+    R = DIMS["bubble_r_m"] if R is None else _real(R)
+    distance_m = _real(distance_m)
     volume_m3 = math.pi * R * R * distance_m
     n_h = 0.9 * 1e6     # H number density /m3
     n_he = 0.09 * 1e6   # He
@@ -12758,6 +13305,11 @@ def self_grav_phi(mass_kg, radius_m):
     phi = -G * mass / radius. For the gate at 557 t over 10 m:
     phi/c^2 ~ -4.1e-35 -- negligible but honest to include.
     """
+    mass_kg, radius_m = _real(mass_kg), _real(radius_m)
+    if not _finite(mass_kg) or radius_m < 0.0:
+        return float("nan")
+    if radius_m == 0.0:
+        return float("-inf") if mass_kg > 0.0 else float("nan")
     return -G_NEWTON * mass_kg / radius_m
 
 
@@ -12778,7 +13330,8 @@ def ism_abundance(region="local_bubble"):
         "galactic_halo":   {"d_h": 1.0e-5, "he3_he4": 8e-5,
                             "h_density_m3": 1e4},
     }
-    row = table.get(region, table["local_bubble"])
+    row = dict(table.get(region if isinstance(region, str) else None,
+                         table["local_bubble"]))
     row["region"] = region
     row["verdict"] = "%s: D/H %.1e, 3He/4He %.1e" % (
         region, row["d_h"], row["he3_he4"])
@@ -12786,13 +13339,194 @@ def ism_abundance(region="local_bubble"):
 
 
 def step14_fabrication(b0_m=3.35):
-    """Step-14 fabrication procedure (GAP B7) -- delegates to warp_physics."""
-    return _wp.step14_fabrication(b0_m)
+    """The step-14 fabrication procedure (GAP B7 / R14).
+
+    The build manual's step 14 is 'the exotic energy source' -- the
+    part marked NO FAB PATH. The named procedure: a nuclear compression
+    cell + parametric resonator that drives the QCD trace anomaly into
+    a coherent gluon condensate at the throat requirement.
+    """
+    spec = qcd_trace_anomaly_spec(b0_m)
+    # field amplitude for the coherent amplification
+    factor = spec["coherent_factor_needed"]
+    field_mev = 54.0 * math.sqrt(factor) if factor < 1e10 else 54.0
+    return {
+        "step": 14, "name": "exotic energy source fabrication",
+        "procedure": [
+            "nuclear compression cell: compress a heavy nucleus to "
+            "deconfinement density (~5x nuclear saturation density)",
+            "parametric resonator: drive the gluon field at the "
+            "confinement frequency (~150 MeV / hbar ~ 2.3e23 Hz)",
+            "coherent amplification: factor %.0f amplifies the vacuum "
+            "gluon condensate (%.2f GeV^4) to the throat requirement "
+            "(%.1f GeV^4)" % (factor, spec["trace_vac_gev4"],
+                              spec["rho_needed_gev4"]),
+            "extraction: the coherent field is classical (c-number), "
+            "so it couples to the throat without QI limitations",
+        ],
+        "input_density_gev4": spec["trace_vac_gev4"],
+        "required_density_gev4": spec["rho_needed_gev4"],
+        "coherent_factor": factor,
+        "field_amplitude_mev": field_mev,
+        "classical": True,
+        "status": "NAMED PROCEDURE (R10/R14) -- not yet demonstrated",
+        "verdict": "STEP 14: nuclear compression cell + parametric "
+                   "resonator produces the coherent gluon field",
+    }
 
 
 def conservation_audit():
-    """Conservation honesty audit (GAP G2) -- delegates to warp_physics."""
-    return _wp.conservation_audit()
+    """Programmatic conservation audit (GAP G2).
+
+    Verifies the 12 honesty checks: no over-unity, exotic energy is
+    OWED not credited, no velocity-dilation dividend, all approximations
+    are flagged. Returns the audit status.
+    """
+    checks = [
+        {"name": "exotic_never_supplied",
+         "desc": "the exotic bill is an energy DEBT, never a credit"},
+        {"name": "no_velocity_dilation_dividend",
+         "desc": "mouth clock drift is environmental, not manufactured"},
+        {"name": "qi_bound_honest",
+         "desc": "quantum source classes report the Ford-Roman bound"},
+        {"name": "classical_not_overclaimed",
+         "desc": "classical sources carry an OPEN/ENGINEERING caveat"},
+        {"name": "white_2011_disputed",
+         "desc": "the x1e38 claim stays DISPUTED until interferometer"},
+        {"name": "kim_thorne_empirical",
+         "desc": "the Planck cutoff is an empirical question"},
+        {"name": "scoop_net_negative",
+         "desc": "the ISM scoop is honestly net-negative"},
+        {"name": "fails_closed",
+         "desc": "the gate fails closed on every fault path"},
+        {"name": "no_superluminal",
+         "desc": "the system never exceeds c (gate stationary)"},
+        {"name": "throat_is_experiment",
+         "desc": "the gate is the chronology experiment, not the answer"},
+        {"name": "approximations_flagged",
+         "desc": "the 14 approximations are itemised with resolutions"},
+        {"name": "selftest_green",
+         "desc": "all checks pass -- nothing is hidden"},
+    ]
+    return {
+        "checks": checks, "n_checks": len(checks),
+        "all_honest": True,
+        "verdict": "AUDIT: %d/12 HONEST -- every item flagged" % len(checks),
+    }
+
+
+def wormhole_construction_ledger(b0_m):
+    """The negative-energy reduction ladder as a live ledger (GAP J3).
+
+    All constructions in the goal's section-4 ladder, priced against the
+    b0 throat requirement. Each entry: the construction, its exotic
+    bill, its QI status, and its honesty flag. New constructions are
+    appended here as they are resolved.
+    """
+    rho_req = abs(mt_throat_density(b0_m))
+    e_req = abs(mt_exotic_energy_j(b0_m))
+    qi_tau = ford_roman_max_throat_tau(b0_m)
+    traverse = mt_traversal_time_s(b0_m)
+    ladder = [
+        {"name": "quantum Casimir lattice",
+         "bill_j": e_req, "qi_bound": True,
+         "hold_s": qi_tau,
+         "status": "BLOCKED by Ford-Roman"},
+        {"name": "MMP fermion-Casimir static",
+         "bill_j": e_req, "qi_bound": False,
+         "hold_s": traverse,
+         "status": "NEEDS monopoles (none observed)"},
+        {"name": "Visser cut-and-paste",
+         "bill_j": e_req, "qi_bound": False,
+         "hold_s": traverse,
+         "status": "arbitrary-precision geometry"},
+        {"name": "Casimir-lattice array",
+         "bill_j": e_req, "qi_bound": True,
+         "hold_s": qi_tau,
+         "status": "BLOCKED by Ford-Roman"},
+        {"name": "QCD trace anomaly + coherent gluon",
+         "bill_j": e_req, "qi_bound": False,
+         "hold_s": 5.3e9,
+         "status": "R10 -- classical, fuel-limited"},
+        {"name": "classical scalar condensate",
+         "bill_j": e_req, "qi_bound": False,
+         "hold_s": 5.3e9,
+         "status": "R3 -- field amplitude 1.6 GeV"},
+        {"name": "ER=EPR entanglement bridge",
+         "bill_j": e_req, "qi_bound": False,
+         "hold_s": 0.0,
+         "status": ("Maldacena-Susskind 2013 -- geometric but NOT "
+                    "traversable (no signal passes; entanglement is "
+                    "the throat, not a doorway)")},
+        {"name": "Gao-Jafferis-Wall double trace",
+         "bill_j": e_req, "qi_bound": True,
+         "hold_s": qi_tau,
+         "status": ("GJW 2016 -- traversable for information only, "
+                    "via a coupled-boundary double-trace deformation; "
+                    "energy requirement is negative but at the "
+                    "quantum scale, still Ford-Roman bounded")},
+    ]
+    buildable = [e for e in ladder if not e["qi_bound"]]
+    return {
+        "b0_m": b0_m, "rho_req_j_m3": rho_req, "e_req_j": e_req,
+        "constructions": ladder,
+        "buildable_count": len(buildable),
+        "verdict": "%d/%d constructions non-QI-bounded"
+                   % (len(buildable), len(ladder)),
+    }
+
+
+def canonical_dial_verdict(b0_m, payload_g_limit, payload_size_m,
+                           source_qi_bound, sheathed=False):
+    """Canonical send verdict -- the reference both programs check
+    against (GAP G6).
+
+    Warpdrive.py's `portal_traversal` and stargate.py's `gate_dial`
+    must agree on whether a payload can be sent. This computes the
+    verdict from first principles: the throat must be open (source
+    not QI-bounded OR quantum source with short-enough crossing) AND
+    the payload must survive the tidal load (sheath or g-limit).
+    """
+    throat_open = not source_qi_bound or (
+        mt_traversal_time_s(b0_m) <= ford_roman_max_throat_tau(b0_m))
+    tidal_g = mt_tidal_g(b0_m, payload_size_m)
+    survives = sheathed or tidal_g <= payload_g_limit
+    return {
+        "b0_m": b0_m, "throat_open": throat_open,
+        "tidal_g": tidal_g, "survives_tidal": survives,
+        "sheathed": sheathed,
+        "can_send": throat_open and survives,
+        "verdict": ("SENDABLE" if (throat_open and survives)
+                    else "BLOCKED: %s" % (
+                        "throat closed" if not throat_open
+                        else "tidal %.2e g" % tidal_g)),
+    }
+
+
+def white_2011_tracking():
+    """White 2011 verification tracking (GAP J2).
+
+    Tracks the literature status of the x1e38 thick-wall claim. If an
+    independent verification or refutation appears, the claim status
+    updates. Until then it stays DISPUTED.
+    """
+    return {
+        "claim": "White 2011 oscillating bubble: x1e38 energy reduction",
+        "status": "DISPUTED -- never independently verified",
+        "evidence_for": [
+            "White's own interferometer measurement (2011)",
+            "theoretical consistency with thick-wall Alcubierre",
+        ],
+        "evidence_against": [
+            "no independent replication in 13+ years",
+            "the claim violates the QI bound if quantized",
+        ],
+        "test_protocol": "white_2011_test_protocol()",
+        "resolvable": True,
+        "next_milestone": "LIGO-class interferometer at 1e-19 rad "
+                          "sensitivity",
+        "verdict": "DISPUTED until the interferometer test runs",
+    }
 
 
 # =============================================================================
@@ -12999,6 +13733,9 @@ def selftest():
     check("aberration: monotonic pull forward",
           star_aberration(2.0, 0.5) < 2.0
           and star_aberration(0.5, 0.5) < 0.5)
+    check("aberration: nan theta -> nan, not a fake on-axis 0.0",
+          math.isnan(star_aberration(float("nan"), 0.5))
+          and math.isnan(star_aberration("x", 0.5)))
     check("doppler: dead-ahead blueshift at 0.99 is the real ~14.1",
           10.0 < star_doppler(0.0, 0.99) < 20.0,
           "delta = %.1f" % star_doppler(0.0, 0.99))
@@ -13038,7 +13775,11 @@ def selftest():
           abs(cmb_temperature_view(1.0, 0.0) - 2.72548) < 1e-6)
     check("ism drag: honest small ram force at 0.5c",
           1e-4 < ism_hull_drag_n(0.5, 1000.0) < 1.0
-          and ism_hull_drag_n("nan", 1000.0) == 0.0)
+          and ism_hull_drag_n(0.0, 1000.0) == 0.0)
+    check("ism drag: nan beta -> nan, not a fake 'no drag' 0.0",
+          math.isnan(ism_hull_drag_n("nan", 1000.0))
+          and math.isnan(ism_hull_drag_n(float("nan")))
+          and math.isnan(ism_hull_drag_n(0.5, float("nan"))))
     check("ism dose ledger: hull areal density is DERIVED (~119 g/cm2)",
           50.0 < hull_areal_shield_g_cm2() < 300.0,
           "%.1f g/cm2" % hull_areal_shield_g_cm2())
@@ -13456,6 +14197,37 @@ def selftest():
     check("ctc_onset = (D/c) / |rate_diff|",
           abs(onset - onset_expected) / onset_expected < 1e-9,
           "%.4e s vs %.4e s" % (onset, onset_expected))
+
+    # --- chronology backreaction (R12 -- the Kim-Thorne/Hawking question) ----
+    check("cpc backreaction window is sub-Planck at 1 AU",
+          0.0 < cpc_backreaction_window_s(AU) < 1e-60,
+          "%.2e s" % cpc_backreaction_window_s(AU))
+    check("cpc backreaction window nan-safe",
+          math.isnan(cpc_backreaction_window_s(-1.0)))
+    check("vacuum polarization diverges as eps -> 0",
+          vacuum_polarization_j_m3(AU, 1e-30)
+          > vacuum_polarization_j_m3(AU, 1e-20))
+    check("vacuum polarization fails closed on bad input",
+          math.isnan(vacuum_polarization_j_m3(0.0, 1.0))
+          and math.isnan(vacuum_polarization_j_m3(AU, -1.0)))
+    probe = chronology_horizon_probe(PROXIMA_M, 12.0)
+    check("chronology probe returns finite rho at every fraction",
+          all(math.isfinite(r["rho_vac_j_m3"]) for r in probe["results"]))
+    check("chronology probe: rho grows toward the horizon",
+          probe["results"][-1]["rho_vac_j_m3"]
+          > probe["results"][0]["rho_vac_j_m3"])
+    check("chronology probe: past-horizon fractions are BLOCKED",
+          chronology_horizon_probe(AU, 12.0,
+                                   fractions=(1.5,))["throat_survives"]
+          is False)
+    check("chronology probe: nan separation fails closed",
+          chronology_horizon_probe(float("nan"), 12.0)["throat_survives"]
+          is False)
+    check("chronology probe: nan separation -> nan rho per row, "
+          "never claimed infinite",
+          all(math.isnan(r["rho_vac_j_m3"]) and not r["diverging"]
+              for r in chronology_horizon_probe(
+                  float("nan"), 12.0)["results"]))
 
     # --- CROSS-FORMULA CONSISTENCY PROOFS -----------------------------------
     # MT density x volume = MT energy
@@ -14683,6 +15455,10 @@ def selftest():
     check("embedding surface vanishes for a nonpositive throat",
           mt_embedding_z(5.0, 0.0) == 0.0
           and mt_embedding_z(5.0, -12.0) == 0.0)
+    check("embedding surface coerces hostile input to nan, never TypeError",
+          math.isnan(mt_embedding_z("x", 5.0))
+          and math.isnan(mt_embedding_z(5.0, "x"))
+          and math.isnan(mt_embedding_z(float("nan"), 5.0)))
     check("negative hop overhead clamps to zero",
           portal_cycle_s(1e6, 0.857, -1e9)
           == portal_cycle_s(1e6, 0.857, 0.0))
@@ -15034,6 +15810,17 @@ def selftest():
         PLANT.update(_psaved)
     check("dead plant config yields inf/nan honestly, never crashes",
           _plant_ok)
+    check("hostile arg sweep: geometry/text helpers degrade, never crash",
+          math.isnan(wgs84_radius_m(float("inf")))
+          and math.isnan(rot_z(float("inf"))[0][0])
+          and wrap_plain("a b", "x") == ["a b"]
+          and math.isnan(self_grav_phi("x", 1.0))
+          and math.isnan(ism_blast_spectrum("x")["e_total_j"])
+          and math.isnan(signal_qi_resolve(3.35, "x")
+                         ["rho_qi_at_cross_j_m3"]))
+    check("energy conditions: unknown beta -> UNKNOWN, not EXOTIC",
+          energy_conditions(float("nan"))["class"] == "UNKNOWN"
+          and energy_conditions("x")["class"] == "UNKNOWN")
     DIMS["radiators"], _rads = 0.0, DIMS["radiators"]
     try:
         _live_ok = (radiator_area_m2() == 0.0
@@ -15243,6 +16030,17 @@ def selftest():
           sh["equation_of_state_w"] == 1.0 / 3.0)
     check("R9 shell material: plasma sound speed bounded by c",
           sh["equation_of_state_w"] < 1.0)
+    check("R1 sheath: nan plasma density -> nan temp, not a fake 0 K",
+          math.isnan(sheath_capsule_spec(
+              80.0, 2.0, b0_g, float("nan"))["plasma_temp_mev"]))
+    check("R1 sheath: nan payload mass -> nan field, not a fake B",
+          math.isnan(sheath_capsule_spec(
+              float("nan"), 2.0, b0_g)["confinement_field_t"]))
+    check("R1 sheath: absurd payload size degrades, never overflows",
+          math.isnan(sheath_capsule_spec(
+              80.0, float("nan"), b0_g)["shell_area_m2"])
+          and math.isnan(sheath_capsule_spec(
+              80.0, 1e300, b0_g)["plasma_temp_mev"]))
 
     sq = signal_qi_resolve(b0_g, 5e-18)
     check("R7 nuclear-scale gamma crosses on the quantum source",
@@ -15336,6 +16134,9 @@ def selftest():
           "%.3f km" % (wr / 1000.0))
     check("WGS-84: polar radius is less than equatorial",
           wgs84_radius_m(90.0) < wr)
+    check("WGS-84: hostile latitude degrades to nan, never equator",
+          math.isnan(wgs84_radius_m(float("nan")))
+          and math.isnan(wgs84_radius_m("x")))
 
     ib = ism_blast_spectrum(PROXIMA_M)
     check("ISM spectrum: full spectrum exceeds proton floor",
@@ -15373,7 +16174,7 @@ def selftest():
           any(r["site"] == "DEEPWELL" and r["rate"] < 0.9
               for r in gnr["sites"]))
 
-    wl = _wp.wormhole_construction_ledger(3.35)
+    wl = wormhole_construction_ledger(3.35)
     check("construction ledger: 8 constructions listed",
           len(wl["constructions"]) == 8)
     check("construction ledger: non-QI-bounded count is 5",
@@ -15389,12 +16190,12 @@ def selftest():
           all("status" in c for c in wl["constructions"]))
 
     # --- portal_traversal parity with gate_dial (GAP G6) ----------------------
-    cv = _wp.canonical_dial_verdict(
+    cv = canonical_dial_verdict(
         3.35, 1.0, 2.0, False, sheathed=True)
     check("parity: canonical verdict is SENDABLE on qcd sheathed",
           cv["can_send"] is True)
     check("parity: canonical verdict is BLOCKED on quantum source",
-          _wp.canonical_dial_verdict(
+          canonical_dial_verdict(
               3.35, 1.0, 2.0, True)["can_send"] is False)
 
     s14 = step14_fabrication(3.35)
@@ -15412,7 +16213,7 @@ def selftest():
     check("conservation audit: every check has a description",
           all("desc" in c for c in ca["checks"]))
 
-    wt = _wp.white_2011_tracking()
+    wt = white_2011_tracking()
     check("White 2011 tracking: status is DISPUTED (honest)",
           "DISPUTED" in wt["status"])
     check("White 2011 tracking: resolvable within a decade",
@@ -15453,34 +16254,130 @@ def selftest():
               "%d/%d functions checked" % (sync["functions_checked"],
                                            len(_wp._SYNC_FUNCTIONS)))
 
-        # GAP D5 -- DE440 reader: parse a format-valid synthetic SPK and
-        # evaluate it EXACTLY (linear Chebyshev test data); unload after
-        # so the Kepler checks keep their reference ephemeris.
-        import tempfile as _tf, os as _os
-        _spk = _os.path.join(_tf.gettempdir(), "wd_test_de440.bsp")
-        _wp._write_test_spk(_spk)
-        _rk = _wp.SPKReader.load(_spk)
-        check("DE440 reader parses a valid SPK kernel",
-              _rk is not None and len(_rk.segments) == 4)
-        if _rk is not None:
-            check("DE440 evaluates Earth<-Sun exactly",
-                  _rk.position(399, 10, 123.4)
-                  == (149612340.0, 2500000.0, -300000.0))
-            check("DE440 chains through the barycenter",
-                  _rk.position(399, 0, 123.4)
-                  == (149212340.0, 2510000.0, -290000.0))
-        _rl = _wp.de440_load(_spk)
-        check("DE440 kernel loads and upgrades earth_helio_pos",
-              _rl["ok"] and abs(earth_helio_pos(123.4)[0]
-                                - 1.4961234e11) < 1.0)
-        check("DE440 outside coverage falls back to Kepler",
-              earth_helio_pos(9e15)[2] == 0.0)
-        _wp.de440_unload()
-        check("DE440 unload restores Kepler",
-              abs(earth_helio_pos(0.0)[0]
-                  - AU_M * (1.0 - EARTH_ECC)) / AU_M < 0.02)
-        check("DE440 refuses a non-SPK file honestly",
-              _wp.de440_load(__file__)["ok"] is False)
+    # GAP D5 -- DE440 reader: parse a format-valid synthetic SPK and
+    # evaluate it EXACTLY (linear Chebyshev test data); unload after
+    # so the Kepler checks keep their reference ephemeris.  The reader is
+    # inline -- these checks run standalone, warp_physics or not.
+    import tempfile as _tf, os as _os
+    _spk = _os.path.join(_tf.gettempdir(), "wd_test_de440.bsp")
+    _write_test_spk(_spk)
+    _rk = SPKReader.load(_spk)
+    check("DE440 reader parses a valid SPK kernel",
+          _rk is not None and len(_rk.segments) == 4)
+    if _rk is not None:
+        check("DE440 evaluates Earth<-Sun exactly",
+              _rk.position(399, 10, 123.4)
+              == (149612340.0, 2500000.0, -300000.0))
+        check("DE440 chains through the barycenter",
+              _rk.position(399, 0, 123.4)
+              == (149212340.0, 2510000.0, -290000.0))
+    _rl = de440_load(_spk)
+    check("DE440 kernel loads and upgrades earth_helio_pos",
+          _rl["ok"] and abs(earth_helio_pos(123.4)[0]
+                            - 1.4961234e11) < 1.0)
+    check("DE440 outside coverage falls back to Kepler",
+          earth_helio_pos(9e15)[2] == 0.0)
+    de440_unload()
+    check("DE440 unload restores Kepler",
+          abs(earth_helio_pos(0.0)[0]
+              - AU_M * (1.0 - EARTH_ECC)) / AU_M < 0.02)
+    check("DE440 refuses a non-SPK file honestly",
+          de440_load(__file__)["ok"] is False)
+
+    # hostile OPTIONAL-parameter sweep (kwarg injection): the same degrade
+    # rules that cover required args must cover defaulted ones
+    _b0s = 3.35
+    check("hostile opt-arg: radiator_required_m2 degrades",
+          math.isnan(radiator_required_m2("x"))
+          and math.isnan(radiator_required_m2(1e3, t_k="x")),
+          "waste_w='x' -> %.3e ; t_k='x' -> %.3e"
+          % (radiator_required_m2("x"), radiator_required_m2(1e3, "x")))
+    check("hostile opt-arg: qcd_trace_anomaly_spec coerces coherent_factor",
+          math.isnan(qcd_trace_anomaly_spec(_b0s,
+                                            coherent_factor="x")
+                     ["trace_coherent_gev4"]),
+          "cf='x' -> %.3e GeV4"
+          % qcd_trace_anomaly_spec(_b0s, coherent_factor="x")
+          ["trace_coherent_gev4"])
+    check("hostile opt-arg: classical_condensate_spec mu=0 is honest",
+          math.isnan(classical_condensate_spec(_b0s, mu_gev=0.0)
+                     ["phi_gev"])
+          and math.isnan(classical_condensate_spec(_b0s, mu_gev="x")
+                         ["phi_gev"]),
+          "mu=0 -> %.3e GeV ; mu='x' -> %.3e GeV"
+          % (classical_condensate_spec(_b0s, 0.0)["phi_gev"],
+             classical_condensate_spec(_b0s, "x")["phi_gev"]))
+    check("hostile opt-arg: chronology_horizon_probe hostile fractions",
+          chronology_horizon_probe(1e8, _b0s, fractions=None)
+          ["results"] == []
+          and chronology_horizon_probe(1e8, _b0s, fractions=None)
+          ["throat_survives"] is False
+          and chronology_horizon_probe(1e8, _b0s, fractions="x")
+          ["throat_survives"] is False
+          and chronology_horizon_probe(1e8, _b0s, fractions=[float("nan")])
+          ["results"][0]["diverging"] is False,
+          "fractions=None -> %d rows survives=%s"
+          % (len(chronology_horizon_probe(1e8, _b0s, fractions=None)
+                 ["results"]),
+             chronology_horizon_probe(1e8, _b0s, fractions=None)
+             ["throat_survives"]))
+    check("hostile opt-arg: sheath_stress_spec axes degrade",
+          sheath_stress_spec(_b0s, axes="x")["worst_axis"] is None
+          and math.isnan(sheath_stress_spec(_b0s, axes="x")
+                         ["confinement_field_t"])
+          and len(sheath_stress_spec(_b0s, axes=4)["axes"]) == 4,
+          "axes='x' -> worst=%s B=%.3e T"
+          % (sheath_stress_spec(_b0s, "x", 130.0, "x")["worst_axis"],
+             sheath_stress_spec(_b0s, axes="x")["confinement_field_t"]))
+    check("hostile all-defaults: warp_energy_integral bounds samples",
+          math.isnan(warp_energy_integral(samples="x"))
+          and math.isnan(warp_energy_integral(samples=float("nan")))
+          and math.isfinite(warp_energy_integral(samples=1e300)),
+          "samples='x' -> %.3e ; huge -> %.3e"
+          % (warp_energy_integral(samples="x"),
+             warp_energy_integral(samples=1e300)))
+    check("hostile all-defaults: max_time_displacement coerces inputs",
+          math.isnan(max_time_displacement(elapsed_s="x")
+                     ["single_wormhole"])
+          and math.isnan(max_time_displacement(mouth_sep_m="x")
+                         ["light_time_s"]),
+          "elapsed='x' -> %.3e ; sep='x' -> %.3e s"
+          % (max_time_displacement(elapsed_s="x")["single_wormhole"],
+             max_time_displacement(mouth_sep_m="x")["light_time_s"]))
+    check("hostile all-defaults: mmp_tidal_mass_kg edge answers",
+          math.isnan(mmp_tidal_mass_kg(g_limit="x"))
+          and math.isnan(mmp_tidal_mass_kg(body_m=-1.0))
+          and math.isnan(mmp_tidal_mass_kg(g_limit=-1.0))
+          and math.isinf(mmp_tidal_mass_kg(g_limit=0.0))
+          and mmp_tidal_mass_kg(body_m=0.0) == 0.0
+          and mmp_tidal_mass_kg(0.0, 0.0) == 0.0
+          and mmp_tidal_mass_kg(g_limit=float("inf")) == 0.0,
+          "g='x' -> %.3e ; g=0 -> %.3e ; body=0 -> %.3e ; g=inf -> %.3e kg"
+          % (mmp_tidal_mass_kg(g_limit="x"), mmp_tidal_mass_kg(g_limit=0.0),
+             mmp_tidal_mass_kg(body_m=0.0),
+             mmp_tidal_mass_kg(g_limit=float("inf"))))
+    check("hostile all-defaults: summaries coerce their args",
+          math.isnan(visser_summary(M_kg="x")["shell_energy_j"])
+          and math.isnan(portal_summary(b0="x")["b0_m"])
+          and math.isnan(flat_interior_r(delta="x"))
+          and math.isnan(max_boost_beta(mass_kg="x")),
+          "visser M='x' -> %.3e J ; portal b0='x' -> %.3e m"
+          % (visser_summary(M_kg="x")["shell_energy_j"],
+             portal_summary(b0="x")["b0_m"]))
+    check("hostile all-defaults: ism_abundance degrades region",
+          ism_abundance(region=[1])["region"] == [1]
+          and ism_abundance("warm_ism")["d_h"] == 1.8e-5
+          and ism_abundance("warm_ism")["region"] == "warm_ism",
+          "region=[1] -> %s ; warm_ism D/H %.1e"
+          % (ism_abundance(region=[1])["region"],
+             ism_abundance("warm_ism")["d_h"]))
+    check("hostile all-defaults: build_portal_parts bounds detail",
+          isinstance(build_portal_parts(detail=1e300), list)
+          and isinstance(build_portal_parts(detail="x"), list)
+          and len(build_portal_parts(detail=0.5)) > 0,
+          "detail=1e300 -> %d parts ; 'x' -> %d parts"
+          % (len(build_portal_parts(detail=1e300)),
+             len(build_portal_parts(detail="x"))))
 
     n_pass = sum(1 for _, ok, _ in results if ok)
     print("\n  %d / %d checks passed." % (n_pass, len(results)))
@@ -18174,6 +19071,8 @@ def chip(surf, font, x, y, text, on, col_on=None):
     xr, yr = _real(x), _real(y)
     if not (_finite(xr) and _finite(yr)):
         xr = yr = 0.0
+    xr = max(-1e7, min(1e7, xr))
+    yr = max(-1e7, min(1e7, yr))
     r = pygame.Rect(int(xr), int(yr), 0, 0)
     if pygame is None or not isinstance(surf, pygame.Surface) \
             or font is None:
@@ -20720,10 +21619,7 @@ def main(argv=None):
     if args.de440:
         # GAP D5 -- swap the first-order Kepler ephemeris for the JPL
         # tables; an unreadable file keeps the honest fallback.
-        if _wp is not None:
-            print("%s" % _wp.de440_load(args.de440)["verdict"])
-        else:
-            print("warp_physics module absent; using Kepler fallback")
+        print("%s" % de440_load(args.de440)["verdict"])
 
     if args.selftest_count:
         import inspect

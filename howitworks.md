@@ -321,7 +321,7 @@ The landing zone is fixed to **Earth**, not to space -- between departure and ar
 - **The transit:** p_road(t) = E(t) + S(t)p; dep and arr are the same lat/lon/alt at two instants; the bubble's job is d = arr - dep, split into the orbital leg (~2 AU on a half-year hop) and the spin leg (~4,000 km).
 - **Heading:** S(t) rotates the whole local (east, north, up) frame, so the lane's east vector lands as S(t1)*east -- the car arrives facing down the lane, not sideways (45 deg inertial rotation over a 3.7-day hop; selftest-verified orthonormal to 1e-9).
 - **Velocity:** the car lands road-relative -- still doing 88 mph over the pavement. The ~29.79 km/s orbital + 0.385 km/s spin belongs to the planet and is never booked against the chassis.
-- **Honest limits:** first-order e only (~2 km), no lunar perturbation/nutation/polar motion/bulge, mean radius -- a production run swaps in JPL DE440; the frame structure is unchanged.
+- **Honest limits:** first-order e only (~2 km), no lunar perturbation/nutation/polar motion/bulge, mean radius. The DE440 upgrade is implemented: `--de440 PATH` loads a real JPL SPK kernel via the inline DAF/SPK reader; the frame structure is unchanged, only the tables improve.
 
 The TRANSIT panel previews the whole solve live before firing (`[`/`]` dial the hop, 60 s to 10 yr), draws dep->arr on an ecliptic mini-map, and after the run leaves the TRANSITION TRAIL -- the twin scars on the tarmac, a part that only exists after the event.
 

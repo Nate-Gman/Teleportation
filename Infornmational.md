@@ -2017,8 +2017,8 @@ Every public function in `Warpdrive.py`, grouped by domain, with its signature a
 | `portal_traversal(b0_m, mouth_a_phi_c2=0.0, mouth_a_beta=0.0, mouth_b_phi_c2=0.0, mouth_b_beta=0.0, mouth_sep_m=None, elapsed_s=0.0, payload='person', payload_size_m=2.0, payload_speed_ms=10.0)` | Send something through the portal.  All four real-physics answers. |
 | `quantum_teleport_facts()` | Quantum teleportation is real, demonstrated, and does none of the things |
 | `tipler_cylinder_offset(L_m, R_m, omega_rads, M_kg=None)` | Tipler cylinder CTC: maximum time displacement  [s]. |
-| `visser_shell_energy_j(a_m, M_kg)` | Total exotic energy of the Visser thin shell  [J]  (negative). |
-| `visser_shell_mass_kg(a_m, M_kg)` | Exotic MASS of the Visser thin shell  [kg]  (negative). |
+| `visser_shell_energy_j(a_m, M_kg=0.0)` | Total exotic energy of the Visser thin shell  [J]  (negative). |
+| `visser_shell_mass_kg(a_m, M_kg=0.0)` | Exotic MASS of the Visser thin shell  [kg]  (negative). |
 | `visser_summary(a_m=None, M_kg=None)` | The Visser thin-shell wormhole, priced. |
 
 ### Honesty & audits
@@ -2081,7 +2081,9 @@ Every public function in `Warpdrive.py`, grouped by domain, with its signature a
 
 | Function | Contract |
 |----------|----------|
+| `body_pos_de440_m(target, center, t_s, epoch_tdb_s=None)` | NAIF body `target` relative to `center` [m, kernel frame] from the |
 | `brake_time(method, beta, mass_kg=None)` | Braking portfolio (GAP D3). |
+| `canonical_dial_verdict(b0_m, payload_g_limit, payload_size_m, source_qi_bound, sheathed=False)` | Canonical send verdict |
 | `car_casimir_j()` | Negative energy the conduit-liner strips actually hold [J] |
 | `car_component_spec(key)` | The full spec card for one Field-Car part: derived mass, material, |
 | `car_fault_effects(fault)` | What each injected fault does, in physics terms |
@@ -2097,10 +2099,15 @@ Every public function in `Warpdrive.py`, grouped by domain, with its signature a
 | `chronology_horizon_probe(sep_m, b0_m, fractions=(0.99, 0.999, 0.9999))` | Probe the vacuum backreaction near the chronology horizon (R12). |
 | `classical_condensate_spec(b0_m, mu_gev=125.0)` | Classical scalar condensate: phantom energy at the throat (R3). |
 | `cmb_temperature_view(theta, beta)` | The cosmic microwave background temperature the crew measures at |
-| `conservation_audit()` | Conservation honesty audit (GAP G2) |
+| `conservation_audit()` | Programmatic conservation audit (GAP G2). |
+| `cpc_backreaction_window_s(mouth_sep_m)` | The chronology-protection backreaction window  [s]. |
 | `crew_stores_ledger(trip_days=None)` | Whether the billed consumables actually cover the trip. |
+| `de440_load(path)` | Load a JPL DE440 (or compatible) SPK file as the ephemeris source. |
+| `de440_status()` | -- |
+| `de440_unload()` | Drop the loaded kernel (tests unload so Kepler-based checks keep |
 | `deployment_mission(target_site='PROXIMA', beta=0.855, sep_m=None, return_trip=True)` | Mouth-deployment mission planner (GAP D1). |
 | `earth_helio_pos(t_s)` | Heliocentric ecliptic position of Earth at time t [s]. Kepler orbit to |
+| `earth_pos_de440_m(t_s, epoch_tdb_s=None)` | Heliocentric Earth position [m, kernel frame] from the loaded |
 | `earth_surface_offset(t_s, lat_deg, lon_deg)` | Position of a road-fixed point relative to Earth's centre: sidereal |
 | `fuel_boiloff_ledger()` | The cryo truth about the fuel line: 30 t of liquid D-3He sits in |
 | `gate_network_roster()` | The ship's view of the gate network (GAP H4). |
@@ -2119,8 +2126,8 @@ Every public function in `Warpdrive.py`, grouped by domain, with its signature a
 | `scoop_breakeven_scale()` | ISM scoop break-even scale (GAP D2). |
 | `self_grav_phi(mass_kg, radius_m)` | Ship/gate self-gravity potential (GAP D8). |
 | `sheath_capsule_spec(payload_mass_kg, payload_size_m, b0_m, plasma_n=1e+30)` | Sheath capsule: transfers tidal load to a magnetically-confined |
-| `sheath_materials(b0_m=3.35, capsule_m=2.0)` | Sheath material candidates (GAP B4) |
-| `sheath_stress_spec(b0_m, capsule_m=2.0, kT_mev=130.0, axes=6)` | Multi-axis sheath stress (GAP E1-E3) |
+| `sheath_materials(b0_m=3.35, capsule_m=2.0)` | Sheath material candidates (GAP B4). |
+| `sheath_stress_spec(b0_m, capsule_m=2.0, kT_mev=130.0, axes=6)` | Multi-axis sheath stress analysis (GAP E1-E3). |
 | `ship_component_spec(name)` | The full spec card for one ship part: derived mass, material, |
 | `ship_dims_glossary()` | Every billed parameter, defined: value, units and what the model |
 | `ship_downlink_ledger(d_ly=4.2465)` | How the crew talks home BEFORE the gate opens |
@@ -2130,10 +2137,13 @@ Every public function in `Warpdrive.py`, grouped by domain, with its signature a
 | `star_aberration(theta, beta)` | Relativistic aberration: a STAR whose true direction makes angle |
 | `star_doppler(theta, beta)` | Relativistic Doppler factor delta for light arriving at angle |
 | `starfield_sky_view(beta, n=24)` | The sky the crew actually sees: sample a ring of true star |
-| `step14_fabrication(b0_m=3.35)` | Step-14 fabrication procedure (GAP B7) |
+| `step14_fabrication(b0_m=3.35)` | The step-14 fabrication procedure (GAP B7 / R14). |
+| `vacuum_polarization_j_m3(mouth_sep_m, eps_s)` | Diverging vacuum polarization density near the chronology horizon |
 | `wd88_field_car_spec()` | WD-88 Field Car: the "88 mph" trigger vehicle (GAP D4). |
 | `wgs84_radius_m(lat_deg)` | WGS-84 ellipsoid geocentric radius (GAP D6). |
 | `white_2011_test_protocol()` | White 2011 thick-wall oscillating bubble |
+| `white_2011_tracking()` | White 2011 verification tracking (GAP J2). |
+| `wormhole_construction_ledger(b0_m)` | The negative-energy reduction ladder as a live ledger (GAP J3). |
 
 ### Internal helpers (private, still documented)
 
@@ -2153,6 +2163,7 @@ Every public function in `Warpdrive.py`, grouped by domain, with its signature a
 | `_detail_seg(seg)` | -- |
 | `_dish(r_out, depth, z0, seg=28, rings=5, flip=False)` | A parabolic dish opening along +Z (deflector, rectenna collector). |
 | `_earth_rate()` | -- |
+| `_ensure_numpy()` | -- |
 | `_envelope_points()` | Extreme (radius, |z|) corners of every part that must live INSIDE the |
 | `_finite(*vals)` | True only when every argument is a finite real number. Mesh generators |
 | `_function_registry_lines()` | Every public function in this module, grouped by domain, with its |
@@ -2188,6 +2199,7 @@ Every public function in `Warpdrive.py`, grouped by domain, with its signature a
 | `_torus_surface(R, r)` | -- |
 | `_trender(font, text, color)` | font.render with a bounded surface cache: the UI redraws a few |
 | `_wire_ellipsoid(a, b, c)` | Bubble wireframe: latitude ellipses plus three meridian loops, axes |
+| `_write_test_spk(path)` | Write a minimal but FORMAT-VALID DAF/SPK file for self-tests: |
 | `_xform(verts, mat=None, off=None)` | Bake a rotation and/or translation into a vertex list. Used for parts |
 | `_xy(pos)` | Coerce a position-ish value to a finite (x, y) float pair or None. |
 
@@ -2396,7 +2408,7 @@ Every part the viewer draws, with its live tessellation. Vertex and facet counts
 
 ## Self-test coverage map (every check label)
 
-All `check()` call sites in `selftest()`, in order; labels inside loops expand once per case (the template sites expand the 513 calls to 551 executed checks).
+All `check()` call sites in `selftest()`, in order; labels inside loops expand once per case (the template sites expand  the 554 calls to 580 executed checks).
 
 1. f -> 1 deep inside the bubble
 2. f -> 0 far outside
@@ -2442,485 +2454,514 @@ All `check()` call sites in `selftest()`, in order; labels inside loops expand o
 42. aberration: at beta->1 everything concentrates dead ahead
 43. aberration: dead-ahead stays dead-ahead
 44. aberration: monotonic pull forward
-45. doppler: dead-ahead blueshift at 0.99 is the real ~14.1
-46. doppler: transverse source blueshifts by gamma exactly
-47. doppler: dead-astern redshifts
-48. doppler: at rest delta = 1 everywhere
-49. sky view: forward hemisphere is blue, aft is red
-50. sky view: beaming brightens ahead by delta^3
-51. sky view: hostile beta degrades to an empty sky
-52. ism dose: 0.5c through 0.1 p/cm3 is lethal in seconds
-53. ism dose: proton energy is the real ~145 MeV at beta 0.5
-54. ism dose: shielding attenuates, never negates
-55. ism dose: hostile beta fails closed
-56. cmb: 2.725 K bath warms ahead, cools astern at 0.5c
-57. cmb: 0.99c forward sky is a ~38 K microwave headlight
-58. cmb: at rest the sky is isotropic 2.725 K
-59. ism drag: honest small ram force at 0.5c
-60. ism dose ledger: hull areal density is DERIVED (~119 g/cm2)
-61. ism dose ledger: hull attenuates but does NOT save the crew
-62. ism dose ledger: the survival bill is stated honestly
-63. ism dose ledger: hostile beta fails closed
-64. crew stores: billed consumables are DERIVED from crew head
-65. crew stores: ISS-class rate buys ~3 yr not 9 -- the ledger says SHORT honestly
-66. crew stores: a short hop is covered
-67. crew stores: no trip asked is no verdict
-68. ism dust: swept dust column is derived and finite
-69. ism dust: a 4-ly crossing books ~1e8 grain strikes
-70. ism dust: each 0.1-mg grain strike is a real kJ-class event
-71. ism dust: bulk erosion is negligible (Whipple-face scale)
-72. ism dust: hostile beta fails closed
-73. fuel billed: the reactor's feedstock is IN the mass budget
-74. fuel billed: the cryo tankage is billed too
-75. boil-off: tank surface is DERIVED from the fuel volume
-76. boil-off: passive MLI cannot hold 30 t for years (honest)
-77. boil-off: the billed cryoplant dwarfs the leak
-78. gcr: ambient dose is the real ~0.66 Sv/yr MSL/RAD figure
-79. gcr: hull attenuates it to a survivable additive term
-80. gcr: hostile trip fails closed
-81. comms billed: the ship's dish is IN the mass budget
-82. downlink: RF at 4.25 ly is honestly dead (<1 bps)
-83. downlink: optical beats RF by decades (the DSOC answer)
-84. downlink: hostile distance fails closed
-85. nav: dead reckoning grows real km over the crossing
-86. nav: star fixes bound it to km-class (sensor truth)
-87. nav: hostile trip fails closed
-88. throat energy density is NEGATIVE
-89. exotic bill scales linearly with throat radius
-90. throat density blows up as b0 shrinks (small portals are HARDER)
-91. embedding diagram is flat at the throat and flares out
-92. a walk-through gate is lethal
-93. survivable throat is planetary in scale
-94. Casimir cannot pay for either throat
-95. warp transport CANNOT desynchronise the mouths
-96. a relativistic rocket CAN
-97. a mouth in a deep well makes a time machine in finite time
-98. a mouth at rest never does
-99. quantum teleportation carries no FTL information
-100. teleporting a person exceeds the age of the universe
-101. Morris-Thorne throat satisfies b(r0) = r0
-102. flare-out condition holds (b'(r0) < 1)
-103. tidal profile matches throat value at r = b0
-104. tidal profile falls as 1/r^4 away from throat
-105. proper length of throat is a few b0
-106. Ford-Roman QI bound is negative (forbids sustained negative energy)
-107. QI max hold time is far shorter than traversal time
-108. QI bound at 1s is dozens of orders below throat demand
-109. MMP wormhole needs magnetically charged black holes
-110. MMP survivable mass is stellar-scale (thousands of M_sun)
-111. MMP throat radius matches Morris-Thorne survivable throat
-112. MMP traversal time is finite and human-scale
-113. Visser thin-shell energy is negative (exotic)
-114. Visser shell needs MORE exotic mass than MT volume (sheet < volume)
-115. Visser shell exotic requirement vanishes at the horizon
-116. mouth at rest in flat space ticks at rate 1
-117. mouth in a gravity well ticks SLOWER
-118. moving mouth ticks SLOWER (SR dilation)
-119. gravitational and kinematic dilation combine
-120. time offset grows linearly with elapsed time
-121. CTC exists when offset exceeds light-time
-122. Proxima light-time is ~4.25 years
-123. signal survives tidal (no size)
-124. signal through 12 m gate is blocked by QI
-125. person survives the survivable throat
-126. survivable throat still blocked by QI
-127. gravity-well mouth desynchronises (offset > 0)
-128. deep well + 20 yr produces CTCs
-129. warp-carried mouth does NOT desynchronise
-130. rocket-carried mouth DOES desynchronise
-131. max desync (neutron star + 0.99c) produces large offset
-132. max desync at 1 AU produces CTCs within 1 year
-133. max desync onset is minutes not years at 1 AU
-134. extreme desync (horizon + 0.999c) offset approaches elapsed
-135. forward jump = backward jump (symmetric wormhole)
-136. shape_df at R = -sigma/2 (tanh top-hat derivative)
-137. shape_df is antisymmetric (contract ahead, expand behind)
-138. energy_density matches -(c^4/8piG)(beta^2 rho^2/4r^2)(df/dr)^2
-139. wall tidal gradient is lethal at beta = 0.5
-140. wall tidal increases linearly with beta
-141. ford_roman_wall_limit ~ 100 L_planck at beta = 1
-142. ford_roman_wall_limit scales as 1/beta
-143. SMES stores positive energy
-144. SMES is finite and reasonable (< 10 TJ)
-145. fusion fuel is positive and finite
-146. beam_spot = 2.44 lambda L / D (Airy diffraction)
-147. beam spot increases with distance (diffraction)
-148. magsail drag = Cd * rho_ISM * v^2 * A
-149. magsail drag scales as v^2
-150. beam brake force is positive
-151. beam brake force <= 2P/c (photon pressure limit)
-152. beam brake time is positive and finite
-153. ism_particles = n_ISM * pi * R^2 * distance
-154. ism_blast = N * m_p * c^2 * beta^2/2 (conservative floor)
-155. rocket proper time = (d/beta c) / gamma
-156. rocket ages LESS than warp crew at same beta
-157. MT redshift Phi = 0 (zero-tidal choice)
-158. MMP Q_ext = sqrt(4 pi eps0 G) M
-159. Visser shell energy = shell mass * c^2
-160. ctc_onset = (D/c) / |rate_diff|
-161. MT: rho * (4/3)pi b0^3 = E (density x volume = energy)
-162. MT: mt_tidal_g = mt_tidal_profile at throat
-163. MT: tidal at b0_min = 1 g (by construction)
-164. Alcubierre E scales as beta^2: E(2)/E(1) = 4
-165. Alcubierre E scales as 1/delta: E(0.1)/E(1) = 10
-166. Alcubierre E = -(c^4/12G) beta^2 I (integral formula)
-167. gamma(0) = 1
-168. Ford-Roman: |rho_QI(tau_max)| = |rho_throat| (derivation)
-169. Visser: E_shell = m_shell * c^2
-170. MMP: M = c^3 sqrt(L/(4 G^2 g))
-171. mouth_clock_rate = sqrt(1+2Phi/c^2) / gamma (consistency)
-172. barrier: wall tidal > 1 g (FAIL)
-173. barrier: thinner wall = MORE tidal (anti-route)
-174. barrier: wall tidal NOT passable
-175. barrier: NEC satisfied subluminal (beta < 1)
-176. barrier: NEC violated superluminal (beta > 1) -- SSV theorem
-177. barrier: superluminal NOT passable (theorem)
-178. barrier: negative energy gap > 30 orders
-179. barrier: cassettes needed > 1e30
-180. barrier: negative energy NOT passable
-181. barrier: steering locked above beta = 1
-182. barrier: steering NOT passable (theorem)
-183. barrier: T at 2c exceeds radiator limit
-184. barrier: thermal IS passable (more radiators)
-185. barrier: area needed > area have
-186. barrier: Ford-Roman wall ~ 100 L_Planck
-187. barrier: E at QI wall > 1e70 J (10^9 universes)
-188. barrier: Ford-Roman wall NOT passable (theorem)
-189. barrier: QI throat gap > 20 orders
-190. barrier: QI throat NOT passable (theorem)
-191. barrier: CTC NOT passable (conjecture)
-192. barrier: scorecard has 8 entries
-193. barrier: 3 FAIL + 4 THEOREM + 1 CONJECTURE
-194. ship builds every part
-195. assembly order is a complete sequence
-196. all geometry is finite
-197. portal builds and is finite
-198. foldmobile builds and is finite
-199. the whole car fits inside its own warp shell
-200. four hub drives stand at the corners, below the body
-201. the arming trigger is exactly 88 mph
-202. foldmobile exotic bill is negative and real
-203. foldmobile Casimir strips hold negative energy
-204. foldmobile is honestly underfunded, not silently working
-205. no gas engine anywhere in the build
-206. the car's kerbside mass is derived, not typed
-207. every car part carries an operations row (power/duty/fail)
-208. the car's bus is funded (fusion covers every load)
-209. every car part carries a derived mass share
-210. car parts book: every part is SPECIFIED (material + purpose, massless lines too)
-211. car parts book: every card carries its ops row
-212. car parts book: card mass is DERIVED, not typed
-213. car parts book: unknown part fails closed with the catalog
-214. portal parts book: all five drawn parts are SPECIFIED
-215. portal parts book: cards carry the live throat bill
-216. portal parts book: the throat's card says it is not hardware
-217. portal parts book: unknown part fails closed
-218. glossary: every billed parameter is DEFINED
-219. glossary: defs cover every DIMS + PLANT + DRIVE key
-220. glossary: values read LIVE, not typed
-221. the transition sequencer carries a real spec card
-222. the trunk cell has a real thermal balance
-223. injected faults do what the ops ledger promises
-224. 87.9 mph does NOT fire -- the trigger is exact
-225. crossing 88 in one big step still fires exactly on threshold
-226. overspeed clamps to the 130 mph ceiling
-227. a poisoned nan speedometer is recovered, not trusted
-228. a negative-speed poison is healed by the drag floor
-229. a quenched SMES means 88 mph is just driving (no fire)
-230. a heat-soaked cell derates the drive below the trigger
-231. frozen inputs produce no motion and no fire
-232. the cell's temperature is bounded by its own radiative equilibrium, even under a hostile 1e9 s step
-233. thermal state survives total nan poisoning
-234. the thermal floor holds under absurd cooling
-235. the solve holds at the poles and at 32,000-year epochs
-236. the coldest plausible coolant charge can't freeze the model
-237. the car builds under hostile detail factors
-238. the trigger is the REAL 88 mph -- m/s not 88 m/s
-239. earth's orbit carries real eccentricity (perihelion->aphelion)
-240. the tilted spin axis holds the road exactly on the sphere
-241. the pavement itself moves ~29.8 km/s inertial
-242. a zero hop lands where it left
-243. a half-year hop crosses the orbit (~2 AU)
-244. departure and arrival both sit on the SAME road-fixed point
-245. the inertial landing point is genuinely elsewhere
-246. a fractional-day hop keeps the road fix but shifts inertially
-247. the solve carries the lane heading, not just the point
-248. ephemeris survives hostile inputs
-249. the road's clock face changes across the hop (solar time)
-250. the car still carries its car parts (controls, glass, kit)
-251. the informational document explains the foldmobile and the same-road-spot solve
-252. the ship fits inside its own flat interior
-253. a thick wall squeezes the ship out (the real volume trade)
-254. the warp ring straddles the wall, as its source must
-255. coils wrap the tube at the billed standoff and build
-256. ring draws its billed wall thickness
-257. Casimir cassettes sit inside the tube hollow they feed
-258. hull loft honours hull_shell_rfrac as its mean radius
-259. every deck slab fits inside the lofted skin
-260. every antimatter trap sits inside the hull with clearance
-261. every pierced deck carries its drawn collar opening
-262. reactor torus is inside the hull barrel
-263. SMES rides its spec station
-264. shaping rings sit at +/- cap_offset_m
-265. radiator root and inner radius match spec
-266. radiator panel thickness is rad_t_m
-267. cryoplant mounts at cryo_mount_rfrac of the interior
-268. deflector dish mounts flush to the hull nose
-269. pylons bridge hull skin to ring tube
-270. rectenna roots at collector_z0_m
-271. every billed RCS pod is drawn
-272. RCS pods clear the Penning bays and reactor
-273. bubble draws the wall and flat interior it specifies
-274. a full crossing completes
-275. demo auto-step holds DOCK when no beta is commanded
-276. demo auto-step drives DOCK -> BOOST with a beta commanded
-277. demo auto-step holds CRUISE while out of brake range
-278. demo auto-step drives CRUISE -> BRAKE inside brake range
-279. demo auto-step brakes at once with no destination array
-280. demo auto-step is terminal at ARRIVED
-281. demo auto_done fires on a flyby (target reached, not stopped)
-282. demo auto_done is false mid-cruise
-283. gamma clamps to beta=0.9999999 (avoids singularity)
-284. KE(beta=0) = 0
-285. KE(beta=1) is infinite (no subluminal solution)
-286. KE(beta=1.5) is infinite
-287. mouth at Phi/c^2 = -0.5 (horizon) has rate 0
-288. mouth at beta = 1 has rate ~0.000447 (clamped gamma)
-289. mouth at Phi/c^2 = -0.49 (deep well) has rate ~0.14
-290. CTC onset with zero rate diff is infinite
-291. CTC onset with rate diff = 1 is light-time
-292. beam capture at 1e20 m is ~0 (deep space)
-293. beam capture at 1e0 m is 1.0 (inside spot)
-294. magsail drag at beta=0 is 0
-295. magsail drag at beta=1 is positive
-296. Ford-Roman bound at tau=0 diverges to -inf
-297. Ford-Roman bound at tau=1e-10 is finite
-298. thinner wall needs more exotic energy (1/delta scaling)
-299. forward and backward offsets are symmetric
-300. CTC onset scales as 1/rate_diff
-301. Sol-Proxima grav drift is ~1.5 s over the crossing
-302. warp-carried mouth shows ZERO desynchronization after 10 yr
-303. rocket-carried mouth shows LARGE desynchronization after 10 yr
-304. single wormhole offset bounded by elapsed time
-305. nested wormhole: outer + inner = 100 yr (additive)
-306. Tipler at chronology horizon: offset = L/c
-307. Tipler below horizon: offset << 1 yr
-308. Gott pair (GUT, 1 ly): offset ~ 400-500 yr
-309. Kerr 1 orbit: bounded by spin period (~0.3 ms)
-310. Kerr multiple orbits: additive
-311. max displacement is chain of wormholes
-312. max displacement > single wormhole
-313. portal_cycle = D/(beta c) + overhead
-314. portal_cycle includes turnaround overhead
-315. multijump breakeven = Delta / rate_diff
-316. breakeven is infinite with no desync
-317. backward recurrence converges to t* = Delta/r
-318. backward max displacement ~ elapsed - t*
-319. multi-jump backward exceeds single-jump offset
-320. cumulative displacement = final - elapsed
-321. below breakeven a 'backward' cycle drifts FORWARD
-322. forward recurrence matches t(1+r) + Delta analytically
-323. forward 10-cycle displacement is far beyond elapsed
-324. energy per cycle = cruise_load(beta) * Delta
-325. fuel burnt sums per-cycle fusion_fuel
-326. ISM scoop flux = magsail area * n * m_p * v
-327. D-3He yield is a small fraction of raw gas (isotope-lean)
-328. scoop stops when the ship is parked
-329. sustainability flag matches scooped >= burnt
-330. net fuel = burnt - scooped
-331. scoop yield loses to burn at beta=0.1 (below parity)
-332. scoop yield loses to burn at every beta (parity window closed)
-333. at the emergent cruise beta the scoop no longer keeps up
-334. starved stock reports the cycle the tank runs dry
-335. cruise is net-negative so stock does report a dry cycle
-336. plan breakeven includes the same throat traversal as its cycles
-337. plan returns one row per cycle, all finite
-338. energy integral survives zero wall (razor limit)
-339. energy integral survives degenerate sample counts
-340. wall tidal diverges on a zero wall
-341. wall tidal is zero at beta=0 even on a zero wall
-342. throat density diverges at b0=0
-343. exotic bill closes at b0=0 (volume vanishes faster)
-344. exotic bill never inverts sign on a negative throat
-345. tidal shear diverges at b0=0
-346. proper throat length is zero at b0=0
-347. portal at b0=0 returns a verdict dict, not a crash
-348. negative mouth separation clamps to zero
-349. negative separation gives zero CTC onset, not negative
-350. unknown jump direction fails loudly
-351. rate_diff above the physical domain clamps to 1
-352. negative elapsed clamps to zero
-353. superluminal |beta| is EXOTIC in both directions
-354. horizon locks above |beta|=1 in both directions
-355. no static observer above |beta|=1 in either direction
-356. kinetic bill is infinite for |beta|>=1 both signs
-357. cruise load is symmetric in |beta| (no negative-load leak)
-358. negative throat fails flare-out instead of passing it
-359. embedding surface vanishes for a nonpositive throat
-360. negative hop overhead clamps to zero
-361. negative throat radius yields zero traversal time
-362. negative wormhole count yields zero offset
-363. negative trip distance yields zero rocket proper time
-364. negative-mass payload cannot be boosted
-365. nonpositive bubble radius yields zero wall energy
-366. negative body size yields zero tidal shear and zero min throat
-367. voyage boost lock equals boost_profile ceiling
-368. negative energy cannot mint negative fuel
-369. cycle time includes traversal when a throat is given
-370. superluminal rocket has no finite proper time
-371. negative or nan boost target is rejected
-372. negative or nan frame step cannot rewind the ledger
-373. nan beam range propagates, never laundered to full power
-374. nan throat radius yields the no-throat verdict, not a crash
-375. nan propagates through every magnitude-clamped helper
-376. nan multijump input yields the nan-flagged plan, not a doctored one
-377. infinite speed never brakes (no laundered finite answer)
-378. report_voyage refuses a non-finite beta without hanging
-379. report_voyage coerces hostile beta types at the boundary
-380. QI bound vanishes at huge tau instead of overflowing
-381. negative hop count yields an empty plan
-382. throat tidal profile reduces to mt_tidal_g at r = b0
-383. radiator: nan propagates, negative waste needs no area
-384. every mass-budget line is rated in the buildability ledger
-385. buildability statuses stay inside the declared scale
-386. every ledger row carries a non-empty needs description
-387. wall thickness is a magnitude: f(-delta) == f(+delta)
-388. orders_of_magnitude handles inf without a domain crash
-389. durations/counts/rates clamp: chain and Kerr cannot invert
-390. out-of-range time-warp index cannot wrap or crash
-391. huge time-warp index clamps to the top rung
-392. degenerate mesh inputs yield empty meshes, not crashes
-393. non-finite dims yield empty meshes, never nan vertices
-394. empty meshes normalise to (0,3) and stay renderable
-395. hostile mesh inputs degrade to empty finite meshes
-396. formatters coerce non-numeric input to nan, never crash
-397. numpy scalars are real numbers to _Dims and _finite
-398. hostile part explode and color mix degrade safely
-399. renderer pop array grows for late-added parts
-400. negative/nan dt leaves animation state untouched
-401. out-of-range face indices are dropped at mesh build
-402. out-of-range hover index resolves to no part
-403. non-Part entries and hostile order/assembly state degrade
-404. bar and render degrade on hostile surf/rect/frac
-405. project degrades hostile inputs, nan verts propagate
-406. colour and position sanitizers hold their contract
-407. nan energy maps to the empty end of a log bar
-408. _finite gate accepts reals, rejects nan/inf/non-numeric
-409. hostile core/world objects and attrs degrade, never crash
-410. non-numeric voyage state and dt degrade to nan, never crash
-411. poisoned voyage state is sanitized at the integrator
-412. nan radiator/coil state recovers, ledger stays finite
-413. corrupted ledger fails the honesty audit, never crashes it
-414. wrap_text accepts non-string input without crashing
-415. a nan check condition counts as FAIL, never PASS
-416. corrupted DIMS yields empty/degenerate output, never crashes
-417. poisoned core props/coils degrade, never claim exotic
-418. dead plant config yields inf/nan honestly, never crashes
-419. radiator physics reads DIMS live (no stale cached area)
-420. a dead-beam config terminates report_voyage, never spins 2M
-421. numeric helpers coerce hostile args to nan, never TypeError
-422. proper time on unknown state is unbounded, never a crash
-423. None sentinel on a defaulted param still means 'use default'
-424. ctc_exists never clears an unknown offset
-425. honesty_audit survives wrong-typed objects, fails closed
-426. a hostile traversal record prints, never crashes
-427. a deleted DIMS key reads nan, never KeyError
-428. counts and mesh resolutions are bounded against config bombs
-429. main() survives hostile argv without a raw exception
-430. crossing_time_s never divides by a dead beta
-431. a nan-poisoned beam terminates report_voyage too
-432. zero mix fraction bounds that isotope, never divides
-433. both mix fractions dead -> degenerate nan, not a crash
-434. non-numeric config reads as nan, never crashes or fabricates
-435. ship mass reads DIMS live (no import-time cache)
-436. multijump_plan bounds cycles: nan->empty, huge->1e6 cap
-437. world_verts(nan angle) stays finite
-438. ledger needs stats derive live (tape km, plates, sail km)
-439. every mass-budget line carries an operations row
-440. every operations row declares power, duty and failure
-441. parts book: every mass line is SPECIFIED (material + purpose + finite mass)
-442. parts book: every card carries its ops row
-443. parts book: card mass is DERIVED, not typed
-444. parts book: unknown part fails closed with the catalog
-445. R10 trace anomaly is negative and classical (not QI-bounded)
-446. R10 trace anomaly coherent amplification scales as factor^2
-447. R10 required coherent factor is at electroweak scale (not Planck)
-448. R3 classical condensate evades the QI bound
-449. R3 field amplitude is sub-VEV at the Higgs mass scale
-450. R3 hold time is fuel-limited not QI-limited
-451. R3 field amplitude scales as 1/b0 (larger throat needs less field)
-452. R1 sheath transfers tidal load to plasma shell
-453. R1 confinement field is finite and positive
-454. R1 plasma EOS approaches relativistic (w = 1/3)
-455. R9 shell material: plasma sound speed bounded by c
-456. R7 nuclear-scale gamma crosses on the quantum source
-457. R7 macroscopic wavelength is QI-blocked (honest)
-458. R7 max quantum wavelength is nuclear-scale
-459. R11 monopole search: classical source is primary
-460. R11 monopole bounds are honest (all null results)
-461. R13 White 2011 is testable at interferometer sensitivity
-462. R13 White claim stays DISPUTED until verified
-463. WD-88 Field Car triggers at 88 mph exactly
-464. WD-88 is subluminal (not superluminal)
-465. WD-88 kinetic bill is positive and finite (no exotic matter)
-466. WD-88 needs no radiator at 39 m/s (subsonic)
-467. WD-88 ephemeris solves the same-road-spot return
-468. sheath stress: worst axis is radial (worst tidal load)
-469. sheath stress: all axes report finite stress
-470. sheath stress: confinement field is positive and finite
-471. sheath stress: radial tidal load > transverse
-472. deploy mission: one-way time is finite and positive
-473. deploy mission: return trip doubles the time
-474. deploy mission: ~9.9 yr to Proxima at beta 0.855
-475. scoop break-even: net-negative at pass-7 (honest)
-476. scoop break-even: ratio is finite and positive
-477. brake: magsail time is finite and positive
-478. brake: plasma clutch is useless in vacuum (honest)
-479. brake: beam brake is faster than sail drag
-480. WGS-84: equatorial radius is 6378.137 km
-481. WGS-84: polar radius is less than equatorial
-482. ISM spectrum: full spectrum exceeds proton floor
-483. ISM spectrum: dust component is finite
-484. self-gravity: phi is negative and finite
-485. self-gravity: phi/c^2 is negligible (honest)
-486. ISM abundance: local-bubble D/H within 10% of 2e-5
-487. ISM abundance: molecular cloud is enriched
-488. gate roster: 9 sites in the network registry
-489. gate roster: 6 sites deployed, 3 pending
-490. gate roster: LEO drifts against the pad (ISS effect)
-491. gate roster: every site reports a clock rate
-492. gate roster: DEEPWELL sits deep (rate << pad)
-493. construction ledger: 8 constructions listed
-494. construction ledger: non-QI-bounded count is 5
-495. construction ledger: ER=EPR honestly flagged non-traversable
-496. construction ledger: GJW stays Ford-Roman bounded
-497. construction ledger: every construction has a status
-498. parity: canonical verdict is SENDABLE on qcd sheathed
-499. parity: canonical verdict is BLOCKED on quantum source
-500. step14: fabrication procedure has 4 steps
-501. step14: coherent factor is positive and finite
-502. step14: status is NAMED PROCEDURE not NO FAB PATH
-503. conservation audit: 12 checks all honest
-504. conservation audit: every check has a description
-505. White 2011 tracking: status is DISPUTED (honest)
-506. White 2011 tracking: resolvable within a decade
-507. sheath materials: plasma is the only usable candidate
-508. sheath materials: diamond and SiC/W are honestly rejected
-509. selftest leaves DIMS uncorrupted (no stale restores)
-510. 'gamma(%.2f) = 1/sqrt(1-beta^2)' % beta_test
-511. 'audit: %s' % name
-512. 'shape_f(R) = 0.5 at delta = %.0e' % delta_ext
-513. 'gamma(%.6f) is finite and positive' % beta_test
-514. "portal traversal handles payload='%s'" % payload_type
-515. 'chain of %d wormholes: offset = %d x single' % (N, N)
-516. warp_physics sync: shared physics produces identical results
-517. DE440 reader parses a valid SPK kernel
-518. DE440 kernel loads and upgrades earth_helio_pos
-519. DE440 outside coverage falls back to Kepler
-520. DE440 unload restores Kepler
-521. DE440 refuses a non-SPK file honestly
-522. DE440 evaluates Earth<-Sun exactly
-523. DE440 chains through the barycenter
+45. aberration: nan theta -> nan, not a fake on-axis 0.0
+46. doppler: dead-ahead blueshift at 0.99 is the real ~14.1
+47. doppler: transverse source blueshifts by gamma exactly
+48. doppler: dead-astern redshifts
+49. doppler: at rest delta = 1 everywhere
+50. sky view: forward hemisphere is blue, aft is red
+51. sky view: beaming brightens ahead by delta^3
+52. sky view: hostile beta degrades to an empty sky
+53. ism dose: 0.5c through 0.1 p/cm3 is lethal in seconds
+54. ism dose: proton energy is the real ~145 MeV at beta 0.5
+55. ism dose: shielding attenuates, never negates
+56. ism dose: hostile beta fails closed
+57. cmb: 2.725 K bath warms ahead, cools astern at 0.5c
+58. cmb: 0.99c forward sky is a ~38 K microwave headlight
+59. cmb: at rest the sky is isotropic 2.725 K
+60. ism drag: honest small ram force at 0.5c
+61. ism drag: nan beta -> nan, not a fake 'no drag' 0.0
+62. ism dose ledger: hull areal density is DERIVED (~119 g/cm2)
+63. ism dose ledger: hull attenuates but does NOT save the crew
+64. ism dose ledger: the survival bill is stated honestly
+65. ism dose ledger: hostile beta fails closed
+66. crew stores: billed consumables are DERIVED from crew head
+67. crew stores: ISS-class rate buys ~3 yr not 9 -- the ledger says SHORT honestly
+68. crew stores: a short hop is covered
+69. crew stores: no trip asked is no verdict
+70. ism dust: swept dust column is derived and finite
+71. ism dust: a 4-ly crossing books ~1e8 grain strikes
+72. ism dust: each 0.1-mg grain strike is a real kJ-class event
+73. ism dust: bulk erosion is negligible (Whipple-face scale)
+74. ism dust: hostile beta fails closed
+75. fuel billed: the reactor's feedstock is IN the mass budget
+76. fuel billed: the cryo tankage is billed too
+77. boil-off: tank surface is DERIVED from the fuel volume
+78. boil-off: passive MLI cannot hold 30 t for years (honest)
+79. boil-off: the billed cryoplant dwarfs the leak
+80. gcr: ambient dose is the real ~0.66 Sv/yr MSL/RAD figure
+81. gcr: hull attenuates it to a survivable additive term
+82. gcr: hostile trip fails closed
+83. comms billed: the ship's dish is IN the mass budget
+84. downlink: RF at 4.25 ly is honestly dead (<1 bps)
+85. downlink: optical beats RF by decades (the DSOC answer)
+86. downlink: hostile distance fails closed
+87. nav: dead reckoning grows real km over the crossing
+88. nav: star fixes bound it to km-class (sensor truth)
+89. nav: hostile trip fails closed
+90. throat energy density is NEGATIVE
+91. exotic bill scales linearly with throat radius
+92. throat density blows up as b0 shrinks (small portals are HARDER)
+93. embedding diagram is flat at the throat and flares out
+94. a walk-through gate is lethal
+95. survivable throat is planetary in scale
+96. Casimir cannot pay for either throat
+97. warp transport CANNOT desynchronise the mouths
+98. a relativistic rocket CAN
+99. a mouth in a deep well makes a time machine in finite time
+100. a mouth at rest never does
+101. quantum teleportation carries no FTL information
+102. teleporting a person exceeds the age of the universe
+103. Morris-Thorne throat satisfies b(r0) = r0
+104. flare-out condition holds (b'(r0) < 1)
+105. tidal profile matches throat value at r = b0
+106. tidal profile falls as 1/r^4 away from throat
+107. proper length of throat is a few b0
+108. Ford-Roman QI bound is negative (forbids sustained negative energy)
+109. QI max hold time is far shorter than traversal time
+110. QI bound at 1s is dozens of orders below throat demand
+111. MMP wormhole needs magnetically charged black holes
+112. MMP survivable mass is stellar-scale (thousands of M_sun)
+113. MMP throat radius matches Morris-Thorne survivable throat
+114. MMP traversal time is finite and human-scale
+115. Visser thin-shell energy is negative (exotic)
+116. Visser shell needs MORE exotic mass than MT volume (sheet < volume)
+117. Visser shell exotic requirement vanishes at the horizon
+118. mouth at rest in flat space ticks at rate 1
+119. mouth in a gravity well ticks SLOWER
+120. moving mouth ticks SLOWER (SR dilation)
+121. gravitational and kinematic dilation combine
+122. time offset grows linearly with elapsed time
+123. CTC exists when offset exceeds light-time
+124. Proxima light-time is ~4.25 years
+125. signal survives tidal (no size)
+126. signal through 12 m gate is blocked by QI
+127. person survives the survivable throat
+128. survivable throat still blocked by QI
+129. gravity-well mouth desynchronises (offset > 0)
+130. deep well + 20 yr produces CTCs
+131. warp-carried mouth does NOT desynchronise
+132. rocket-carried mouth DOES desynchronise
+133. max desync (neutron star + 0.99c) produces large offset
+134. max desync at 1 AU produces CTCs within 1 year
+135. max desync onset is minutes not years at 1 AU
+136. extreme desync (horizon + 0.999c) offset approaches elapsed
+137. forward jump = backward jump (symmetric wormhole)
+138. shape_df at R = -sigma/2 (tanh top-hat derivative)
+139. shape_df is antisymmetric (contract ahead, expand behind)
+140. energy_density matches -(c^4/8piG)(beta^2 rho^2/4r^2)(df/dr)^2
+141. wall tidal gradient is lethal at beta = 0.5
+142. wall tidal increases linearly with beta
+143. ford_roman_wall_limit ~ 100 L_planck at beta = 1
+144. ford_roman_wall_limit scales as 1/beta
+145. SMES stores positive energy
+146. SMES is finite and reasonable (< 10 TJ)
+147. fusion fuel is positive and finite
+148. beam_spot = 2.44 lambda L / D (Airy diffraction)
+149. beam spot increases with distance (diffraction)
+150. magsail drag = Cd * rho_ISM * v^2 * A
+151. magsail drag scales as v^2
+152. beam brake force is positive
+153. beam brake force <= 2P/c (photon pressure limit)
+154. beam brake time is positive and finite
+155. ism_particles = n_ISM * pi * R^2 * distance
+156. ism_blast = N * m_p * c^2 * beta^2/2 (conservative floor)
+157. rocket proper time = (d/beta c) / gamma
+158. rocket ages LESS than warp crew at same beta
+159. MT redshift Phi = 0 (zero-tidal choice)
+160. MMP Q_ext = sqrt(4 pi eps0 G) M
+161. Visser shell energy = shell mass * c^2
+162. ctc_onset = (D/c) / |rate_diff|
+163. cpc backreaction window is sub-Planck at 1 AU
+164. cpc backreaction window nan-safe
+165. vacuum polarization diverges as eps -> 0
+166. vacuum polarization fails closed on bad input
+167. chronology probe returns finite rho at every fraction
+168. chronology probe: rho grows toward the horizon
+169. chronology probe: past-horizon fractions are BLOCKED
+170. chronology probe: nan separation fails closed
+171. chronology probe: nan separation -> nan rho per row, never claimed infinite
+172. MT: rho * (4/3)pi b0^3 = E (density x volume = energy)
+173. MT: mt_tidal_g = mt_tidal_profile at throat
+174. MT: tidal at b0_min = 1 g (by construction)
+175. Alcubierre E scales as beta^2: E(2)/E(1) = 4
+176. Alcubierre E scales as 1/delta: E(0.1)/E(1) = 10
+177. Alcubierre E = -(c^4/12G) beta^2 I (integral formula)
+178. gamma(0) = 1
+179. Ford-Roman: |rho_QI(tau_max)| = |rho_throat| (derivation)
+180. Visser: E_shell = m_shell * c^2
+181. MMP: M = c^3 sqrt(L/(4 G^2 g))
+182. mouth_clock_rate = sqrt(1+2Phi/c^2) / gamma (consistency)
+183. barrier: wall tidal > 1 g (FAIL)
+184. barrier: thinner wall = MORE tidal (anti-route)
+185. barrier: wall tidal NOT passable
+186. barrier: NEC satisfied subluminal (beta < 1)
+187. barrier: NEC violated superluminal (beta > 1) -- SSV theorem
+188. barrier: superluminal NOT passable (theorem)
+189. barrier: negative energy gap > 30 orders
+190. barrier: cassettes needed > 1e30
+191. barrier: negative energy NOT passable
+192. barrier: steering locked above beta = 1
+193. barrier: steering NOT passable (theorem)
+194. barrier: T at 2c exceeds radiator limit
+195. barrier: thermal IS passable (more radiators)
+196. barrier: area needed > area have
+197. barrier: Ford-Roman wall ~ 100 L_Planck
+198. barrier: E at QI wall > 1e70 J (10^9 universes)
+199. barrier: Ford-Roman wall NOT passable (theorem)
+200. barrier: QI throat gap > 20 orders
+201. barrier: QI throat NOT passable (theorem)
+202. barrier: CTC NOT passable (conjecture)
+203. barrier: scorecard has 8 entries
+204. barrier: 3 FAIL + 4 THEOREM + 1 CONJECTURE
+205. ship builds every part
+206. assembly order is a complete sequence
+207. all geometry is finite
+208. portal builds and is finite
+209. foldmobile builds and is finite
+210. the whole car fits inside its own warp shell
+211. four hub drives stand at the corners, below the body
+212. the arming trigger is exactly 88 mph
+213. foldmobile exotic bill is negative and real
+214. foldmobile Casimir strips hold negative energy
+215. foldmobile is honestly underfunded, not silently working
+216. no gas engine anywhere in the build
+217. the car's kerbside mass is derived, not typed
+218. every car part carries an operations row (power/duty/fail)
+219. the car's bus is funded (fusion covers every load)
+220. every car part carries a derived mass share
+221. car parts book: every part is SPECIFIED (material + purpose, massless lines too)
+222. car parts book: every card carries its ops row
+223. car parts book: card mass is DERIVED, not typed
+224. car parts book: unknown part fails closed with the catalog
+225. portal parts book: all five drawn parts are SPECIFIED
+226. portal parts book: cards carry the live throat bill
+227. portal parts book: the throat's card says it is not hardware
+228. portal parts book: unknown part fails closed
+229. glossary: every billed parameter is DEFINED
+230. glossary: defs cover every DIMS + PLANT + DRIVE key
+231. glossary: values read LIVE, not typed
+232. the transition sequencer carries a real spec card
+233. the trunk cell has a real thermal balance
+234. injected faults do what the ops ledger promises
+235. 87.9 mph does NOT fire -- the trigger is exact
+236. crossing 88 in one big step still fires exactly on threshold
+237. overspeed clamps to the 130 mph ceiling
+238. a poisoned nan speedometer is recovered, not trusted
+239. a negative-speed poison is healed by the drag floor
+240. a quenched SMES means 88 mph is just driving (no fire)
+241. a heat-soaked cell derates the drive below the trigger
+242. frozen inputs produce no motion and no fire
+243. the cell's temperature is bounded by its own radiative equilibrium, even under a hostile 1e9 s step
+244. thermal state survives total nan poisoning
+245. the thermal floor holds under absurd cooling
+246. the solve holds at the poles and at 32,000-year epochs
+247. the coldest plausible coolant charge can't freeze the model
+248. the car builds under hostile detail factors
+249. the trigger is the REAL 88 mph -- m/s not 88 m/s
+250. earth's orbit carries real eccentricity (perihelion->aphelion)
+251. the tilted spin axis holds the road exactly on the sphere
+252. the pavement itself moves ~29.8 km/s inertial
+253. a zero hop lands where it left
+254. a half-year hop crosses the orbit (~2 AU)
+255. departure and arrival both sit on the SAME road-fixed point
+256. the inertial landing point is genuinely elsewhere
+257. a fractional-day hop keeps the road fix but shifts inertially
+258. the solve carries the lane heading, not just the point
+259. ephemeris survives hostile inputs
+260. the road's clock face changes across the hop (solar time)
+261. the car still carries its car parts (controls, glass, kit)
+262. the informational document explains the foldmobile and the same-road-spot solve
+263. the ship fits inside its own flat interior
+264. a thick wall squeezes the ship out (the real volume trade)
+265. the warp ring straddles the wall, as its source must
+266. coils wrap the tube at the billed standoff and build
+267. ring draws its billed wall thickness
+268. Casimir cassettes sit inside the tube hollow they feed
+269. hull loft honours hull_shell_rfrac as its mean radius
+270. every deck slab fits inside the lofted skin
+271. every antimatter trap sits inside the hull with clearance
+272. every pierced deck carries its drawn collar opening
+273. reactor torus is inside the hull barrel
+274. SMES rides its spec station
+275. shaping rings sit at +/- cap_offset_m
+276. radiator root and inner radius match spec
+277. radiator panel thickness is rad_t_m
+278. cryoplant mounts at cryo_mount_rfrac of the interior
+279. deflector dish mounts flush to the hull nose
+280. pylons bridge hull skin to ring tube
+281. rectenna roots at collector_z0_m
+282. every billed RCS pod is drawn
+283. RCS pods clear the Penning bays and reactor
+284. bubble draws the wall and flat interior it specifies
+285. a full crossing completes
+286. demo auto-step holds DOCK when no beta is commanded
+287. demo auto-step drives DOCK -> BOOST with a beta commanded
+288. demo auto-step holds CRUISE while out of brake range
+289. demo auto-step drives CRUISE -> BRAKE inside brake range
+290. demo auto-step brakes at once with no destination array
+291. demo auto-step is terminal at ARRIVED
+292. demo auto_done fires on a flyby (target reached, not stopped)
+293. demo auto_done is false mid-cruise
+294. gamma clamps to beta=0.9999999 (avoids singularity)
+295. KE(beta=0) = 0
+296. KE(beta=1) is infinite (no subluminal solution)
+297. KE(beta=1.5) is infinite
+298. mouth at Phi/c^2 = -0.5 (horizon) has rate 0
+299. mouth at beta = 1 has rate ~0.000447 (clamped gamma)
+300. mouth at Phi/c^2 = -0.49 (deep well) has rate ~0.14
+301. CTC onset with zero rate diff is infinite
+302. CTC onset with rate diff = 1 is light-time
+303. beam capture at 1e20 m is ~0 (deep space)
+304. beam capture at 1e0 m is 1.0 (inside spot)
+305. magsail drag at beta=0 is 0
+306. magsail drag at beta=1 is positive
+307. Ford-Roman bound at tau=0 diverges to -inf
+308. Ford-Roman bound at tau=1e-10 is finite
+309. thinner wall needs more exotic energy (1/delta scaling)
+310. forward and backward offsets are symmetric
+311. CTC onset scales as 1/rate_diff
+312. Sol-Proxima grav drift is ~1.5 s over the crossing
+313. warp-carried mouth shows ZERO desynchronization after 10 yr
+314. rocket-carried mouth shows LARGE desynchronization after 10 yr
+315. single wormhole offset bounded by elapsed time
+316. nested wormhole: outer + inner = 100 yr (additive)
+317. Tipler at chronology horizon: offset = L/c
+318. Tipler below horizon: offset << 1 yr
+319. Gott pair (GUT, 1 ly): offset ~ 400-500 yr
+320. Kerr 1 orbit: bounded by spin period (~0.3 ms)
+321. Kerr multiple orbits: additive
+322. max displacement is chain of wormholes
+323. max displacement > single wormhole
+324. portal_cycle = D/(beta c) + overhead
+325. portal_cycle includes turnaround overhead
+326. multijump breakeven = Delta / rate_diff
+327. breakeven is infinite with no desync
+328. backward recurrence converges to t* = Delta/r
+329. backward max displacement ~ elapsed - t*
+330. multi-jump backward exceeds single-jump offset
+331. cumulative displacement = final - elapsed
+332. below breakeven a 'backward' cycle drifts FORWARD
+333. forward recurrence matches t(1+r) + Delta analytically
+334. forward 10-cycle displacement is far beyond elapsed
+335. energy per cycle = cruise_load(beta) * Delta
+336. fuel burnt sums per-cycle fusion_fuel
+337. ISM scoop flux = magsail area * n * m_p * v
+338. D-3He yield is a small fraction of raw gas (isotope-lean)
+339. scoop stops when the ship is parked
+340. sustainability flag matches scooped >= burnt
+341. net fuel = burnt - scooped
+342. scoop yield loses to burn at beta=0.1 (below parity)
+343. scoop yield loses to burn at every beta (parity window closed)
+344. at the emergent cruise beta the scoop no longer keeps up
+345. starved stock reports the cycle the tank runs dry
+346. cruise is net-negative so stock does report a dry cycle
+347. plan breakeven includes the same throat traversal as its cycles
+348. plan returns one row per cycle, all finite
+349. energy integral survives zero wall (razor limit)
+350. energy integral survives degenerate sample counts
+351. wall tidal diverges on a zero wall
+352. wall tidal is zero at beta=0 even on a zero wall
+353. throat density diverges at b0=0
+354. exotic bill closes at b0=0 (volume vanishes faster)
+355. exotic bill never inverts sign on a negative throat
+356. tidal shear diverges at b0=0
+357. proper throat length is zero at b0=0
+358. portal at b0=0 returns a verdict dict, not a crash
+359. negative mouth separation clamps to zero
+360. negative separation gives zero CTC onset, not negative
+361. unknown jump direction fails loudly
+362. rate_diff above the physical domain clamps to 1
+363. negative elapsed clamps to zero
+364. superluminal |beta| is EXOTIC in both directions
+365. horizon locks above |beta|=1 in both directions
+366. no static observer above |beta|=1 in either direction
+367. kinetic bill is infinite for |beta|>=1 both signs
+368. cruise load is symmetric in |beta| (no negative-load leak)
+369. negative throat fails flare-out instead of passing it
+370. embedding surface vanishes for a nonpositive throat
+371. embedding surface coerces hostile input to nan, never TypeError
+372. negative hop overhead clamps to zero
+373. negative throat radius yields zero traversal time
+374. negative wormhole count yields zero offset
+375. negative trip distance yields zero rocket proper time
+376. negative-mass payload cannot be boosted
+377. nonpositive bubble radius yields zero wall energy
+378. negative body size yields zero tidal shear and zero min throat
+379. voyage boost lock equals boost_profile ceiling
+380. negative energy cannot mint negative fuel
+381. cycle time includes traversal when a throat is given
+382. superluminal rocket has no finite proper time
+383. negative or nan boost target is rejected
+384. negative or nan frame step cannot rewind the ledger
+385. nan beam range propagates, never laundered to full power
+386. nan throat radius yields the no-throat verdict, not a crash
+387. nan propagates through every magnitude-clamped helper
+388. nan multijump input yields the nan-flagged plan, not a doctored one
+389. infinite speed never brakes (no laundered finite answer)
+390. report_voyage refuses a non-finite beta without hanging
+391. report_voyage coerces hostile beta types at the boundary
+392. QI bound vanishes at huge tau instead of overflowing
+393. negative hop count yields an empty plan
+394. throat tidal profile reduces to mt_tidal_g at r = b0
+395. radiator: nan propagates, negative waste needs no area
+396. every mass-budget line is rated in the buildability ledger
+397. buildability statuses stay inside the declared scale
+398. every ledger row carries a non-empty needs description
+399. wall thickness is a magnitude: f(-delta) == f(+delta)
+400. orders_of_magnitude handles inf without a domain crash
+401. durations/counts/rates clamp: chain and Kerr cannot invert
+402. out-of-range time-warp index cannot wrap or crash
+403. huge time-warp index clamps to the top rung
+404. degenerate mesh inputs yield empty meshes, not crashes
+405. non-finite dims yield empty meshes, never nan vertices
+406. empty meshes normalise to (0,3) and stay renderable
+407. hostile mesh inputs degrade to empty finite meshes
+408. formatters coerce non-numeric input to nan, never crash
+409. numpy scalars are real numbers to _Dims and _finite
+410. hostile part explode and color mix degrade safely
+411. renderer pop array grows for late-added parts
+412. negative/nan dt leaves animation state untouched
+413. out-of-range face indices are dropped at mesh build
+414. out-of-range hover index resolves to no part
+415. non-Part entries and hostile order/assembly state degrade
+416. bar and render degrade on hostile surf/rect/frac
+417. project degrades hostile inputs, nan verts propagate
+418. colour and position sanitizers hold their contract
+419. nan energy maps to the empty end of a log bar
+420. _finite gate accepts reals, rejects nan/inf/non-numeric
+421. hostile core/world objects and attrs degrade, never crash
+422. non-numeric voyage state and dt degrade to nan, never crash
+423. poisoned voyage state is sanitized at the integrator
+424. nan radiator/coil state recovers, ledger stays finite
+425. corrupted ledger fails the honesty audit, never crashes it
+426. wrap_text accepts non-string input without crashing
+427. a nan check condition counts as FAIL, never PASS
+428. corrupted DIMS yields empty/degenerate output, never crashes
+429. poisoned core props/coils degrade, never claim exotic
+430. dead plant config yields inf/nan honestly, never crashes
+431. hostile arg sweep: geometry/text helpers degrade, never crash
+432. energy conditions: unknown beta -> UNKNOWN, not EXOTIC
+433. radiator physics reads DIMS live (no stale cached area)
+434. a dead-beam config terminates report_voyage, never spins 2M
+435. numeric helpers coerce hostile args to nan, never TypeError
+436. proper time on unknown state is unbounded, never a crash
+437. None sentinel on a defaulted param still means 'use default'
+438. ctc_exists never clears an unknown offset
+439. honesty_audit survives wrong-typed objects, fails closed
+440. a hostile traversal record prints, never crashes
+441. a deleted DIMS key reads nan, never KeyError
+442. counts and mesh resolutions are bounded against config bombs
+443. main() survives hostile argv without a raw exception
+444. crossing_time_s never divides by a dead beta
+445. a nan-poisoned beam terminates report_voyage too
+446. zero mix fraction bounds that isotope, never divides
+447. both mix fractions dead -> degenerate nan, not a crash
+448. non-numeric config reads as nan, never crashes or fabricates
+449. ship mass reads DIMS live (no import-time cache)
+450. multijump_plan bounds cycles: nan->empty, huge->1e6 cap
+451. world_verts(nan angle) stays finite
+452. ledger needs stats derive live (tape km, plates, sail km)
+453. every mass-budget line carries an operations row
+454. every operations row declares power, duty and failure
+455. parts book: every mass line is SPECIFIED (material + purpose + finite mass)
+456. parts book: every card carries its ops row
+457. parts book: card mass is DERIVED, not typed
+458. parts book: unknown part fails closed with the catalog
+459. R10 trace anomaly is negative and classical (not QI-bounded)
+460. R10 trace anomaly coherent amplification scales as factor^2
+461. R10 required coherent factor is at electroweak scale (not Planck)
+462. R3 classical condensate evades the QI bound
+463. R3 field amplitude is sub-VEV at the Higgs mass scale
+464. R3 hold time is fuel-limited not QI-limited
+465. R3 field amplitude scales as 1/b0 (larger throat needs less field)
+466. R1 sheath transfers tidal load to plasma shell
+467. R1 confinement field is finite and positive
+468. R1 plasma EOS approaches relativistic (w = 1/3)
+469. R9 shell material: plasma sound speed bounded by c
+470. R1 sheath: nan plasma density -> nan temp, not a fake 0 K
+471. R1 sheath: nan payload mass -> nan field, not a fake B
+472. R1 sheath: absurd payload size degrades, never overflows
+473. R7 nuclear-scale gamma crosses on the quantum source
+474. R7 macroscopic wavelength is QI-blocked (honest)
+475. R7 max quantum wavelength is nuclear-scale
+476. R11 monopole search: classical source is primary
+477. R11 monopole bounds are honest (all null results)
+478. R13 White 2011 is testable at interferometer sensitivity
+479. R13 White claim stays DISPUTED until verified
+480. WD-88 Field Car triggers at 88 mph exactly
+481. WD-88 is subluminal (not superluminal)
+482. WD-88 kinetic bill is positive and finite (no exotic matter)
+483. WD-88 needs no radiator at 39 m/s (subsonic)
+484. WD-88 ephemeris solves the same-road-spot return
+485. sheath stress: worst axis is radial (worst tidal load)
+486. sheath stress: all axes report finite stress
+487. sheath stress: confinement field is positive and finite
+488. sheath stress: radial tidal load > transverse
+489. deploy mission: one-way time is finite and positive
+490. deploy mission: return trip doubles the time
+491. deploy mission: ~9.9 yr to Proxima at beta 0.855
+492. scoop break-even: net-negative at pass-7 (honest)
+493. scoop break-even: ratio is finite and positive
+494. brake: magsail time is finite and positive
+495. brake: plasma clutch is useless in vacuum (honest)
+496. brake: beam brake is faster than sail drag
+497. WGS-84: equatorial radius is 6378.137 km
+498. WGS-84: polar radius is less than equatorial
+499. WGS-84: hostile latitude degrades to nan, never equator
+500. ISM spectrum: full spectrum exceeds proton floor
+501. ISM spectrum: dust component is finite
+502. self-gravity: phi is negative and finite
+503. self-gravity: phi/c^2 is negligible (honest)
+504. ISM abundance: local-bubble D/H within 10% of 2e-5
+505. ISM abundance: molecular cloud is enriched
+506. gate roster: 9 sites in the network registry
+507. gate roster: 6 sites deployed, 3 pending
+508. gate roster: LEO drifts against the pad (ISS effect)
+509. gate roster: every site reports a clock rate
+510. gate roster: DEEPWELL sits deep (rate << pad)
+511. construction ledger: 8 constructions listed
+512. construction ledger: non-QI-bounded count is 5
+513. construction ledger: ER=EPR honestly flagged non-traversable
+514. construction ledger: GJW stays Ford-Roman bounded
+515. construction ledger: every construction has a status
+516. parity: canonical verdict is SENDABLE on qcd sheathed
+517. parity: canonical verdict is BLOCKED on quantum source
+518. step14: fabrication procedure has 4 steps
+519. step14: coherent factor is positive and finite
+520. step14: status is NAMED PROCEDURE not NO FAB PATH
+521. conservation audit: 12 checks all honest
+522. conservation audit: every check has a description
+523. White 2011 tracking: status is DISPUTED (honest)
+524. White 2011 tracking: resolvable within a decade
+525. sheath materials: plasma is the only usable candidate
+526. sheath materials: diamond and SiC/W are honestly rejected
+527. selftest leaves DIMS uncorrupted (no stale restores)
+528. DE440 reader parses a valid SPK kernel
+529. DE440 kernel loads and upgrades earth_helio_pos
+530. DE440 outside coverage falls back to Kepler
+531. DE440 unload restores Kepler
+532. DE440 refuses a non-SPK file honestly
+533. hostile opt-arg: radiator_required_m2 degrades
+534. hostile opt-arg: qcd_trace_anomaly_spec coerces coherent_factor
+535. hostile opt-arg: classical_condensate_spec mu=0 is honest
+536. hostile opt-arg: chronology_horizon_probe hostile fractions
+537. hostile opt-arg: sheath_stress_spec axes degrade
+538. hostile all-defaults: warp_energy_integral bounds samples
+539. hostile all-defaults: max_time_displacement coerces inputs
+540. hostile all-defaults: mmp_tidal_mass_kg edge answers
+541. hostile all-defaults: summaries coerce their args
+542. hostile all-defaults: ism_abundance degrades region
+543. hostile all-defaults: build_portal_parts bounds detail
+544. 'gamma(%.2f) = 1/sqrt(1-beta^2)' % beta_test
+545. 'audit: %s' % name
+546. 'shape_f(R) = 0.5 at delta = %.0e' % delta_ext
+547. 'gamma(%.6f) is finite and positive' % beta_test
+548. "portal traversal handles payload='%s'" % payload_type
+549. 'chain of %d wormholes: offset = %d x single' % (N, N)
+550. warp_physics sync: shared physics produces identical results
+551. DE440 evaluates Earth<-Sun exactly
+552. DE440 chains through the barycenter
 
 ## Hover spec cards (every part, verbatim)
 
@@ -4851,10 +4892,10 @@ WORMHOLES & TIME MACHINES
    and does none of the things
    tipler_cylinder_offset(L_m, R_m, omega_rads, M_kg=None) -- Tipler cylinder
    CTC: maximum time displacement [s].
-   visser_shell_energy_j(a_m, M_kg) -- Total exotic energy of the Visser thin
-   shell [J] (negative).
-   visser_shell_mass_kg(a_m, M_kg) -- Exotic MASS of the Visser thin shell
-   [kg] (negative).
+   visser_shell_energy_j(a_m, M_kg=0.0) -- Total exotic energy of the Visser
+   thin shell [J] (negative).
+   visser_shell_mass_kg(a_m, M_kg=0.0) -- Exotic MASS of the Visser thin
+   shell [kg] (negative).
    visser_summary(a_m=None, M_kg=None) -- The Visser thin-shell wormhole,
    priced.
 
@@ -4927,7 +4968,9 @@ FORMATTING & MATH
    rot_z(a) --
 
 MISCELLANEOUS
+   body_pos_de440_m
    brake_time
+   canonical_dial_verdict
    car_casimir_j
    car_component_spec
    car_fault_effects
@@ -4944,9 +4987,14 @@ MISCELLANEOUS
    classical_condensate_spec
    cmb_temperature_view
    conservation_audit
+   cpc_backreaction_window_s
    crew_stores_ledger
+   de440_load
+   de440_status
+   de440_unload
    deployment_mission
    earth_helio_pos
+   earth_pos_de440_m
    earth_surface_offset
    fuel_boiloff_ledger
    gate_network_roster
@@ -4977,11 +5025,14 @@ MISCELLANEOUS
    star_doppler
    starfield_sky_view
    step14_fabrication
+   vacuum_polarization_j_m3
    wd88_field_car_spec
    wgs84_radius_m
    white_2011_test_protocol
+   white_2011_tracking
+   wormhole_construction_ledger
 
-INTERNAL HELPERS (51)
+INTERNAL HELPERS (53)
    _annulus_cylinder(r_out, r_in, z0, z1, seg=40) -- Hollow tube closed at
    both axial ends (a pipe with real wall thickness).
    _args_real(fn) -- Boundary coercion for helpers whose parameters are ALL
@@ -5004,6 +5055,7 @@ INTERNAL HELPERS (51)
    _dish(r_out, depth, z0, seg=28, rings=5, flip=False) -- A parabolic dish
    opening along +Z (deflector, rectenna collector).
    _earth_rate() --
+   _ensure_numpy() --
    _envelope_points() -- Extreme (radius, |z|) corners of every part that
    must live INSIDE the
    _finite(*vals) -- True only when every argument is a finite real number.
@@ -5063,6 +5115,8 @@ INTERNAL HELPERS (51)
    the UI redraws a few
    _wire_ellipsoid(a, b, c) -- Bubble wireframe: latitude ellipses plus three
    meridian loops, axes
+   _write_test_spk(path) -- Write a minimal but FORMAT-VALID DAF/SPK file for
+   self-tests:
    _xform(verts, mat=None, off=None) -- Bake a rotation and/or translation
    into a vertex list. Used for parts
    _xy(pos) -- Coerce a position-ish value to a finite (x, y) float pair or
@@ -7542,6 +7596,46 @@ and a `specs` list shown in the inspector card.
 Initialize self.  See help(type(self)) for accurate signature.
 ```
 
+### `SPKReader`
+
+```
+Minimal JPL DAF/SPK reader -- Chebyshev segments (types 2 and 3).
+
+load() returns None on any format violation -- an unreadable kernel is
+reported, never guessed.  position() resolves a target relative to a
+center through the segment graph (direct pair, reversed pair, or a
+chained hop through the solar-system barycenter / any intermediate),
+which is how real DE440 files store Earth (399 -> 3 -> 0, Sun 10 -> 0).
+```
+
+#### `SPKReader.__init__`
+
+```
+Initialize self.  See help(type(self)) for accurate signature.
+```
+
+#### `SPKReader._eval`
+
+```
+Position (km) of seg.target relative to seg.center at TDB s t.
+Type 2 array: N records of RSIZE doubles then INIT, INTLEN; each
+record [MID, RADIUS, 3xNCOEF].  Type 3 carries 6 coefficient
+blocks (pos + vel); we evaluate the first three.
+```
+
+#### `SPKReader._pos_wrt`
+
+```
+Resolve target wrt center through the segment graph (km).
+```
+
+#### `SPKReader.position`
+
+```
+Position of NAIF body `target` relative to `center` at TDB
+seconds past J2000 `t` [km], or None if no segment path covers it.
+```
+
 ### `ShipRenderer`
 
 ```
@@ -8040,6 +8134,17 @@ Bubble wireframe: latitude ellipses plus three meridian loops, axes
 (a, b, c) along (x, y, z) -- the car's long axis is z.
 ```
 
+### `_write_test_spk`
+
+```
+Write a minimal but FORMAT-VALID DAF/SPK file for self-tests:
+four Type-2 segments -- Earth(399) wrt Sun(10) direct, Earth wrt
+EMB(3), EMB(3) wrt SSB(0), and Sun(10) wrt SSB(0), so the chained
+resolution path is exercised as well as the direct pair.  All
+polynomials are linear in tau, so the reader's evaluation is checked
+EXACTLY, not approximately.
+```
+
 ### `_xform`
 
 ```
@@ -8137,6 +8242,16 @@ at a tenth of a light year -- which is exactly why the rectenna has to
 unfurl to 4 km and why the boost phase has a hard range limit.
 ```
 
+### `body_pos_de440_m`
+
+```
+NAIF body `target` relative to `center` [m, kernel frame] from the
+loaded kernel -- the general accessor behind earth_pos_de440_m.
+Resolves chains through barycenters via the segment graph, so
+(499, 10), (301, 399), (301, 0) all answer when the kernel covers
+them.  None when unloaded or out of coverage.
+```
+
 ### `boost_profile`
 
 ```
@@ -8201,6 +8316,19 @@ problem nobody has solved), IMPOSSIBLE (barred by theorem). Each line is
 rated on its hardest role, not its easiest. Each row carries a `needs`
 string with the quantities the line actually demands, derived live from
 DIMS so the ledger cannot drift out of sync with the ship.
+```
+
+### `canonical_dial_verdict`
+
+```
+Canonical send verdict -- the reference both programs check
+against (GAP G6).
+
+Warpdrive.py's `portal_traversal` and stargate.py's `gate_dial`
+must agree on whether a payload can be sent. This computes the
+verdict from first principles: the throat must be open (source
+not QI-bounded OR quantum source with short-enough crossing) AND
+the payload must survive the tidal load (sheath or g-limit).
 ```
 
 ### `car_casimir_j`
@@ -8379,6 +8507,11 @@ compute the vacuum polarization density. If it saturates (converges to
 a finite value as f -> 1), the Kim-Thorne cutoff is real and the throat
 survives. If it diverges, Hawking's chronology protection holds and the
 throat is destroyed. The gate IS the experiment.
+
+eps is the proper time remaining to horizon formation (D/c - offset):
+the density diverges as eps -> 0, so the probe passes the REMAINING
+time, never the accumulated offset. At/past the horizon (eps <= 0)
+the density is infinite -- divergent by definition.
 ```
 
 ### `classical_condensate_spec`
@@ -8425,7 +8558,11 @@ the forward CMB is a ~38 K microwave headlight.
 ### `conservation_audit`
 
 ```
-Conservation honesty audit (GAP G2) -- delegates to warp_physics.
+Programmatic conservation audit (GAP G2).
+
+Verifies the 12 honesty checks: no over-unity, exotic energy is
+OWED not credited, no velocity-dilation dividend, all approximations
+are flagged. Returns the audit status.
 ```
 
 ### `contrast_text`
@@ -8436,6 +8573,30 @@ Pick a readable text colour for a given background.
 Returns the light text colour if the background is dark, the dark colour
 if it is light -- the WCAG-style luminance threshold that keeps HUD text
 legible whether it sits on a dark panel or a bright filled bar.
+```
+
+### `cpc_backreaction_window_s`
+
+```
+The chronology-protection backreaction window  [s].
+
+Hawking's CPC expects vacuum fluctuations to destroy the throat AT
+the chronology horizon.  Kim & Thorne (1991) and Visser (1995) put a
+number on 'at': the vacuum polarization energy density diverges as
+
+    rho_vac ~ hbar / (4 pi^2 c D^2 eps^2)        [J/m^3]
+
+where eps is the proper time to horizon formation.  Setting rho to
+the Planck density c^5/(hbar G^2) gives the window where backreaction
+is unavoidable:
+
+    eps_planck = sqrt(hbar G^2) / (2 pi c^3 D)
+
+For D = 1 AU this is ~3e-65 s -- a fraction of a Planck time.  So the
+honest statement is: the throat survives until the LAST quantum-
+gravity tick before the horizon; whether it dies there is a question
+no classical or semiclassical theory can answer.  The model reports
+the window, not a verdict.
 ```
 
 ### `crew_stores_ledger`
@@ -8523,6 +8684,21 @@ destroy the throat at exactly the moment it would first close. Unproven --
 but it is the reason most physicists expect the answer to be no.
 ```
 
+### `de440_load`
+
+```
+Load a JPL DE440 (or compatible) SPK file as the ephemeris source.
+On failure the kernel stays unloaded and the programs keep their
+Kepler fallback -- an honest downgrade, never a silent half-load.
+```
+
+### `de440_unload`
+
+```
+Drop the loaded kernel (tests unload so Kepler-based checks keep
+their reference ephemeris).
+```
+
 ### `deployment_mission`
 
 ```
@@ -8572,6 +8748,15 @@ first order in eccentricity: r = a(1 - e cos M), true anomaly theta =
 M + 2e sin M, with M = 0 (perihelion) at t = 0.  When a DE440 kernel is
 loaded (--de440) the JPL tables answer instead -- ~2 km -> ~m accuracy
 (GAP D5).
+```
+
+### `earth_pos_de440_m`
+
+```
+Heliocentric Earth position [m, kernel frame] from the loaded
+DE440 kernel at model time t_s.  Returns None when no kernel is
+loaded or the epoch is outside coverage -- callers MUST keep the
+Kepler fallback branch; this is an upgrade path, not a replacement.
 ```
 
 ### `earth_surface_offset`
@@ -9625,13 +9810,22 @@ reactor coils, scaled to the tidal load.
 ### `sheath_materials`
 
 ```
-Sheath material candidates (GAP B4) -- delegates to warp_physics.
+Sheath material candidates (GAP B4).
+
+The sheath shell takes the throat's curvature load. The candidates
+from CeramicCement.py: nanotwinned diamond (24,900 MPa compressive),
+SiC/W composites, and the plasma confinement approach (R9).
 ```
 
 ### `sheath_stress_spec`
 
 ```
-Multi-axis sheath stress (GAP E1-E3) -- delegates to warp_physics.
+Multi-axis sheath stress analysis (GAP E1-E3).
+
+The tidal load is not uniform: the radial and transverse gradients
+differ by a factor of 2 (the geodesic deviation tensor). The sheath
+must confine the plasma pressure along every axis. This returns the
+per-axis stress and the worst-case confinement field.
 ```
 
 ### `ship_component_spec`
@@ -9763,7 +9957,12 @@ light, which is precisely why the front wall cannot be signalled.
 ### `step14_fabrication`
 
 ```
-Step-14 fabrication procedure (GAP B7) -- delegates to warp_physics.
+The step-14 fabrication procedure (GAP B7 / R14).
+
+The build manual's step 14 is 'the exotic energy source' -- the
+part marked NO FAB PATH. The named procedure: a nuclear compression
+cell + parametric resonator that drives the QCD trace anomaly into
+a coherent gluon condensate at the throat requirement.
 ```
 
 ### `text_shadow`
@@ -9795,6 +9994,15 @@ gives proportionally more offset.  This is the only mechanism that can
 give more than elapsed-time displacement in a single traversal.
 Requires an infinite cylinder (or a finite one with wrap-around) --
 the infinite case is a mathematical idealization, not a buildable object.
+```
+
+### `vacuum_polarization_j_m3`
+
+```
+Diverging vacuum polarization density near the chronology horizon
+    rho_vac = hbar / (4 pi^2 c D^2 eps^2)    [J/m^3]
+-- the number that blows up as eps -> 0, honest to within the
+semiclassical model's reach.
 ```
 
 ### `vgradient`
@@ -9932,6 +10140,27 @@ testable at interferometer sensitivity -- a LIGO-class interferometer
 distortion at lab scale.
 ```
 
+### `white_2011_tracking`
+
+```
+White 2011 verification tracking (GAP J2).
+
+Tracks the literature status of the x1e38 thick-wall claim. If an
+independent verification or refutation appears, the claim status
+updates. Until then it stays DISPUTED.
+```
+
+### `wormhole_construction_ledger`
+
+```
+The negative-energy reduction ladder as a live ledger (GAP J3).
+
+All constructions in the goal's section-4 ladder, priced against the
+b0 throat requirement. Each entry: the construction, its exotic
+bill, its QI status, and its honesty flag. New constructions are
+appended here as they are resolved.
+```
+
 ### `york_theta`
 
 ```
@@ -9954,13 +10183,25 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  -*- coding: utf-8 -*-
 ```
 
-#### line 139
+#### line 137
 
 ```
- Shared physics module (GAP K1): identical math, imported not duplicated.
+ numpy is the one hard dependency. If it is absent we provision it rather
+ than dying on the import: a bare interpreter re-executes into a .venv
+ beside this file (creating and populating it first when necessary), while
+ an interpreter that is already a venv -- or a ``import Warpdrive`` module
+ context from the audit tools -- gets numpy pip-installed directly.
 ```
 
-#### line 146
+#### line 199
+
+```
+ Shared physics module (GAP K1): canonical reference for the sync
+ cross-check only -- every function below is implemented inline, so the
+ program runs identical with or without the module present.
+```
+
+#### line 208
 
 ```
  =============================================================================
@@ -9968,13 +10209,13 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  =============================================================================
 ```
 
-#### line 162
+#### line 224
 
 ```
  Derived reference scales ----------------------------------------------------
 ```
 
-#### line 165
+#### line 227
 
 ```
                                                   "stiffness of spacetime": the
@@ -9984,25 +10225,25 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
                                                   a dimensionless geometry factor.
 ```
 
-#### line 175
+#### line 237
 
 ```
  Astronomical reference values ----------------------------------------------
 ```
 
-#### line 187
+#### line 249
 
 ```
  Target system ---------------------------------------------------------------
 ```
 
-#### line 191
+#### line 253
 
 ```
  Interstellar medium (local interstellar cloud, warm neutral) ----------------
 ```
 
-#### line 196
+#### line 258
 
 ```
  =============================================================================
@@ -10013,7 +10254,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  radiator sizing, the energy ladder and the voyage all move together.
 ```
 
-#### line 203
+#### line 265
 
 ```
    SCALE-DOWN NOTE (WD-1m3 "Miniframe III" refit): every hull/coil/radiator
@@ -10150,39 +10391,39 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
        portal-gate dimension (a separate installation, not the ship).
 ```
 
-#### line 344
+#### line 406
 
 ```
  Missing keys degrade to NaN too -- a deleted spec is unknown state,
  and honest NaN propagation beats a KeyError crash.
 ```
 
-#### line 361
+#### line 423
 
 ```
  --- Warp bubble geometry (the spacetime, not the hardware) -----------
 ```
 
-#### line 363
+#### line 425
 
 ```
                                 -- x2 again (1.83x the original WD-1)
 ```
 
-#### line 365
+#### line 427
 
 ```
                                 a SPACETIME parameter, not structure:
                                 it does not scale with the hull
 ```
 
-#### line 368
+#### line 430
 
 ```
                                 (f > 0.9997 there) -- see flat_interior_r()
 ```
 
-#### line 370
+#### line 432
 
 ```
  --- Main warp ring (the shift-vector shell -- the actual "drive") ----
@@ -10191,19 +10432,19 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  its stress-energy has to be where the curvature is.
 ```
 
-#### line 377
+#### line 439
 
 ```
                                 -- x2: shell stress scales with span
 ```
 
-#### line 381
+#### line 443
 
 ```
  --- Superconducting field coils (96, one per ring sector) ------------
 ```
 
-#### line 384
+#### line 446
 
 ```
                                 ring tube: tube dia + 2 x standoff
@@ -10212,7 +10453,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
                                 it energises)
 ```
 
-#### line 393
+#### line 455
 
 ```
                                 engineering J_e of the REBCO tape:
@@ -10224,102 +10465,102 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
                                 machine rather than claimed as savings
 ```
 
-#### line 401
+#### line 463
 
 ```
                                 winding pack inner radius [m] -- x2
 ```
 
-#### line 404
+#### line 466
 
 ```
  --- Fore / aft shaping rings (set the front-back asymmetry) ----------
 ```
 
-#### line 410
+#### line 472
 
 ```
  --- Crew hull (flat spacetime inside -- ordinary ship engineering) ---
 ```
 
-#### line 415
+#### line 477
 
 ```
                                 LINEAR in hull radius: 32.0 m returns
                                 exactly 2x WD-1's 0.22 m wall
 ```
 
-#### line 418
+#### line 480
 
 ```
                                 radius (the nose/aft taper) --
                                 dimensionless shape factor, unchanged
 ```
 
-#### line 422
+#### line 484
 
 ```
                                 stress ~ p L^2 / t^2, doubled span needs
                                 doubled thickness for the same margin
 ```
 
-#### line 425
+#### line 487
 
 ```
                                 -- x2 with the hull radius
 ```
 
-#### line 429
+#### line 491
 
 ```
                                 (ISS ECLSS class: food + net water
                                 + net O2 + hygiene)            [kg/d]
 ```
 
-#### line 434
+#### line 496
 
 ```
                                 hypervelocity (~50x)
 ```
 
-#### line 436
+#### line 498
 
 ```
                                 ~20 t Proxima burn + ~50% reserve [kg]
 ```
 
-#### line 446
+#### line 508
 
 ```
                                 overall-length figure [m] -- x2
 ```
 
-#### line 448
+#### line 510
 
 ```
  --- Structural pylons hull -> ring -----------------------------------
 ```
 
-#### line 453
+#### line 515
 
 ```
                                 2x span needs ~2x thickness to hold the
                                 same bending/buckling margin
 ```
 
-#### line 457
+#### line 519
 
 ```
  --- D-3He fusion reactor (the housekeeping plant) --------------------
 ```
 
-#### line 461
+#### line 523
 
 ```
                                 t = P*r/sigma is linear in radius
 ```
 
-#### line 464
+#### line 526
 
 ```
                                 typed: beta=0.99 cruise electrical load
@@ -10331,19 +10572,19 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
                                 the same as pass 6
 ```
 
-#### line 473
+#### line 535
 
 ```
  --- Antimatter store (peak fold transitions only) --------------------
 ```
 
-#### line 479
+#### line 541
 
 ```
                                 with the kinetic-energy bill it buffers
 ```
 
-#### line 481
+#### line 543
 
 ```
  --- SMES field-transient buffer (superconducting magnetic store) -----
@@ -10353,19 +10594,19 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  pretends otherwise.
 ```
 
-#### line 493
+#### line 555
 
 ```
  --- Casimir negative-energy lattice (96 cassettes in the ring wall) ---
 ```
 
-#### line 498
+#### line 560
 
 ```
                                 the ship's macroscopic scale)
 ```
 
-#### line 502
+#### line 564
 
 ```
  --- Waste-heat radiators (sized against the REAL waste heat) ---------
@@ -10377,38 +10618,38 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  the tips stay inside the flat interior (the bubble doubled with it).
 ```
 
-#### line 518
+#### line 580
 
 ```
                                 panel needs ~2x depth for the same
                                 bending stiffness (I ~ t^3 term)
 ```
 
-#### line 522
+#### line 584
 
 ```
  --- Cryoplant (holds the HTS coils at 18 K) --------------------------
 ```
 
-#### line 528
+#### line 590
 
 ```
                                 ring major radius (envelope check only)
 ```
 
-#### line 530
+#### line 592
 
 ```
  --- Navigation deflector (subwarp dust shield) -----------------------
 ```
 
-#### line 536
+#### line 598
 
 ```
  --- Reaction control (subwarp only -- ion / VASIMR pods) -------------
 ```
 
-#### line 542
+#### line 604
 
 ```
  --- Boost receiver (the stellar-tap rectenna) ------------------------
@@ -10418,7 +10659,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  range regardless of ship size (see beam_spot_m()).
 ```
 
-#### line 550
+#### line 612
 
 ```
                                 unchanged: set by beam diffraction at the
@@ -10426,7 +10667,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
                                 ship size
 ```
 
-#### line 557
+#### line 619
 
 ```
  --- Wormhole portal gate (Morris-Thorne throat) ----------------------
@@ -10437,7 +10678,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  part of the ship being resized here.
 ```
 
-#### line 569
+#### line 631
 
 ```
  --- Magnetic sail (the only credible way to STOP) --------------------
@@ -10449,13 +10690,13 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  printed, not hidden.
 ```
 
-#### line 578
+#### line 640
 
 ```
                                 the same loop-centre field (B ~ I/r)
 ```
 
-#### line 647
+#### line 709
 
 ```
  Overall envelope, derived from the geometry the renderer actually builds:
@@ -10465,7 +10706,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  aboard is wider.
 ```
 
-#### line 660
+#### line 722
 
 ```
  Power plant / thermal balance ----------------------------------------------
@@ -10476,25 +10717,25 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
    hotel_mw   : life support / compute / sensors ~ crew headcount (6/12)
 ```
 
-#### line 668
+#### line 730
 
 ```
                                 -- x2 with the doubled crew
 ```
 
-#### line 670
+#### line 732
 
 ```
                                 96 HTS coils at cruise [MW] -- ~S^3
 ```
 
-#### line 673
+#### line 735
 
 ```
                                 [MW] -- ~S^2 over the ring surface
 ```
 
-#### line 679
+#### line 741
 
 ```
                                 mission infrastructure sized to the
@@ -10503,20 +10744,20 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
                                 ~17 ppm of L_sun (6.4e18 / 3.828e26).
 ```
 
-#### line 688
+#### line 750
 
 ```
  Storage / drive control -----------------------------------------------------
 ```
 
-#### line 700
+#### line 762
 
 ```
  Shell shape-servo endurance: seconds to lose full integrity at unit stress
  (stress = fractional overrun of the thermal, power or wall-thickness limits).
 ```
 
-#### line 704
+#### line 766
 
 ```
  Historical negative-energy reduction ladder (the literature, cited) ---------
@@ -10525,7 +10766,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  solution (positive-energy) or a refuted claim.
 ```
 
-#### line 724
+#### line 786
 
 ```
  =============================================================================
@@ -10533,7 +10774,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  =============================================================================
 ```
 
-#### line 765
+#### line 827
 
 ```
  =============================================================================
@@ -10550,93 +10791,93 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  display libraries installed.
 ```
 
-#### line 958
+#### line 1029
 
 ```
  sub-3.5 m source meshes (pods, cassettes, collars, struts) are
  droppable while the camera is moving -- interaction LOD
 ```
 
-#### line 1075
+#### line 1146
 
 ```
  per-part world centroids + bounding radii, so the frame can build
  hover/label screeninfo without per-part vstacks
 ```
 
-#### line 1104
+#### line 1175
 
 ```
  ---- primitive builders ----------------------------------------------------
 ```
 
-#### line 1114
+#### line 1185
 
 ```
  256 segments is already far beyond any visible difference; an uncapped
  count lets a hostile seg value request a billion-vertex linspace.
 ```
 
-#### line 1376
+#### line 1447
 
 ```
  islice before list(): a hostile iterable (range(10**9)) must not
  be allowed to materialize into gigabytes of sections.
 ```
 
-#### line 1431
+#### line 1502
 
 ```
  islice first: list() on range(10**9) would materialize gigabytes
  before any length check could run.
 ```
 
-#### line 1560
+#### line 1631
 
 ```
  subtle border on the label background for contrast against bright stars
 ```
 
-#### line 1565
+#### line 1636
 
 ```
  glow dot: additive halo + solid centre, so the leader dot reads over
  any background (LS.py's additive-blend pattern applied to a point)
 ```
 
-#### line 1605
+#### line 1676
 
 ```
  pre-merge both LODs now so the first settled frame after any
  interaction doesn't pay the one-time _prep_part cost mid-drag
 ```
 
-#### line 1627
+#### line 1698
 
 ```
  ---- camera -----------------------------------------------------------
 ```
 
-#### line 1661
+#### line 1732
 
 ```
  ---- view state -------------------------------------------------------
 ```
 
-#### line 1669
+#### line 1740
 
 ```
  leaving the puzzle restores the whole car -- otherwise parts
  past the assembly cursor stay painted as pending ghosts
 ```
 
-#### line 1731
+#### line 1802
 
 ```
  ---- the painter ------------------------------------------------------
 ```
 
-#### line 1765
+#### line 1836
 
 ```
  Interaction LOD + overscan frame cache. While the camera or
@@ -10648,7 +10889,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  than repainting -- pans and idle frames cost one blit.
 ```
 
-#### line 1778
+#### line 1849
 
 ```
  Angles only matter when some mesh actually spins (spin != 0
@@ -10658,13 +10899,13 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  every frame and the model would never finish drawing.
 ```
 
-#### line 1820
+#### line 1891
 
 ```
  hover picking still runs on a cached frame (shifted coords)
 ```
 
-#### line 1834
+#### line 1905
 
 ```
  continue an in-progress chunked hi repaint: the emit results live
@@ -10672,14 +10913,14 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  lo underlay -- the settle hitch becomes a progressive fill
 ```
 
-#### line 1867
+#### line 1938
 
 ```
  the lo underlay was painted at _cpan, the hi paint at
  prog["ppan"] -- each blits at its own shift
 ```
 
-#### line 1899
+#### line 1970
 
 ```
  final frame: the hi surface is complete -- blitting
@@ -10687,7 +10928,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  around the silhouette, so composite target alone
 ```
 
-#### line 1932
+#### line 2003
 
 ```
  Repaint target: an overscan alpha surface that stores the model
@@ -10698,54 +10939,54 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  go into a FRESH surface, not the reused cache.
 ```
 
-#### line 1975
+#### line 2046
 
 ```
  faces smaller than ~16 px^2 of the coarse build are invisible while
  the view is moving -- equivalent to ~2 px^2 at full tessellation
 ```
 
-#### line 1987
+#### line 2058
 
 ```
  faces past fog_d0 fade toward the background; full mist at fog_d1
 ```
 
-#### line 1992
+#### line 2063
 
 ```
  layout pass first: the global fast path is legal only when no
  part is displaced or dimmed this frame
 ```
 
-#### line 2020
+#### line 2091
 
 ```
  ---- global fast path: one transform, one projection, one
  emit pass over per-length face groups ---------------------
 ```
 
-#### line 2129
+#### line 2200
 
 ```
  exact-length point rows straight from the cull gathers --
  no padded gather, no whole-model sxy stack
 ```
 
-#### line 2153
+#### line 2224
 
 ```
  wires join the same depth-sorted list as the facets
 ```
 
-#### line 2201
+#### line 2272
 
 ```
  per-part screeninfo without per-part vstacks: project each
  merged centroid and scale the world bounding radius
 ```
 
-#### line 2309
+#### line 2380
 
 ```
  wires go into the SAME depth-sorted list as the solid
@@ -10753,14 +10994,14 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  bubble shell drew itself over the hull it surrounds
 ```
 
-#### line 2366
+#### line 2437
 
 ```
  drop faces that can never paint a pixel: entirely off the
  draw rect or smaller than a quarter-pixel
 ```
 
-#### line 2388
+#### line 2459
 
 ```
  closed solids: a face pointing away can never be the
@@ -10768,20 +11009,20 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  dishes, plates and other open sheets keep both sides.
 ```
 
-#### line 2401
+#### line 2472
 
 ```
  enhanced three-component lighting, vectorized over the kept
  faces: ambient + diffuse + rim (sky bounce on away faces)
 ```
 
-#### line 2409
+#### line 2480
 
 ```
  depth fog toward the background colour, same curve as before
 ```
 
-#### line 2412
+#### line 2483
 
 ```
  per-face base colours with the same dynamic overrides
@@ -10789,7 +11030,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  bubble fade, dimming, highlight
 ```
 
-#### line 2459
+#### line 2530
 
 ```
  python-native lists index and iterate faster than numpy
@@ -10798,7 +11039,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  and each polygon carries only real points, not padded rows
 ```
 
-#### line 2494
+#### line 2565
 
 ```
  flatten every block's rows into contiguous lists once, so the
@@ -10806,7 +11047,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  produces exact-length point lists already
 ```
 
-#### line 2528
+#### line 2599
 
 ```
  progressive hi repaint: the settled pose equals the lo frame's
@@ -10814,19 +11055,19 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  no 100ms freeze, detail materializes over ~3 frames
 ```
 
-#### line 2574
+#### line 2645
 
 ```
  pick coords live in the paint target's space; offset to screen
 ```
 
-#### line 2587
+#### line 2658
 
 ```
  stash the painted frame for pan-shift / idle blits
 ```
 
-#### line 2617
+#### line 2688
 
 ```
  =============================================================================
@@ -10848,7 +11089,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  module integrates the results rather than quoting them.
 ```
 
-#### line 2782
+#### line 2853
 
 ```
  Fold sqrt(h) into the spike BEFORE squaring: sum w r^2 (d sqrt h)^2 / 3 is
@@ -10857,7 +11098,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  keeps the razor-wall limit finite exactly as far as the true value is.
 ```
 
-#### line 2843
+#### line 2914
 
 ```
  f'' VANISHES exactly at r = R -- the crest of f' is a stationary point --
@@ -10865,19 +11106,19 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  shear peaks on the shoulders, at sigma u ~ +/- 0.66, so scan for it.
 ```
 
-#### line 2871
+#### line 2942
 
 ```
  --- Casimir effect: the ONLY laboratory-verified negative energy density ----
 ```
 
-#### line 2909
+#### line 2983
 
 ```
  --- Energy conditions -------------------------------------------------------
 ```
 
-#### line 2943
+#### line 3022
 
 ```
  --- Barrier engineering analysis -------------------------------------------
@@ -10887,47 +11128,47 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  to (c) is always "no" for the five hard barriers -- that is the honest result.
 ```
 
-#### line 2961
+#### line 3040
 
 ```
  1. Survivable bubble wall (tidal gradient across the wall)
     a_wall = beta c^2 |f''|_max L; at beta=1, L=2m this is ~1e16 g
 ```
 
-#### line 2966
+#### line 3045
 
 ```
  Route: make delta -> 0 (thinner wall).  But QI forbids delta < 100 L_P.
 ```
 
-#### line 2971
+#### line 3050
 
 ```
  2. Superluminal flight (NEC violation, SSV theorem)
     Theorem: ANY v > c warp violates NEC.  No route.
 ```
 
-#### line 2977
+#### line 3056
 
 ```
  3. Negative energy at the required scale
     Need |E| at delta=1m; have |Casimir|.
 ```
 
-#### line 2981
+#### line 3060
 
 ```
  Route: more Casimir cassettes.  How many?
 ```
 
-#### line 2985
+#### line 3064
 
 ```
  4. Steering above beta = 1 (horizon lock)
     Theorem: forward wall is causally disconnected.  No route.
 ```
 
-#### line 2989
+#### line 3068
 
 ```
  5. Thermal survival above beta = 1
@@ -10935,25 +11176,25 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
     Find the beta where T crosses the limit
 ```
 
-#### line 3000
+#### line 3079
 
 ```
  Route: more radiator area.  How much?
 ```
 
-#### line 3005
+#### line 3084
 
 ```
  6. Ford-Roman wall thickness (QI on wall)
 ```
 
-#### line 3011
+#### line 3090
 
 ```
  7. Quantum inequality on wormhole throat
 ```
 
-#### line 3018
+#### line 3097
 
 ```
  8. Causality / CTC (chronology protection)
@@ -10961,7 +11202,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
     the throat to be destroyed at the chronology horizon.
 ```
 
-#### line 3111
+#### line 3190
 
 ```
  =============================================================================
@@ -10969,25 +11210,25 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  =============================================================================
 ```
 
-#### line 3127
+#### line 3206
 
 ```
  main warp ring: a SHELL of wall thickness ring_wall_m, not a solid torus
 ```
 
-#### line 3131
+#### line 3210
 
 ```
  fore + aft shaping rings
 ```
 
-#### line 3135
+#### line 3214
 
 ```
  HTS field coils: annular winding pack on a named standoff from the tube
 ```
 
-#### line 3141
+#### line 3220
 
 ```
  crew hull: pressure shell + decks (hull_shell_rfrac / deck_inset_m are
@@ -10995,40 +11236,40 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  inset is a length and scales with the hull)
 ```
 
-#### line 3151
+#### line 3230
 
 ```
  power / thermal plant
 ```
 
-#### line 3165
+#### line 3244
 
 ```
  structure and appendages
 ```
 
-#### line 3178
+#### line 3257
 
 ```
  fuel is a real payload line: the reactor ledger burns it, so the
  BOM must carry it AND the cryo tankage that holds it
 ```
 
-#### line 3182
+#### line 3261
 
 ```
  the dish the ship talks home on -- spent by the downlink ledger,
  so the BOM must pay for it
 ```
 
-#### line 3193
+#### line 3272
 
 ```
  no module-level cache: DIMS is mutable, so every consumer calls
  ship_mass_kg() live (same convention as radiator_area_m2/plant_electric_w)
 ```
 
-#### line 3219
+#### line 3298
 
 ```
  =============================================================================
@@ -11036,44 +11277,44 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  =============================================================================
 ```
 
-#### line 3374
+#### line 3454
 
 ```
  convert delivered energy to speed through the relativistic ledger
 ```
 
-#### line 3419
+#### line 3504
 
 ```
  --- Magnetic sail: the only credible brake ---------------------------------
 ```
 
-#### line 3508
+#### line 3593
 
 ```
  --- Interstellar medium loading on the bubble wall -------------------------
 ```
 
-#### line 3531
+#### line 3616
 
 ```
  --- Comparison baseline: an honest relativistic rocket ----------------------
 ```
 
-#### line 3540
+#### line 3625
 
 ```
  No rocket makes the trip at or above lightspeed: the proper time is
  imaginary there, and the capped gamma would fake a finite answer.
 ```
 
-#### line 3556
+#### line 3641
 
 ```
  --- Formatters --------------------------------------------------------------
 ```
 
-#### line 3682
+#### line 3767
 
 ```
  =============================================================================
@@ -11099,7 +11340,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  the DILATION view draws.
 ```
 
-#### line 3732
+#### line 3817
 
 ```
  --- Gravitational potential along the route --------------------------------
@@ -11107,7 +11348,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  underneath both, and the ship's own (utterly negligible) self-gravity.
 ```
 
-#### line 3736
+#### line 3821
 
 ```
  The inner floor of each well is the ORBIT the ship actually occupies at that
@@ -11116,7 +11357,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  drift the model reports is the drift the crew would really accumulate.
 ```
 
-#### line 3747
+#### line 3832
 
 ```
                                 (v_circ^2/c^2 ~ (220 km/s)^2/c^2, order 1e-6);
@@ -11124,38 +11365,38 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
                                 -- carried anyway so the ledger is complete.
 ```
 
-#### line 3876
+#### line 3962
 
 ```
  delta = gamma(1 + beta cos(theta_true)) -- the true-source-angle
  form; equivalent to 1/(gamma(1 - beta cos(theta_apparent)))
 ```
 
-#### line 3978
+#### line 4064
 
 ```
  what shield depth makes this crossing survivable (5 Sv limit)?
 ```
 
-#### line 4164
+#### line 4254
 
 ```
  RF leg: ship dish vs a 34-m pad-class receiver, X-band
 ```
 
-#### line 4173
+#### line 4263
 
 ```
  optical leg: 1 um, same apertures both ends
 ```
 
-#### line 4178
+#### line 4268
 
 ```
  photon-limited channel ~1 bit per detected photon class
 ```
 
-#### line 4223
+#### line 4313
 
 ```
  =============================================================================
@@ -11185,7 +11426,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
    3. what happens when you have one anyway (answer: you have a time machine).
 ```
 
-#### line 4346
+#### line 4439
 
 ```
  --- The full Morris-Thorne metric, not just the throat ----------------------
@@ -11207,7 +11448,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  the throat. The exotic bill is structural.
 ```
 
-#### line 4459
+#### line 4552
 
 ```
  --- Ford-Roman quantum inequalities: how long can you hold the throat? -----
@@ -11223,7 +11464,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  indefinitely with a Casimir pulse -- the pulse decays, and the throat closes.
 ```
 
-#### line 4514
+#### line 4607
 
 ```
  --- Maldacena, Milekhin & Popov (2020): the wormhole that works on paper ---
@@ -11249,13 +11490,13 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  Maldacena, Milekhin & Popov, Phys. Rev. Lett. 125, 031602 (2020).
 ```
 
-#### line 4594
+#### line 4694
 
 ```
  Schwarzschild radius of the BH (throat scale)
 ```
 
-#### line 4596
+#### line 4696
 
 ```
  Casimir energy that holds it open. The energy density of massless
@@ -11266,9 +11507,10 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  count (which is enormous for a near-extremal BH) and a logarithmic
  throat-length factor, both of which raise the true value. But the
  sign, the quantum-field origin, and the 1/r_s scaling are correct.
+ A zero-mass hole is a zero-size cavity: E -> -inf, honestly.
 ```
 
-#### line 4618
+#### line 4720
 
 ```
  --- Visser thin-shell wormhole (1995): a different cut at the same problem --
@@ -11281,19 +11523,19 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  need to violate the NEC on a sheet, not throughout a volume.
 ```
 
-#### line 4678
+#### line 4784
 
 ```
  --- The part where it becomes a time machine -------------------------------
 ```
 
-#### line 4729
+#### line 4873
 
 ```
  --- The teleporter that actually exists ------------------------------------
 ```
 
-#### line 4758
+#### line 4902
 
 ```
  --- Time-displacement amplification mechanisms --------------------------------
@@ -11304,7 +11546,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  mechanism that general relativity admits on paper.
 ```
 
-#### line 4811
+#### line 4955
 
 ```
  Simplified Tipler formula: offset proportional to path length
@@ -11313,14 +11555,14 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  L and R are magnitudes.
 ```
 
-#### line 4860
+#### line 5004
 
 ```
  The displacement per orbit is bounded by the spin period
  For near-extremal Kerr: delta_t ~ 2*pi*a/c per orbit
 ```
 
-#### line 4916
+#### line 5061
 
 ```
  --- MULTI-JUMP: iterated portal traversal with external repositioning --------
@@ -11346,82 +11588,82 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
    chronology protection; it multiplies its exposure.
 ```
 
-#### line 4939
+#### line 5084
 
 ```
  ISM isotope content for the scoop-enrichment model (number fractions):
 ```
 
-#### line 4944
+#### line 5089
 
 ```
  D-3He mix the reactor burns: 2 parts D to 3 parts 3He by mass
 ```
 
-#### line 4947
+#### line 5092
 
 ```
  Fixed per-hop overhead: throat traversal + docking turnaround [s]
 ```
 
-#### line 4975
+#### line 5120
 
 ```
  mass fractions: H dominates; D is 2x protium mass; He is 4x; 3He is 3x
 ```
 
-#### line 5052
+#### line 5197
 
 ```
  rate_diff is |rate_a - rate_b| of two clock rates in [0, 1]: |diff| <= 1.
  A nan input must propagate into the ledger, not clamp to max desync.
 ```
 
-#### line 5067
+#### line 5212
 
 ```
  a negative hop count is no plan; the per-cycle ledger bounds at 1e6
  hops -- a plan beyond that is a divergent recurrence, not an itinerary
 ```
 
-#### line 5131
+#### line 5276
 
 ```
  inf/nan ledgers cannot claim sustainability -- honesty rule:
  a check you cannot measure counts as FAIL, never PASS
 ```
 
-#### line 5160
+#### line 5305
 
 ```
  Ford-Roman: how long can quantum fields hold THIS throat open?
 ```
 
-#### line 5178
+#### line 5323
 
 ```
  --- full Morris-Thorne metric ---
 ```
 
-#### line 5183
+#### line 5328
 
 ```
  --- Ford-Roman quantum inequality ---
 ```
 
-#### line 5189
+#### line 5334
 
 ```
  --- Maldacena-Milekhin-Popov (2020) ---
 ```
 
-#### line 5191
+#### line 5336
 
 ```
  --- Visser thin-shell (1989/1995) ---
 ```
 
-#### line 5198
+#### line 5343
 
 ```
  =============================================================================
@@ -11455,154 +11697,154 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  is Morris-Thorne 1988, and the QI hold time is Ford-Roman 1997.
 ```
 
-#### line 5324
+#### line 5469
 
 ```
  a nan separation must stay nan downstream, not become a zero separation
 ```
 
-#### line 5326
+#### line 5471
 
 ```
  --- WHERE: mouth B's location is just where it is ----------------------
  The wormhole connects A to B.  You cannot choose the exit independently.
 ```
 
-#### line 5329
+#### line 5474
 
 ```
  --- WHEN: the clock desynchronisation ----------------------------------
 ```
 
-#### line 5333
+#### line 5478
 
 ```
  If offset > 0, B is behind A.  Stepping A->B arrives offset_s in B's past
  relative to A's present.  The arrival time at B, measured in A's frame:
 ```
 
-#### line 5337
+#### line 5482
 
 ```
  --- CTC check ----------------------------------------------------------
 ```
 
-#### line 5340
+#### line 5485
 
 ```
  How far from CTC onset: negative = safe, positive = time machine exists
 ```
 
-#### line 5342
+#### line 5487
 
 ```
  Time until CTC onset at the current rate difference (independent of
  how long has already elapsed -- this is the characteristic timescale)
 ```
 
-#### line 5346
+#### line 5491
 
 ```
  --- WHETHER you survive the crossing -----------------------------------
 ```
 
-#### line 5348
+#### line 5493
 
 ```
  Photons have no size -- tidal forces cannot tear them apart.
 ```
 
-#### line 5358
+#### line 5503
 
 ```
  --- WHETHER the throat is still open -----------------------------------
 ```
 
-#### line 5363
+#### line 5508
 
 ```
  --- the exotic energy the throat demands (to hold open for the crossing)
 ```
 
-#### line 5368
+#### line 5513
 
 ```
  --- verdicts -----------------------------------------------------------
 ```
 
-#### line 5422
+#### line 5567
 
 ```
  --- WHERE ---
 ```
 
-#### line 5425
+#### line 5570
 
 ```
  --- WHEN ---
 ```
 
-#### line 5436
+#### line 5581
 
 ```
  --- SURVIVAL ---
 ```
 
-#### line 5442
+#### line 5587
 
 ```
  --- THROAT ---
 ```
 
-#### line 5450
+#### line 5595
 
 ```
  --- VERDICTS ---
 ```
 
-#### line 5470
+#### line 5615
 
 ```
  --- SCENARIO 1: a signal through the spec'd gate, no desynchronisation --
 ```
 
-#### line 5480
+#### line 5625
 
 ```
  --- SCENARIO 2: a person through the survivable throat, no desync ------
 ```
 
-#### line 5494
+#### line 5639
 
 ```
  --- SCENARIO 3: a person, mouth B parked in a gravity well -------------
 ```
 
-#### line 5515
+#### line 5660
 
 ```
  --- SCENARIO 4: time machine -- mouth B at neutron-star depth, 20 yr ---
 ```
 
-#### line 5538
+#### line 5683
 
 ```
  --- SCENARIO 5: mouth B carried by relativistic rocket -----------------
 ```
 
-#### line 5552
+#### line 5697
 
 ```
  --- SCENARIO 6: mouth B carried by WARP DRIVE (the fast thing) ---------
 ```
 
-#### line 5556
+#### line 5701
 
 ```
  Warp interior is flat: no kinematic dilation.  Only gravitational.
 ```
 
-#### line 5566
+#### line 5711
 
 ```
  --- MAXIMIZED TIME-TRAVEL SCENARIOS ------------------------------------
@@ -11615,25 +11857,25 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  move.
 ```
 
-#### line 5579
+#### line 5724
 
 ```
  SCENARIO 7: maximum desynchronization, minimum separation
 ```
 
-#### line 5605
+#### line 5750
 
 ```
  SCENARIO 8: maximum backward jump -- 100 years of desynchronization
 ```
 
-#### line 5624
+#### line 5769
 
 ```
  SCENARIO 9: extreme -- just above a black hole horizon + 0.999c
 ```
 
-#### line 5647
+#### line 5792
 
 ```
  --- AMPLIFICATION MECHANISMS --------------------------------------------
@@ -11644,49 +11886,49 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  displacement for every mechanism GR admits on paper.
 ```
 
-#### line 5661
+#### line 5806
 
 ```
  Mechanism 1: Chain of wormholes
 ```
 
-#### line 5673
+#### line 5818
 
 ```
  Mechanism 2: Nested wormholes
 ```
 
-#### line 5684
+#### line 5829
 
 ```
  Mechanism 3: Tipler cylinder
 ```
 
-#### line 5687
+#### line 5832
 
 ```
  At chronology horizon omega*R = c, displacement = L/c
 ```
 
-#### line 5705
+#### line 5850
 
 ```
  Mechanism 4: Gott cosmic strings
 ```
 
-#### line 5720
+#### line 5865
 
 ```
  Mechanism 5: Kerr black-hole CTC
 ```
 
-#### line 5736
+#### line 5881
 
 ```
  Summary
 ```
 
-#### line 5762
+#### line 5907
 
 ```
  --- MULTI-JUMP: iterated traversal with external repositioning ----------
@@ -11696,37 +11938,37 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  The mouths keep desyncing meanwhile, so each hop's offset grows.
 ```
 
-#### line 5781
+#### line 5926
 
 ```
  Backward loop
 ```
 
-#### line 5796
+#### line 5941
 
 ```
  Forward loop
 ```
 
-#### line 5809
+#### line 5954
 
 ```
  Energy + refueling ledger
 ```
 
-#### line 5829
+#### line 5974
 
 ```
  Scoop parity: yield ~ beta, burn has a cryo+hotel floor ~0.11 kg/day
 ```
 
-#### line 5847
+#### line 5992
 
 ```
  --- CONTROL SUMMARY ----------------------------------------------------
 ```
 
-#### line 5938
+#### line 6083
 
 ```
  =============================================================================
@@ -11737,14 +11979,14 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  they have to coincide or the shell shape servo cannot hold a symmetric field.
 ```
 
-#### line 6001
+#### line 6148
 
 ```
  Bounded: a corrupted count like 1e18 is finite and non-negative yet
  would make range() burn memory/time on a billion-part mesh.
 ```
 
-#### line 6020
+#### line 6167
 
 ```
  ---------------------------------------------------------------- 1. HULL
@@ -11758,27 +12000,27 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  drawn hull then carries precisely the area the mass bill charges.
 ```
 
-#### line 6041
+#### line 6188
 
 ```
  Catmull-Rom overshoots a plateau: hull_d_m is a hard envelope,
  so the smoothed radius is clamped to it (solve and loft alike).
 ```
 
-#### line 6074
+#### line 6221
 
 ```
  local hull radius from the smoothed loft -- every interior part
  must respect this or it spears through the tapering skin.
 ```
 
-#### line 6091
+#### line 6238
 
 ```
  the billed hull_wall_m is real geometry: loft the inner skin too
 ```
 
-#### line 6096
+#### line 6243
 
 ```
  the flat-spacetime volume the crew actually lives in -- decks are
@@ -11786,7 +12028,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  radius can hold them AND that do not collide with the reactor torus
 ```
 
-#### line 6102
+#### line 6249
 
 ```
  deck stations live in the barrel: a billed deck is a full-width
@@ -11794,7 +12036,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  station must hold ~that radius and clear the reactor torus
 ```
 
-#### line 6118
+#### line 6265
 
 ```
  trap stations are needed BEFORE the deck meshes are built: a 9.6 m
@@ -11804,26 +12046,26 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  fit the barrel without penetrations, so the penetrations are drawn)
 ```
 
-#### line 6134
+#### line 6281
 
 ```
  fallback: single file on the spine wherever it fits
 ```
 
-#### line 6155
+#### line 6302
 
 ```
  the inset leaves a gap between plate edge and the hull's inner
  wall -- a rim beam at mid-height carries the deck into the wall
 ```
 
-#### line 6175
+#### line 6322
 
 ```
  ------------------------------------------------------- 2. FUSION REACTOR
 ```
 
-#### line 6180
+#### line 6327
 
 ```
  reactor_wall_m is a radial build (blanket + shield) LARGER than the
@@ -11832,14 +12074,14 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  called out in this part's spec text rather than hidden
 ```
 
-#### line 6192
+#### line 6339
 
 ```
  the torus floats inside the barrel otherwise: eight radial standoff
  posts land it on the hull's inner wall at its mid-plane
 ```
 
-#### line 6226
+#### line 6373
 
 ```
  ---------------------------------------------------- 3. ANTIMATTER TRAPS
@@ -11848,20 +12090,20 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  the decks carry drawn collars where a trap passes through.
 ```
 
-#### line 6255
+#### line 6402
 
 ```
  ------------------------------------------------------------- 4. SMES
 ```
 
-#### line 6265
+#### line 6412
 
 ```
  the toroid wraps the hull with a ~2 m standoff gap -- eight radial
  standoff posts bridge hull skin to the winding's inner surface
 ```
 
-#### line 6294
+#### line 6441
 
 ```
  ---------------------------------------------------------- 5. CRYOPLANT
@@ -11870,13 +12112,13 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  pylon lines so no cryostat straddles a spar.
 ```
 
-#### line 6331
+#### line 6478
 
 ```
  ------------------------------------------------------------ 6. PYLONS
 ```
 
-#### line 6333
+#### line 6480
 
 ```
  spec length/thickness: tip lands inside the ring tube, root embeds
@@ -11884,13 +12126,13 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  the surface is not an anchor
 ```
 
-#### line 6353
+#### line 6500
 
 ```
  ------------------------------------------------------- 7. MAIN WARP RING
 ```
 
-#### line 6365
+#### line 6512
 
 ```
  the gap between sectors is not void -- it is the joint that
@@ -11898,26 +12140,26 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  bill charges for (4 pi^2 R r wall rho assumes a continuous shell)
 ```
 
-#### line 6372
+#### line 6519
 
 ```
  draw the billed wall: the inner skin of the tube, so the shell's
  ring_wall_m is real geometry, not just a mass-budget line
 ```
 
-#### line 6402
+#### line 6549
 
 ```
  ------------------------------------------------------- 8. HTS FIELD COILS
 ```
 
-#### line 6428
+#### line 6575
 
 ```
  --------------------------------------------------- 9. CASIMIR CASSETTES
 ```
 
-#### line 6435
+#### line 6582
 
 ```
  inside the tube hollow, pressed to the wall they feed: cavity
@@ -11925,26 +12167,26 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  plate inside that with a servo's clearance
 ```
 
-#### line 6468
+#### line 6615
 
 ```
  ---------------------------------------------------- 10/11. SHAPING RINGS
 ```
 
-#### line 6474
+#### line 6621
 
 ```
  the bill charges capring_wall_frac of skin over the torus
  surface -- draw the inner face so the wall is real geometry
 ```
 
-#### line 6495
+#### line 6642
 
 ```
  ------------------------------------------------------------ 12. RADIATORS
 ```
 
-#### line 6506
+#### line 6653
 
 ```
  the aft shaping ring pierces every panel at its mid-span --
@@ -11952,33 +12194,33 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  penetration instead of leaving interpenetrating solids
 ```
 
-#### line 6528
+#### line 6675
 
 ```
  ------------------------------------------------------------ 13. DEFLECTOR
 ```
 
-#### line 6532
+#### line 6679
 
 ```
  the billed deflector_t_m shell: a backing face + a boss that carries
  the dish off the hull tip it mounts on
 ```
 
-#### line 6537
+#### line 6684
 
 ```
  the dish is wider than the hull tip -- a flared pedestal carries the
  load from the cap's last full ring out under the dish hub
 ```
 
-#### line 6550
+#### line 6697
 
 ```
  ------------------------------------------------------------ 14. RECTENNA
 ```
 
-#### line 6553
+#### line 6700
 
 ```
  the stowed dish roots collector_z0_m aft of centreline -- well past
@@ -11986,7 +12228,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  to the tip radius so it sockets into the cap rather than breaching it
 ```
 
-#### line 6579
+#### line 6726
 
 ```
  ---------------------------------------------------------------- 15. RCS
@@ -11998,20 +12240,20 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  trap sphere -- each ring sized to the chord its local radius allows.
 ```
 
-#### line 6637
+#### line 6784
 
 ```
  ------------------------------------------------------------- 16. MAGSAIL
 ```
 
-#### line 6642
+#### line 6789
 
 ```
  loop planes ride just aft of the radiator tail -- derived, not
  hardcoded, so the loop tracks the ship it brakes
 ```
 
-#### line 6652
+#### line 6799
 
 ```
  tether spokes thread the radiator forest -- offset half a panel
@@ -12020,13 +12262,13 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  empty axis
 ```
 
-#### line 6678
+#### line 6825
 
 ```
  -------------------------------------------------------- 17. WARP BUBBLE
 ```
 
-#### line 6708
+#### line 6855
 
 ```
  =============================================================================
@@ -12034,51 +12276,51 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  =============================================================================
 ```
 
-#### line 6722
+#### line 6869
 
 ```
  Bounded: finite-but-absurd counts (1e9 rings) would otherwise burn
  memory on a mesh no display could ever resolve.
 ```
 
-#### line 6774
+#### line 6923
 
 ```
  ------------------------------------------------------------ 1. GATE A
 ```
 
-#### line 6797
+#### line 6946
 
 ```
  ------------------------------------------------------- 2. FIELD COILS
 ```
 
-#### line 6816
+#### line 6965
 
 ```
  --------------------------------------------------- 3. CASIMIR AT THROAT
 ```
 
-#### line 6826
+#### line 6975
 
 ```
  the cassette floats otherwise: a short standoff lands it on the
  aperture ring's inner face -- the wall it feeds
 ```
 
-#### line 6847
+#### line 6996
 
 ```
  ------------------------------------------------ 4. THE THROAT (geometry)
 ```
 
-#### line 6869
+#### line 7018
 
 ```
  ------------------------------------------------------------- 5. GATE B
 ```
 
-#### line 6895
+#### line 7044
 
 ```
  =============================================================================
@@ -12093,14 +12335,14 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  physics. There is NO gas engine: the wheels are fusion-fed hub motors.
 ```
 
-#### line 6919
+#### line 7068
 
 ```
  double resolution. Only the MODEL refines -- the
  car keeps 100% scale (same metres, same physics).
 ```
 
-#### line 6944
+#### line 7093
 
 ```
  ---- the "same road, different place in space" problem ---------------------
@@ -12110,151 +12352,194 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  inertial position. The bubble's job is computed honestly as that vector.
 ```
 
-#### line 7045
+#### line 7108
+
+```
+ =============================================================================
+ GAP D5 -- JPL DE440 ephemeris: manual DAF/SPK reader (no external deps)
+ =============================================================================
+ The first-order Kepler ephemeris (~2 km error at Earth) is the biggest stated
+ approximation in both programs.  A DE440 .bsp file is a DAF container of SPK
+ segments: each segment is a run of Chebyshev-polynomial records giving one
+ body's position relative to another over a coverage span.  This reader
+ implements the NAIF layout directly -- summary records, word-addressed data
+ arrays, Type 2/3 coefficient records -- so either program can swap the Kepler
+ solve for the JPL tables with --de440 PATH, and falls back honestly when the
+ file is absent or unreadable.  Reference: NAIF "SPK Required Reading" and
+ "DAF Required Reading" (public documents; no external packages needed).
+```
+
+#### line 7136
+
+```
+      t0, t1, start, end
+```
+
+#### line 7296
+
+```
+ symmetric fallback: resolve center->target and negate
+```
+
+#### line 7312
+
+```
+ -- loaded-kernel handle ------------------------------------------------------
+```
+
+#### line 7398
+
+```
+ Mutually consistent synthetic ephemeris: as functions of t the four
+ segments must satisfy  (399->3)+(3->0) == (399->10)+(10->0).
+ e_sun x(t)=1.496e8+100t, emb_ssb is derived as e_sun+sun-e_emb.
+```
+
+#### line 7532
 
 ```
  ~22 m^2 of 1.5 mm brushed stainless skin over the loft
 ```
 
-#### line 7047
+#### line 7534
 
 ```
  gull-wing doors, decklid, fascias, arches, rub strips, trim
 ```
 
-#### line 7049
+#### line 7536
 
 ```
  glass panes the wire outlines stand in for, plus frames
 ```
 
-#### line 7051
+#### line 7538
 
 ```
  seats, dash, console, wheel+column, mirrors, headrests
 ```
 
-#### line 7053
+#### line 7540
 
 ```
  four 30 kg in-wheel fusion-fed drive units
 ```
 
-#### line 7055
+#### line 7542
 
 ```
  rims + tires
 ```
 
-#### line 7057
+#### line 7544
 
 ```
  A-arms, links, uprights
 ```
 
-#### line 7059
+#### line 7546
 
 ```
  the beltline field run: tape + sheath, ~13.5 m of 9 cm line
 ```
 
-#### line 7061
+#### line 7548
 
 ```
  six pylon-analog standoffs bolting the run to the monocoque
 ```
 
-#### line 7063
+#### line 7550
 
 ```
  fore + aft shaping hoops
 ```
 
-#### line 7065
+#### line 7552
 
 ```
  the stowed KE-recovery torus at the tail
 ```
 
-#### line 7067
+#### line 7554
 
 ```
  12 strips, drawn geometry x plate-stack density -- live DIMS
 ```
 
-#### line 7069
+#### line 7556
 
 ```
  trunk torus, blanket, divertor -- the 1/53 reactor
 ```
 
-#### line 7071
+#### line 7558
 
 ```
  hood SMES puck + cryostat mass
 ```
 
-#### line 7073
+#### line 7560
 
 ```
  two under-floor Penning bottles + housings
 ```
 
-#### line 7075
+#### line 7562
 
 ```
  underbody circulator, lines and the helium charge itself
 ```
 
-#### line 7077
+#### line 7564
 
 ```
  rear-deck louver bank
 ```
 
-#### line 7079
+#### line 7566
 
 ```
  dash ephemeris unit + fix antennas
 ```
 
-#### line 7081
+#### line 7568
 
 ```
  roof whip
 ```
 
-#### line 7083
+#### line 7570
 
 ```
  nose strip
 ```
 
-#### line 7085
+#### line 7572
 
 ```
  transition sequencer, arming lever and keypad
 ```
 
-#### line 7087
+#### line 7574
 
 ```
  DC bus bars from cell through SMES into the field run
 ```
 
-#### line 7089
+#### line 7576
 
 ```
  cryo loop plumbing joins the circulator figure below
 ```
 
-#### line 7091
+#### line 7578
 
 ```
  undertray, sills, hardpoint mounts, harness brackets
 ```
 
-#### line 7187
+#### line 7674
 
 ```
  the cell can never overshoot its own radiative equilibrium --
@@ -12262,7 +12547,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  step may cross it
 ```
 
-#### line 7277
+#### line 7764
 
 ```
  part-key: (material, purpose -- what the part is NEEDED for).
@@ -12271,46 +12556,46 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  "the planet supplies this one" IS a spec.
 ```
 
-#### line 7430
+#### line 7917
 
 ```
  the top clamp is part of the profile -- normalise BEFORE inserting
  mid-stations so the refined run follows the clamped silhouette
 ```
 
-#### line 7605
+#### line 8092
 
 ```
  ------------------------------------------------------- 1. BODY SHELL
 ```
 
-#### line 7628
+#### line 8115
 
 ```
  open greenhouse: pillars + roof skin only, so the cabin -- and the
  show flux capacitor on the firewall -- stays visible from outside
 ```
 
-#### line 7641
+#### line 8128
 
 ```
  cabin furniture, so the open greenhouse has an inside: floor pan,
  rear bulkhead (the flux capacitor's mount), seats, dash
 ```
 
-#### line 7661
+#### line 8148
 
 ```
  ---- DeLorean trim: fascias, lights, arches, rub strips, mirrors ----
 ```
 
-#### line 7690
+#### line 8177
 
 ```
  ---- cabin controls + remaining fittings ------------------------------
 ```
 
-#### line 7709
+#### line 8196
 
 ```
  glazing -- wire outlines only: a fill quad would painter-occlude the
@@ -12318,19 +12603,19 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  interior is wire glass
 ```
 
-#### line 7730
+#### line 8217
 
 ```
  ---- last fittings: instruments, mirror, grille, badge, markers ------
 ```
 
-#### line 7757
+#### line 8244
 
 ```
  footwell pedals -- torque and regen-by-wire, not cables and hydraulics
 ```
 
-#### line 7769
+#### line 8256
 
 ```
  the driver -- the crew line in the mass budget, finally drawn:
@@ -12338,59 +12623,59 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  turns itself in this sim anyway)
 ```
 
-#### line 7783
+#### line 8270
 
 ```
  louvered sail panels -- the C-pillar flying buttresses, signature
  DMC: black slatted panels closing the rear quarters
 ```
 
-#### line 7793
+#### line 8280
 
 ```
  door inner trim panels -- through the open cabin you would otherwise
  see the raw inside of the skin
 ```
 
-#### line 7804
+#### line 8291
 
 ```
  parking brake lever on the console -- the car still parks itself
 ```
 
-#### line 7809
+#### line 8296
 
 ```
  rear underbody diffuser strakes -- the undertray mass line, drawn
 ```
 
-#### line 7814
+#### line 8301
 
 ```
  sill plates at the door sills -- the step-over strip the open
  cabin exposes on both flanks
 ```
 
-#### line 7820
+#### line 8307
 
 ```
  gull-wing door gas struts -- the visible ram at the roof rail that
  holds the door open; parked closed they sit inside the seal line
 ```
 
-#### line 7829
+#### line 8316
 
 ```
  ---- final fittings pass ---------------------------------------------
 ```
 
-#### line 7835
+#### line 8322
 
 ```
  footwell -- a cabin item
 ```
 
-#### line 7857
+#### line 8344
 
 ```
  ---- detail pass II: hinge line, toll panes, furniture, hardpoints ---
@@ -12398,79 +12683,79 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  where the door plumbing visibly disappears into the roof
 ```
 
-#### line 7885
+#### line 8372
 
 ```
  the speedo that matters: a dial ring on the binnacle with its needle
  parked up against the 88
 ```
 
-#### line 7900
+#### line 8387
 
 ```
  low-voltage aux battery in the front trunk -- hotel loads still draw
  while the fusion cell is dark; section view is where you see it
 ```
 
-#### line 7909
+#### line 8396
 
 ```
  cabin + avionics heat exchanger behind the grille slot, fed by the
  air-dam inlets -- the loop has to dump SOMEWHERE even at the kerb
 ```
 
-#### line 7932
+#### line 8419
 
 ```
  ---- detail pass III: cabin controls, structure, seams --------------
 ```
 
-#### line 7989
+#### line 8476
 
 ```
  roll bar: a real car this fast gets one -- legs beside the seats,
  top rail under the roof rail line, hidden from the side profile
 ```
 
-#### line 8038
+#### line 8525
 
 ```
  fixed fire line to the cell bay -- the hand bottle stays in the
  footwell, but the trunk gets its own plumbed nozzle
 ```
 
-#### line 8055
+#### line 8542
 
 ```
  ---- detail pass IV: the cabin's last furniture ----------------------
  the wheel was a bare rim: three spokes and the horn pad with the DMC
 ```
 
-#### line 8119
+#### line 8606
 
 ```
  the emergency abort the test crew demanded: red mushroom on the dash
 ```
 
-#### line 8132
+#### line 8619
 
 ```
  ---- the structure under the styling --------------------------------
 ```
 
-#### line 8197
+#### line 8684
 
 ```
  ---- detail pass V: the cabin's small hardware -----------------------
 ```
 
-#### line 8216
+#### line 8703
 
 ```
  the late-car option: a small ducktail lip on the decklid edge
 ```
 
-#### line 8285
+#### line 8772
 
 ```
  ---- detail pass VI: the last of the cabin + bay hardware ------------
@@ -12478,26 +12763,26 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  close from the roof, so the strap is the only way down
 ```
 
-#### line 8303
+#### line 8790
 
 ```
  rear-glass demister grid -- four heater wires across the pane
 ```
 
-#### line 8351
+#### line 8838
 
 ```
  cowl intake feeds the blower -- cabin air comes in at the screen base
 ```
 
-#### line 8365
+#### line 8852
 
 ```
  LV wiring honesty: the aux battery feeds the fuse box and grounds
  to the frame rail -- a car with a dead 12 V bus drives nothing
 ```
 
-#### line 8396
+#### line 8883
 
 ```
  ---- detail pass VII: closing the last gaps ----------------------------
@@ -12507,7 +12792,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  column-to-rack linkage stays mechanical
 ```
 
-#### line 8450
+#### line 8937
 
 ```
  ---- detail pass VIII: the backbone chassis and last systems ---------
@@ -12515,20 +12800,20 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  forks carry the drivetrain bay -- in our car, the hub drives
 ```
 
-#### line 8471
+#### line 8958
 
 ```
  the main fuel: He-3 tank strapped in the trunk beside the cell
 ```
 
-#### line 8488
+#### line 8975
 
 ```
  LV honesty: the HV bus steps down -- a DC-DC converter sits in the
  frunk beside the aux battery and trickles it
 ```
 
-#### line 8541
+#### line 9028
 
 ```
  ---- detail pass IX: the glass the greenhouse was still missing ------
@@ -12536,93 +12821,93 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  itself was never drawn. two panes close the cabin against the wall.
 ```
 
-#### line 8550
+#### line 9037
 
 ```
  interior door release levers on the trim tops, next to the sill
 ```
 
-#### line 8592
+#### line 9079
 
 ```
  the DMC shipped no spare tire -- a puncture kit lives in the trunk
 ```
 
-#### line 8609
+#### line 9096
 
 ```
  ---- detail pass X: handles, channels, blades, filters ---------------
 ```
 
-#### line 8656
+#### line 9143
 
 ```
  ---- detail pass XI: the fittings the tenth pass still missed ---------
 ```
 
-#### line 8711
+#### line 9198
 
 ```
  -------------------------------------------------- 2. HUB DRIVE + RCS
 ```
 
-#### line 8725
+#### line 9212
 
 ```
  suspension arms -- the hubs cannot hang free of the chassis;
  upper + lower A-arm lines carry them into the monocoque
 ```
 
-#### line 8737
+#### line 9224
 
 ```
  ---- detail pass II: rolling stock, steering, RCS propellant --------
 ```
 
-#### line 8766
+#### line 9253
 
 ```
  coil-over dampers share the A-arm load path
 ```
 
-#### line 8777
+#### line 9264
 
 ```
  the bells were missing their supply: two cold-gas bottles underslung
  aft, plumbed straight to each bell -- attitude authority needs gas
 ```
 
-#### line 8788
+#### line 9275
 
 ```
  ---- detail pass III: valve stems, encoders, liners, bonding ---------
 ```
 
-#### line 8812
+#### line 9299
 
 ```
  ---- detail pass V: the motors were never wired ----------------------
 ```
 
-#### line 8838
+#### line 9325
 
 ```
  anti-roll bars, front and rear, on drop links to the lower A-arms
 ```
 
-#### line 8850
+#### line 9337
 
 ```
  ---- detail pass VI: toe links, ride sensors, hub ducts, RCS fittings --
 ```
 
-#### line 8879
+#### line 9366
 
 ```
  ---- detail pass VII: tread bands on the tire shoulders ---------------
 ```
 
-#### line 8888
+#### line 9375
 
 ```
  ---- detail pass VIII: motor controllers + fin rings ------------------
@@ -12630,20 +12915,20 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  loom trays and take the phase cables the last few centimetres
 ```
 
-#### line 8905
+#### line 9392
 
 ```
  ---- detail pass IX: suspension bump stops + front crossmember --------
  the A-arms never had bump stops; rubber cones over the lower arms
 ```
 
-#### line 8927
+#### line 9414
 
 ```
  ---- detail pass X: joints, bushings, boots, sensor leads -------------
 ```
 
-#### line 8969
+#### line 9456
 
 ```
  --------------------------------------------- 3. FIELD CONDUIT RUN
@@ -12651,325 +12936,325 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  the 96 ship coils do, re-threaded around a beltline instead of a torus.
 ```
 
-#### line 8985
+#### line 9472
 
 ```
  conduit standoffs -- the pylon analog: struts that bolt the field run
  to the monocoque at its hardpoints, spaced down the beltline
 ```
 
-#### line 8997
+#### line 9484
 
 ```
  field driver boxes where the run terminates on the rear deck -- each
  houses the HTS current-lead pack that feeds its half of the loop
 ```
 
-#### line 9007
+#### line 9494
 
 ```
  ---- detail pass II: couplers, main feeds, the field computer -------
 ```
 
-#### line 9013
+#### line 9500
 
 ```
  ---- detail pass IV: standoff pads + junction thermal pickups -------
 ```
 
-#### line 9028
+#### line 9515
 
 ```
  ---- detail pass V: FMU telltales + driver heatsinks -----------------
 ```
 
-#### line 9041
+#### line 9528
 
 ```
  ---- detail pass VII: current sensors ring the main feeds -------------
 ```
 
-#### line 9055
+#### line 9542
 
 ```
  the field management unit: behind the bulkhead, on the harness --
  somebody has to sequence twelve segments of superconductor
 ```
 
-#### line 9066
+#### line 9553
 
 ```
  pass X: insulation jacket rings where the run crosses the open flank
 ```
 
-#### line 9072
+#### line 9559
 
 ```
  pass XI: clamp rings either side of the aft junctions
 ```
 
-#### line 9097
+#### line 9584
 
 ```
  ------------------------------------------- 4. TRUNK FUSION CELL
 ```
 
-#### line 9106
+#### line 9593
 
 ```
  He-3 filler neck on the decklid -- the car's refuelling port, feeding
  the trunk tank down to the reactor's regulator
 ```
 
-#### line 9112
+#### line 9599
 
 ```
  ---- detail pass II: the filler was unplumbed -- feed line, cradle,
  and the hot-side stubs that carry cell heat to the louver bank ----
 ```
 
-#### line 9123
+#### line 9610
 
 ```
  ---- detail pass III: coils, shield, regulator, the DC bus ---------
 ```
 
-#### line 9145
+#### line 9632
 
 ```
  ---- detail pass IV: spare fuel, quick-disconnect, instrumentation --
 ```
 
-#### line 9157
+#### line 9644
 
 ```
  pass IX: service valve where the tank feed meets the line
 ```
 
-#### line 9166
+#### line 9653
 
 ```
  ---- detail pass V: coolant port stubs + the cabin telltale ----------
 ```
 
-#### line 9175
+#### line 9662
 
 ```
  ---- detail pass VI: coil terminals + feed-line insulation collars ----
 ```
 
-#### line 9192
+#### line 9679
 
 ```
  ---- detail pass VII: the torus jacket band -----------------------------
 ```
 
-#### line 9198
+#### line 9685
 
 ```
  ---- detail pass X: the plate the cradles actually bolt to ------------
 ```
 
-#### line 9202
+#### line 9689
 
 ```
  ---- detail pass XI: fuel filter + cradle pads --------------------------
 ```
 
-#### line 9223
+#### line 9710
 
 ```
  ------------------------------------------------- 5. SMES BUFFER
 ```
 
-#### line 9230
+#### line 9717
 
 ```
  shore-power socket on the left flank -- the puck takes its standing
  charge from the wall before the cell is lit, like any EV
 ```
 
-#### line 9236
+#### line 9723
 
 ```
  ---- detail pass II: output bus on the puck ---------------------------
 ```
 
-#### line 9244
+#### line 9731
 
 ```
  ---- detail pass III: cryostat ring + quench vent -------------------
 ```
 
-#### line 9257
+#### line 9744
 
 ```
  ---- detail pass IV: the HV contactor box switches the bus ----------
 ```
 
-#### line 9261
+#### line 9748
 
 ```
  ---- detail pass V: bus cover + quench sense wire --------------------
 ```
 
-#### line 9269
+#### line 9756
 
 ```
  ---- detail pass VI: shore power actually reaches the puck -----------
 ```
 
-#### line 9280
+#### line 9767
 
 ```
  ---- detail pass IX: insulating boots over the bus posts --------------
 ```
 
-#### line 9287
+#### line 9774
 
 ```
  ---- detail pass X: splice box where the cold line meets the puck -----
 ```
 
-#### line 9301
+#### line 9788
 
 ```
  ------------------------------------------- 6. PENNING BOTTLES
 ```
 
-#### line 9307
+#### line 9794
 
 ```
  ---- detail pass II: bottles were unmounted and unplumbed -----------
 ```
 
-#### line 9320
+#### line 9807
 
 ```
  ---- detail pass IV: the traps need volts -- PSU, leads, valves -----
 ```
 
-#### line 9333
+#### line 9820
 
 ```
  ---- detail pass V: Penning bottles need UHV -- ion pump + manifold --
 ```
 
-#### line 9343
+#### line 9830
 
 ```
  pass X: the manifold gets a gauge -- UHV without a readout is blind
 ```
 
-#### line 9359
+#### line 9846
 
 ```
  ---- detail pass VII: dewar insulation bands on the bottles ------------
 ```
 
-#### line 9366
+#### line 9853
 
 ```
  ---- detail pass XI: the bottles sit on mounts, not the floor pan -----
 ```
 
-#### line 9380
+#### line 9867
 
 ```
  ------------------------------------------------ 7. CASIMIR STRIPS
 ```
 
-#### line 9392
+#### line 9879
 
 ```
  detail pass IV: harness drop from each strip to the underbody
 ```
 
-#### line 9397
+#### line 9884
 
 ```
  pass V: connector block at each strip's forward end
 ```
 
-#### line 9402
+#### line 9889
 
 ```
  pass VI: the feedthrough pin on each connector block
 ```
 
-#### line 9407
+#### line 9894
 
 ```
  pass X: the drops land on underfloor bus rails, not empty air
 ```
 
-#### line 9427
+#### line 9914
 
 ```
  ------------------------------------------------- 8. HEAT LOUVERS
 ```
 
-#### line 9434
+#### line 9921
 
 ```
  ---- detail pass II: header tanks at the ends of the bank -----------
 ```
 
-#### line 9440
+#### line 9927
 
 ```
  ---- detail pass V: the bank actuates -- link rod header -> louvers --
 ```
 
-#### line 9445
+#### line 9932
 
 ```
  pass XI: pivot pins at the bank's ends
 ```
 
-#### line 9460
+#### line 9947
 
 ```
  ---------------------------------------------------- 9. RECTENNA
 ```
 
-#### line 9471
+#### line 9958
 
 ```
  ---- detail pass II: insulator ring + coax feed down the A-pillar ---
 ```
 
-#### line 9480
+#### line 9967
 
 ```
  ---- detail pass V: cable clips + surge can on the feed --------------
 ```
 
-#### line 9497
+#### line 9984
 
 ```
  --------------------------------------------------- 10. DEFLECTOR
 ```
 
-#### line 9501
+#### line 9988
 
 ```
  ---- detail pass III: emitter cells + feed drops --------------------
 ```
 
-#### line 9510
+#### line 9997
 
 ```
  ---- detail pass IV: the strip's driver module under the nose -------
 ```
 
-#### line 9514
+#### line 10001
 
 ```
  ---- detail pass V: junctions where the feed drops land --------------
 ```
 
-#### line 9527
+#### line 10014
 
 ```
  ------------------------------------------ 11. SHAPING HOOPS
@@ -12977,7 +13262,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  the same job at the nose and tail where the conduit run opens.
 ```
 
-#### line 9531
+#### line 10018
 
 ```
  elliptical hoops -- the body section is far wider than tall, so a
@@ -12985,31 +13270,31 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  to wrap the actual nose and tail sections like the ship's cap rings
 ```
 
-#### line 9549
+#### line 10036
 
 ```
  ---- detail pass III: wall sensor pods ride the hoop tops -----------
 ```
 
-#### line 9555
+#### line 10042
 
 ```
  ---- detail pass IV: trim tabs fine-tune the wall at the sides ------
 ```
 
-#### line 9562
+#### line 10049
 
 ```
  ---- detail pass V: hoop mount bearings at the strut roots -----------
 ```
 
-#### line 9569
+#### line 10056
 
 ```
  ---- detail pass X: fairings where the struts meet the body -----------
 ```
 
-#### line 9585
+#### line 10072
 
 ```
  ------------------------------------ 12. FIELD TRANSITION SEQUENCER
@@ -13018,35 +13303,35 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  the three field conduit runs -- a real distribution node, not a lamp.
 ```
 
-#### line 9597
+#### line 10084
 
 ```
  the run sequencer: three indicator faces on the dash rim showing
  channel state -- armed, charged, transitioning
 ```
 
-#### line 9603
+#### line 10090
 
 ```
  the arming lever on the dash -- the physical enable for the
  transition interlock chain
 ```
 
-#### line 9610
+#### line 10097
 
 ```
  mission keypad on the console -- the operator entry for the
  ephemeris unit's destination array
 ```
 
-#### line 9615
+#### line 10102
 
 ```
  the service ground hook, folded on the rear deck: drains residual
  shell charge to earth before the crew touches the field run
 ```
 
-#### line 9623
+#### line 10110
 
 ```
  ---- detail pass V: the sequencer harness down the bulkhead ----------
@@ -13054,19 +13339,19 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  own fuse -- powers the node and its panel feed
 ```
 
-#### line 9633
+#### line 10120
 
 ```
  pass XI: sockets at the three arm roots on the Y hub
 ```
 
-#### line 9655
+#### line 10142
 
 ```
  ----------------------------------------------------- 12. WARP SHELL
 ```
 
-#### line 9677
+#### line 10164
 
 ```
  ---------------------------------------- 13. MAGSAIL BRAKE LOOP
@@ -13076,44 +13361,44 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  (magsail_regen_eff is the ship's own recovery fraction).
 ```
 
-#### line 9693
+#### line 10180
 
 ```
  ---- detail pass II: stow hinges on the tail corners ------------------
 ```
 
-#### line 9698
+#### line 10185
 
 ```
  ---- detail pass III: deploy actuator + the KE return line ----------
 ```
 
-#### line 9703
+#### line 10190
 
 ```
  the recovered megajoules need a way home: return line underbody,
  loop -> SMES bus -- regen with nowhere to put it is just braking
 ```
 
-#### line 9710
+#### line 10197
 
 ```
  ---- detail pass V: stow latch + release pin --------------------------
 ```
 
-#### line 9717
+#### line 10204
 
 ```
  ---- detail pass VI: loop current leads at the hinges ----------------
 ```
 
-#### line 9723
+#### line 10210
 
 ```
  pass XI: a restraint strap holds the loop against its latch
 ```
 
-#### line 9742
+#### line 10229
 
 ```
  ------------------------------------------- 14. CRYO LOOP (underbody)
@@ -13121,44 +13406,44 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  car needs the same service for the same two loads.
 ```
 
-#### line 9757
+#### line 10244
 
 ```
  ---- detail pass II: compressor, header bottle, and the third leg --
  the microtorus magnets superconduct too -- a cold line climbs to it
 ```
 
-#### line 9772
+#### line 10259
 
 ```
  ---- detail pass III: service block + relief vent -------------------
 ```
 
-#### line 9780
+#### line 10267
 
 ```
  ---- detail pass IV: expansion tank + line fill valves ---------------
 ```
 
-#### line 9789
+#### line 10276
 
 ```
  ---- detail pass V: line clamps hold the runs to the floor pan -------
 ```
 
-#### line 9795
+#### line 10282
 
 ```
  ---- detail pass VI: vacuum-jacket coupling where the cell line lands --
 ```
 
-#### line 9800
+#### line 10287
 
 ```
  ---- detail pass XI: the expansion tank's overflow runs to ground ------
 ```
 
-#### line 9814
+#### line 10301
 
 ```
  --------------------------------------- 15. EPHEMERIS UNIT (the nav)
@@ -13177,31 +13462,31 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  vector p1 - p0, decomposed into the orbital leg and the spin leg.
 ```
 
-#### line 9840
+#### line 10327
 
 ```
  ---- detail pass II: the solve needs an attitude reference ----------
 ```
 
-#### line 9848
+#### line 10335
 
 ```
  ---- detail pass III: star tracker -- the solve needs a sky fix -----
 ```
 
-#### line 9856
+#### line 10343
 
 ```
  pass VII: the tracker sits on its ground plane
 ```
 
-#### line 9861
+#### line 10348
 
 ```
  ---- detail pass V: the diagnostic port the crew plugs into -----------
 ```
 
-#### line 9896
+#### line 10383
 
 ```
  --------------------------------------- 16. TRANSITION TRAIL (the mark)
@@ -13210,13 +13495,13 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  road when the bubble fires -- hidden until the run actually goes.
 ```
 
-#### line 9907
+#### line 10394
 
 ```
  detail pass V: the hot core inside each streak
 ```
 
-#### line 9925
+#### line 10412
 
 ```
  ------------------------------------------------- 17. ROAD (the run)
@@ -13227,57 +13512,57 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  wheels. Lines never occlude, and a holo grid reads as the test range.
 ```
 
-#### line 9946
+#### line 10433
 
 ```
  solid edge lines -- it is a two-lane county road, not a runway
 ```
 
-#### line 9951
+#### line 10438
 
 ```
  timing loops buried in the tarmac -- this is a measured run, so the
  strip carries the same inductive pair a drag strip would
 ```
 
-#### line 9962
+#### line 10449
 
 ```
  ---- detail pass IV: the roadside crew gear --------------------------
 ```
 
-#### line 9973
+#### line 10460
 
 ```
  the "88" board marks the commit point -- past it the run cannot stop
 ```
 
-#### line 9988
+#### line 10475
 
 ```
  ---- detail pass V: start line, tar repairs, marshal's box ------------
 ```
 
-#### line 10004
+#### line 10491
 
 ```
  ---- detail pass IX: cat's-eye studs on the lane lines -----------------
 ```
 
-#### line 10009
+#### line 10496
 
 ```
  pass XI: the crew's speed gun on its post, and a drain grate
 ```
 
-#### line 10038
+#### line 10525
 
 ```
  every part carries its operations row -- power, duty, failure -- the
  same accounting the ship's spec cards get from operations_ledger()
 ```
 
-#### line 10055
+#### line 10542
 
 ```
  =============================================================================
@@ -13285,49 +13570,49 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  =============================================================================
 ```
 
-#### line 10070
+#### line 10557
 
 ```
  --- commanded state
 ```
 
-#### line 10077
+#### line 10564
 
 ```
  --- physical state
 ```
 
-#### line 10089
+#### line 10576
 
 ```
  --- live derived readouts
 ```
 
-#### line 10097
+#### line 10584
 
 ```
  --- cumulative ledger (every joule that entered or left the ship)
 ```
 
-#### line 10103
+#### line 10590
 
 ```
  ---------------------------------------------------------------- helpers
 ```
 
-#### line 10127
+#### line 10614
 
 ```
  ---------------------------------------------------------------- stepping
 ```
 
-#### line 10133
+#### line 10620
 
 ```
  panels have real heat capacity: they lag, they do not snap
 ```
 
-#### line 10163
+#### line 10650
 
 ```
  Characteristic drain time at unit stress: SHELL_STRESS_TAU seconds.
@@ -13335,19 +13620,19 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  to watch the readouts before an over-driven shell lets go.
 ```
 
-#### line 10213
+#### line 10700
 
 ```
  never laundered back to 1.0 by the clamp
 ```
 
-#### line 10221
+#### line 10708
 
 ```
  ---- shell formation -------------------------------------------
 ```
 
-#### line 10227
+#### line 10714
 
 ```
  No shell, no warp. beta falls back to the ship's REAL velocity --
@@ -13356,44 +13641,44 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  holding any more, and the ship re-collapses forever.
 ```
 
-#### line 10235
+#### line 10722
 
 ```
  ---- the travelling field phase (what the coils are actually doing)
 ```
 
-#### line 10248
+#### line 10735
 
 ```
  ---- electrical load and the beam --------------------------------
 ```
 
-#### line 10261
+#### line 10748
 
 ```
  ---- SMES buffers the difference (and empties fast if overdrawn) --
 ```
 
-#### line 10265
+#### line 10752
 
 ```
  ---- the exotic ledger (superluminal only) ------------------------
 ```
 
-#### line 10269
+#### line 10756
 
 ```
  booked as DEBT, never as supply: nothing aboard can pay this,
  and the HUD prints it in violet with UNFUNDED next to it
 ```
 
-#### line 10278
+#### line 10765
 
 ```
  ---- status line ---------------------------------------------------
 ```
 
-#### line 10293
+#### line 10780
 
 ```
  =============================================================================
@@ -13402,13 +13687,13 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  =============================================================================
 ```
 
-#### line 10370
+#### line 10857
 
 ```
  ------------------------------------------------------------------ step
 ```
 
-#### line 10378
+#### line 10865
 
 ```
  A negative or NaN frame step would rewind position, clocks and
@@ -13416,7 +13701,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  drive core is no tick at all.
 ```
 
-#### line 10408
+#### line 10895
 
 ```
  energy in from the beam -> relativistic gamma -> speed.
@@ -13427,13 +13712,13 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  ~0.855. HUD display still reads core.beam_w; physics uses this.
 ```
 
-#### line 10420
+#### line 10907
 
 ```
  the stall detector reports the dead config, not a nan ledger
 ```
 
-#### line 10442
+#### line 10929
 
 ```
  Two brakes, and the model is explicit about which is doing the work.
@@ -13443,13 +13728,13 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  second stellar-scale facility at a star nobody has been to.
 ```
 
-#### line 10453
+#### line 10940
 
 ```
  brake in MOMENTUM space: p = gamma m v, dp = -F dt
 ```
 
-#### line 10458
+#### line 10945
 
 ```
  Only the MAGSAIL returns energy to the bus. Photon braking
@@ -13459,25 +13744,25 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  measures over-unity against.
 ```
 
-#### line 10476
+#### line 10963
 
 ```
  ---- superluminal override: no gamma, no kinetic ledger ------------
 ```
 
-#### line 10490
+#### line 10977
 
 ```
  ---- the kinetic ledger, live in every phase ----------------------
 ```
 
-#### line 10496
+#### line 10983
 
 ```
  ---- integrate position and both clocks ---------------------------
 ```
 
-#### line 10498
+#### line 10985
 
 ```
  THREE clocks, integrated separately. dt is COORDINATE time.
@@ -13490,19 +13775,19 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  dilation story, and it is a couple of seconds per crossing.
 ```
 
-#### line 10526
+#### line 11013
 
 ```
  ------------------------------------------------------- phase commands
 ```
 
-#### line 10570
+#### line 11057
 
 ```
  --------------------------------------------------------- demo auto-play
 ```
 
-#### line 10592
+#### line 11079
 
 ```
  a destination array only bites inside beam range -- brake
@@ -13510,13 +13795,13 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  margin the self-test's full crossing uses
 ```
 
-#### line 10600
+#### line 11087
 
 ```
  magsail-only: drag is all there is, so every second counts
 ```
 
-#### line 10618
+#### line 11105
 
 ```
  =============================================================================
@@ -13527,7 +13812,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  must not be trusted. This is the difference between a digital twin and a prop.
 ```
 
-#### line 10630
+#### line 11117
 
 ```
  Every read degrades non-numeric/missing state to nan, which then FAILS
@@ -13535,7 +13820,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  degrade a poisoned ship into a BROKEN verdict, never crash or pass one.
 ```
 
-#### line 10647
+#### line 11134
 
 ```
  1) NO OVER-UNITY. The beam is the ONLY source of kinetic energy this
@@ -13544,28 +13829,28 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
     checking the current one would pass trivially after any braking.
 ```
 
-#### line 10654
+#### line 11141
 
 ```
  1b) RECOVERY IS BOUNDED. The magsail can never hand back more than the
      ship was carrying, times its stated efficiency.
 ```
 
-#### line 10660
+#### line 11147
 
 ```
  2) THE PLANT IS BOUNDED. Cumulative electrical output cannot exceed the
     reactor's rating times elapsed ship time.
 ```
 
-#### line 10665
+#### line 11152
 
 ```
  3) FUEL IS CONSERVED. Every joule the plant produced is backed by burnt
     D-3He at the stated specific energy -- no fuel-free electricity.
 ```
 
-#### line 10670
+#### line 11157
 
 ```
  4) NEGATIVE ENERGY IS NEVER SUPPLIED, ONLY OWED. The Casimir lattice is
@@ -13573,21 +13858,21 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
     Superluminal operation books a debt; it never books income.
 ```
 
-#### line 10678
+#### line 11165
 
 ```
  5) THE SECOND LAW. Radiated energy is non-negative and the panels are
     never colder than they would be radiating their own load.
 ```
 
-#### line 10682
+#### line 11169
 
 ```
  6) NULL ENERGY CONDITION reported truthfully: never claimed satisfied
     while superluminal.
 ```
 
-#### line 10688
+#### line 11175
 
 ```
  7) NO VELOCITY-DILATION DIVIDEND. A warp interior is flat, so the crew get
@@ -13598,7 +13883,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
     Lorentz factor, which would be of order 1e-1.
 ```
 
-#### line 10698
+#### line 11185
 
 ```
  7b) ...AND THE GRAVITATIONAL PART IS REALLY MODELLED, not zeroed out.
@@ -13607,19 +13892,19 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
      equal would have been the easy lie.
 ```
 
-#### line 10705
+#### line 11192
 
 ```
  8) BEAM CAPTURE IS PHYSICAL. Never more than 100% of the transmitted beam.
 ```
 
-#### line 10709
+#### line 11196
 
 ```
  9) MASS IS POSITIVE. Every component of the dry mass budget is real matter.
 ```
 
-#### line 10712
+#### line 11199
 
 ```
  10) ARRIVAL IS EARNED. You are only 'ARRIVED' if you are actually stopped.
@@ -13627,7 +13912,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
      fail closed rather than pass vacuously on 'phase != ARRIVED'.
 ```
 
-#### line 10720
+#### line 11207
 
 ```
  11) THE LEDGER ITSELF IS SANE. Every entry is a finite non-negative
@@ -13637,7 +13922,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
      record to exist and hold entries.
 ```
 
-#### line 10760
+#### line 11247
 
 ```
  =============================================================================
@@ -13645,7 +13930,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  =============================================================================
 ```
 
-#### line 11020
+#### line 11507
 
 ```
  tape length counts turns at the pack MEAN diameter: the windings run
@@ -13653,7 +13938,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  is pi x (bore + build), not pi x bore
 ```
 
-#### line 11355
+#### line 11842
 
 ```
  part-name: (material, purpose -- what the part is NEEDED for).
@@ -13661,7 +13946,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  catches it.
 ```
 
-#### line 11483
+#### line 11970
 
 ```
  portal part-key: (material, purpose -- what the part is NEEDED for).
@@ -13669,7 +13954,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  stargate model; these are its parts.
 ```
 
-#### line 11542
+#### line 12029
 
 ```
  key: (units, purpose) -- what the parameter IS and what the model
@@ -13677,26 +13962,26 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  asserts every billed parameter carries its definition.
 ```
 
-#### line 11698
+#### line 12185
 
 ```
  PLANT keys
 ```
 
-#### line 11715
+#### line 12202
 
 ```
  DRIVE keys
 ```
 
-#### line 12153
+#### line 12642
 
 ```
  a non-finite or nonpositive beta can never leave the dock; spin the
  log out without burning the 2M-iteration guard
 ```
 
-#### line 12171
+#### line 12660
 
 ```
  A dead beam, a dead brake, or a nan window leaves the integrator
@@ -13704,14 +13989,14 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  state and say so instead of burning the whole guard budget.
 ```
 
-#### line 12178
+#### line 12667
 
 ```
  A live mission changes (phase, x, v) every tick; 500 identical or
  non-finite signatures is unambiguous death and costs ~4 s, not 40.
 ```
 
-#### line 12197
+#### line 12686
 
 ```
  =============================================================================
@@ -13727,7 +14012,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  from rho_Planck = E_P/l_P^3 = 4.63e113 J/m^3 and m_P^4 = 2.2e76 GeV^4.
 ```
 
-#### line 12232
+#### line 12721
 
 ```
  vacuum trace anomaly at one loop (GeV^4):
@@ -13735,19 +14020,19 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
    <F^2> = F2_COND * pi / alpha_s  [from <(alpha_s/pi) F^2> = F2_COND]
 ```
 
-#### line 12238
+#### line 12729
 
 ```
  coherent amplification: a classical coherent gluon field adds A^2 to <F^2>
 ```
 
-#### line 12283
+#### line 12776
 
 ```
  fuel-limited hold (not QI-limited):
 ```
 
-#### line 12441
+#### line 12961
 
 ```
  The Field Car uses a sub-luminal (Bobrick-Martire) warp bubble at the
@@ -13755,7 +14040,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  kinetic energy of the shell at beta = beta88.
 ```
 
-#### line 12449
+#### line 12969
 
 ```
  thermal: the trigger speed is 39 m/s -- no significant heating
@@ -13764,7 +14049,25 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  for Earth's rotation and orbital motion during the transition time
 ```
 
-#### line 12513
+#### line 13004
+
+```
+ Per-axis tidal stress (radial is the worst, transverse is half)
+```
+
+#### line 13027
+
+```
+ Confinement field to hold the worst-axis pressure
+```
+
+#### line 13051
+
+```
+ shell stress in Pa
+```
+
+#### line 13116
 
 ```
  --- Gate-network roster (GAP H4) ---------------------------------------------
@@ -13775,14 +14078,14 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  stay separate, each keeping its own copy.
 ```
 
-#### line 12581
+#### line 13184
 
 ```
  yield scales with scoop area (bubble cross-section) * rho_ism * v
  burn floor scales with ship mass -> find mass where yield = burn
 ```
 
-#### line 12584
+#### line 13187
 
 ```
  at pass-7 scale, scoop yield << burn. Break-even mass is where
@@ -13791,44 +14094,50 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  where w is the fractional burn rate per metre at cruise.
 ```
 
-#### line 12590
+#### line 13193
 
 ```
  burn per metre at pass-7 scale: ~1e-3 kg/m (model estimate)
 ```
 
-#### line 12592
+#### line 13195
 
 ```
  the ratio of burn to scoop is the break-even mass scaling
 ```
 
-#### line 12620
+#### line 13223
 
 ```
  gravitational aerobraking -- needs a gas giant at destination
  effective drag ~ rho_atm * v^2 * A * Cd / m
 ```
 
-#### line 12625
+#### line 13228
 
 ```
  MHD plasma clutch -- needs dense ISM or atmosphere
 ```
 
-#### line 12629
+#### line 13232
 
 ```
  stellar wind drag -- slowest, always available near a star
 ```
 
-#### line 12653
+#### line 13259
 
 ```
  geocentric radius of the ellipsoid surface point
 ```
 
-#### line 12738
+#### line 13350
+
+```
+ field amplitude for the coherent amplification
+```
+
+#### line 13532
 
 ```
  =============================================================================
@@ -13836,67 +14145,67 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  =============================================================================
 ```
 
-#### line 12755
+#### line 13549
 
 ```
                              deliberately -- every one must restore it.
 ```
 
-#### line 12757
+#### line 13551
 
 ```
  --- shape function -----------------------------------------------------
 ```
 
-#### line 12765
+#### line 13559
 
 ```
  --- the energy integral against its closed form ------------------------
 ```
 
-#### line 12774
+#### line 13568
 
 ```
  --- Alcubierre's own published figure ----------------------------------
 ```
 
-#### line 12779
+#### line 13573
 
 ```
  --- signs that must never flip ----------------------------------------
 ```
 
-#### line 12789
+#### line 13583
 
 ```
  --- York expansion must be antisymmetric front-to-back -----------------
 ```
 
-#### line 12796
+#### line 13590
 
 ```
  --- energy conditions --------------------------------------------------
 ```
 
-#### line 12803
+#### line 13597
 
 ```
  --- relativity ---------------------------------------------------------
 ```
 
-#### line 12812
+#### line 13606
 
 ```
  --- thermal ------------------------------------------------------------
 ```
 
-#### line 12824
+#### line 13618
 
 ```
  --- mass budget --------------------------------------------------------
 ```
 
-#### line 12831
+#### line 13625
 
 ```
  Spec-sheet coverage: every mass_budget line must have a printed row in
@@ -13905,19 +14214,19 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  one-to-one match (no missing rows, no orphan rows).
 ```
 
-#### line 12845
+#### line 13639
 
 ```
  --- mission ------------------------------------------------------------
 ```
 
-#### line 12856
+#### line 13650
 
 ```
  --- near-light-speed achievement proofs --------------------------------
 ```
 
-#### line 12858
+#### line 13652
 
 ```
  KE grows superlinearly: mass cancels in the ratio, so this check is
@@ -13925,43 +14234,43 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  energy for only 1.5x the speed.
 ```
 
-#### line 12867
+#### line 13661
 
 ```
  gamma diverges: beta=0.99 needs >5x the energy of the emergent cruise
 ```
 
-#### line 12872
+#### line 13666
 
 ```
  The beam can deliver the max-cruise energy but not more
 ```
 
-#### line 12880
+#### line 13674
 
 ```
  Delivered energy approximately equals KE at max cruise (the race converges)
 ```
 
-#### line 12884
+#### line 13678
 
 ```
  Beam capture falls as 1/L^2 beyond the rectenna-size distance
 ```
 
-#### line 12890
+#### line 13684
 
 ```
  Lighter ship -> higher speed (the refit lever)
 ```
 
-#### line 12898
+#### line 13692
 
 ```
  --- environmental dilation ---------------------------------------------
 ```
 
-#### line 12913
+#### line 13707
 
 ```
  Not exactly equal, and correctly so: grav_rate() sums EVERY well, so
@@ -13970,305 +14279,311 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  that real term and still catch anything larger.
 ```
 
-#### line 12930
+#### line 13724
 
 ```
  --- relativistic sky view --------------------------------------------
 ```
 
-#### line 13073
+#### line 13874
 
 ```
  --- portal --------------------------------------------------------------
 ```
 
-#### line 13111
+#### line 13912
 
 ```
  --- full Morris-Thorne metric -------------------------------------------
 ```
 
-#### line 13130
+#### line 13931
 
 ```
  --- Ford-Roman quantum inequality ---------------------------------------
 ```
 
-#### line 13144
+#### line 13945
 
 ```
  --- Maldacena-Milekhin-Popov (2020) -------------------------------------
 ```
 
-#### line 13159
+#### line 13960
 
 ```
  --- Visser thin-shell (1989/1995) ---------------------------------------
 ```
 
-#### line 13172
+#### line 13973
 
 ```
  --- portal traversal physics -------------------------------------------
  Mouth clock rate: gravitational + kinematic, both real.
 ```
 
-#### line 13183
+#### line 13984
 
 ```
  GPS-style: gravitational + kinematic combine multiplicatively
 ```
 
-#### line 13188
+#### line 13989
 
 ```
  Time offset accumulates linearly
 ```
 
-#### line 13195
+#### line 13996
 
 ```
  CTC onset: offset exceeds light-time
  Use astronomical scales: 1 ly separation -> light-time ~1 yr
 ```
 
-#### line 13200
+#### line 14001
 
 ```
  At Proxima separation, light-time is ~4.25 yr
 ```
 
-#### line 13205
+#### line 14006
 
 ```
  Full traversal: signal through the spec'd gate
 ```
 
-#### line 13214
+#### line 14015
 
 ```
  Person through the survivable throat
 ```
 
-#### line 13222
+#### line 14023
 
 ```
  Desynchronisation: mouth B in a gravity well
 ```
 
-#### line 13231
+#### line 14032
 
 ```
  Warp transport: NO desynchronisation (flat interior)
 ```
 
-#### line 13237
+#### line 14038
 
 ```
  Rocket transport: DOES desynchronise
 ```
 
-#### line 13243
+#### line 14044
 
 ```
  Maximum desynchronization: neutron-star well + 0.99c rocket, 1 AU, 1 yr
 ```
 
-#### line 13257
+#### line 14058
 
 ```
  Extreme: near-horizon + 0.999c, 100 yr
 ```
 
-#### line 13265
+#### line 14066
 
 ```
  Both directions: same offset, opposite sign depending on step direction
 ```
 
-#### line 13270
+#### line 14071
 
 ```
  --- FORMULA-LEVEL PROOF CHECKS (every function, verified) ---------------
 ```
 
-#### line 13272
+#### line 14073
 
 ```
  shape_df: derivative of the tanh top-hat
 ```
 
-#### line 13281
+#### line 14082
 
 ```
  energy_density: T^00 = -(c^4/8piG)(beta^2 rho^2/4r^2)(df/dr)^2
 ```
 
-#### line 13290
+#### line 14091
 
 ```
  wall_tidal_gradient: lethality of the wall
 ```
 
-#### line 13298
+#### line 14099
 
 ```
  ford_roman_wall_limit: ~100 L_planck, scales as 1/beta
 ```
 
-#### line 13306
+#### line 14107
 
 ```
  smes_store_j: magnetic energy density
 ```
 
-#### line 13310
+#### line 14111
 
 ```
  bound scales as S^3 with the torus volume: 60 T in the pass-7 torus
  stores 2.76 TJ (ITER class ~41 GJ is 67x smaller)
 ```
 
-#### line 13313
+#### line 14114
 
 ```
  fusion_fuel_kg: fuel consumption backs the plant
 ```
 
-#### line 13318
+#### line 14119
 
 ```
  beam_spot_m: Airy diffraction d = 2.44 lambda L / D
 ```
 
-#### line 13329
+#### line 14130
 
 ```
  magsail_drag_n: F = Cd * rho * v^2 * A
 ```
 
-#### line 13340
+#### line 14141
 
 ```
  beam_brake_force_n: F = 2P/c (photon pressure)
 ```
 
-#### line 13346
+#### line 14147
 
 ```
  beam_brake_time_s: t = M v / F (deceleration time)
 ```
 
-#### line 13351
+#### line 14152
 
 ```
  ism_particles_swept: N = n * pi * R^2 * D
 ```
 
-#### line 13358
+#### line 14159
 
 ```
  ism_blast_energy_j: E = N * m_p * c^2 * beta^2/2 (conservative)
 ```
 
-#### line 13365
+#### line 14166
 
 ```
  rocket_proper_time_s: tau = (d / beta c) / gamma
 ```
 
-#### line 13374
+#### line 14175
 
 ```
  mt_redshift_phi: zero-tidal choice -> Phi = 0
 ```
 
-#### line 13378
+#### line 14179
 
 ```
  mmp_extremal_charge_c: Q = sqrt(4 pi eps0 G) M
 ```
 
-#### line 13386
+#### line 14187
 
 ```
  visser_shell_energy_j: E = m_shell * c^2
 ```
 
-#### line 13393
+#### line 14194
 
 ```
  ctc_onset_s: t = (D/c) / |rate_diff|
 ```
 
-#### line 13400
+#### line 14201
+
+```
+ --- chronology backreaction (R12 -- the Kim-Thorne/Hawking question) ----
+```
+
+#### line 14232
 
 ```
  --- CROSS-FORMULA CONSISTENCY PROOFS -----------------------------------
  MT density x volume = MT energy
 ```
 
-#### line 13410
+#### line 14242
 
 ```
  MT tidal = profile at throat
 ```
 
-#### line 13415
+#### line 14247
 
 ```
  MT min throat: tidal at b0_min = 1 g
 ```
 
-#### line 13421
+#### line 14253
 
 ```
  Alcubierre energy scales as beta^2
 ```
 
-#### line 13427
+#### line 14259
 
 ```
  Alcubierre energy scales as 1/delta
 ```
 
-#### line 13433
+#### line 14265
 
 ```
  Warp energy = -(c^4/12G) beta^2 I
 ```
 
-#### line 13440
+#### line 14272
 
 ```
  Lorentz gamma = 1/sqrt(1-beta^2)
 ```
 
-#### line 13448
+#### line 14280
 
 ```
  Ford-Roman derivation: |rho_QI(tau_max)| = |rho_throat|
 ```
 
-#### line 13456
+#### line 14288
 
 ```
  Visser E = mc^2
 ```
 
-#### line 13462
+#### line 14294
 
 ```
  MMP tidal mass = c^3 sqrt(L/(4G^2 g))
 ```
 
-#### line 13468
+#### line 14300
 
 ```
  Mouth clock rate = sqrt(1+2Phi/c^2) * 1/gamma (consistency)
 ```
 
-#### line 13475
+#### line 14307
 
 ```
  --- BARRIER ENGINEERING PROOFS -----------------------------------------
@@ -14276,105 +14591,105 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  number, the threshold, and that the gap is what the model reports.
 ```
 
-#### line 13481
+#### line 14313
 
 ```
  1. Wall tidal: 7e15 g >> 1 g, and thinner wall = MORE tidal (anti-route)
 ```
 
-#### line 13492
+#### line 14324
 
 ```
  2. Superluminal NEC: SSV theorem
 ```
 
-#### line 13500
+#### line 14332
 
 ```
  3. Negative energy: 40 orders short
 ```
 
-#### line 13510
+#### line 14342
 
 ```
  4. Steering: horizon lock at beta > 1
 ```
 
-#### line 13516
+#### line 14348
 
 ```
  5. Thermal: T at 2c > limit, but passable with more radiators
 ```
 
-#### line 13527
+#### line 14359
 
 ```
  6. Ford-Roman wall: 100 L_P, E = 10^79 J
 ```
 
-#### line 13536
+#### line 14368
 
 ```
  7. QI throat: 26 orders short
 ```
 
-#### line 13543
+#### line 14375
 
 ```
  8. CTC: chronology protection
 ```
 
-#### line 13547
+#### line 14379
 
 ```
  Scorecard consistency
 ```
 
-#### line 13559
+#### line 14391
 
 ```
 --- geometry -----------------------------------------------------------
 ```
 
-#### line 13577
+#### line 14409
 
 ```
  --- SPECIAL WORKS: the car-scale twin, audited like everything else ---
 ```
 
-#### line 13714
+#### line 14546
 
 ```
  EXTREME CONDITIONS -- hostile inputs and limit cases the drive loop
  must survive. car_mph_step is the same function the update loop calls.
 ```
 
-#### line 13761
+#### line 14593
 
 ```
  extreme ephemeris: poles, the far past/future, whole-envelope hops
 ```
 
-#### line 13796
+#### line 14628
 
 ```
  --- TRANSIT: the same-road-spot ephemeris, audited ----------------------
 ```
 
-#### line 13993
+#### line 14825
 
 ```
  --- drawn geometry must match the billed spec ------------------------
 ```
 
-#### line 14028
+#### line 14860
 
 ```
  loft ring -> (z, skin radius) table, then interpolate: the loft's
  ring spacing is far coarser than any z sample we will ask about
 ```
 
-#### line 14065
+#### line 14897
 
 ```
  a trap that pierces a slab must find its drawn opening: rebuild the
@@ -14382,7 +14697,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  tolerance) and require a rim of plate verts at that radius
 ```
 
-#### line 14140
+#### line 14972
 
 ```
  every billed RCS pod must actually be drawn (ring capacity is not
@@ -14390,13 +14705,13 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  may sit inside a Penning sphere or the reactor torus
 ```
 
-#### line 14173
+#### line 15005
 
 ```
  --- a whole flight, audited -------------------------------------------
 ```
 
-#### line 14189
+#### line 15021
 
 ```
  dead configuration: position/velocity frozen -> mission stalled,
@@ -14405,13 +14720,13 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  any non-finite state as stagnant directly.
 ```
 
-#### line 14205
+#### line 15037
 
 ```
  --- TEST-mode demo state machine ----------------------------------------
 ```
 
-#### line 14238
+#### line 15070
 
 ```
  --- NUMERICAL STABILITY & EDGE CASES ------------------------------------
@@ -14419,103 +14734,103 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  underflow, and boundary-condition bugs.
 ```
 
-#### line 14242
+#### line 15074
 
 ```
  Shape function at extreme wall thicknesses
 ```
 
-#### line 14249
+#### line 15081
 
 ```
  Lorentz gamma at extreme betas
 ```
 
-#### line 14254
+#### line 15086
 
 ```
  gamma is clamped to beta=0.9999999 (avoids singularity at beta=1)
 ```
 
-#### line 14259
+#### line 15091
 
 ```
  Kinetic energy at extreme betas
 ```
 
-#### line 14266
+#### line 15098
 
 ```
  Mouth clock rate at extreme values
 ```
 
-#### line 14277
+#### line 15109
 
 ```
  CTC onset at extreme rate differences
 ```
 
-#### line 14283
+#### line 15115
 
 ```
  Beam capture at extreme ranges
 ```
 
-#### line 14289
+#### line 15121
 
 ```
  Magsail drag at extreme betas
 ```
 
-#### line 14293
+#### line 15125
 
 ```
  Ford-Roman bound at extreme times
 ```
 
-#### line 14299
+#### line 15131
 
 ```
  Alcubierre energy at extreme wall thickness
 ```
 
-#### line 14305
+#### line 15137
 
 ```
  Portal traversal: all payload types
 ```
 
-#### line 14313
+#### line 15145
 
 ```
  Time offset symmetry: forward and backward jumps are equal
 ```
 
-#### line 14320
+#### line 15152
 
 ```
  CTC onset scales inversely with rate difference
 ```
 
-#### line 14326
+#### line 15158
 
 ```
  Gravitational drift over the actual voyage
 ```
 
-#### line 14331
+#### line 15163
 
 ```
  Warp transport gives zero desynchronization (flat interior)
 ```
 
-#### line 14338
+#### line 15170
 
 ```
  Rocket transport gives large desynchronization
 ```
 
-#### line 14346
+#### line 15178
 
 ```
  --- AMPLIFICATION MECHANISMS --------------------------------------------
@@ -14523,110 +14838,110 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  multiply the offset by N.
 ```
 
-#### line 14355
+#### line 15187
 
 ```
  Chain of N wormholes: offset = N * elapsed * rate_diff
 ```
 
-#### line 14363
+#### line 15195
 
 ```
  Nested wormhole: additive, not multiplicative
 ```
 
-#### line 14369
+#### line 15201
 
 ```
  Tipler cylinder: displacement bounded by L/c at chronology horizon
 ```
 
-#### line 14378
+#### line 15210
 
 ```
  Tipler below horizon: displacement is small
 ```
 
-#### line 14383
+#### line 15215
 
 ```
  Gott pair: displacement bounded by deficit angle
 ```
 
-#### line 14388
+#### line 15220
 
 ```
  Kerr CTC: bounded by spin period
 ```
 
-#### line 14399
+#### line 15231
 
 ```
  Max displacement comparison: chain wins
 ```
 
-#### line 14410
+#### line 15242
 
 ```
  --- MULTI-JUMP: iterated traversal -------------------------------------
 ```
 
-#### line 14415
+#### line 15247
 
 ```
  Cycle time = D/(beta c) + overhead
 ```
 
-#### line 14423
+#### line 15255
 
 ```
  Breakeven fixed point t* = Delta / r
 ```
 
-#### line 14430
+#### line 15262
 
 ```
  Backward recurrence converges to t* and total past = elapsed - t*
 ```
 
-#### line 14448
+#### line 15280
 
 ```
  Backward cycles before breakeven are net-FORWARD (honest ordering)
 ```
 
-#### line 14455
+#### line 15287
 
 ```
  Forward recurrence is geometric (1+r)^k
 ```
 
-#### line 14473
+#### line 15305
 
 ```
  Energy ledger per cycle = cruise_load * Delta; fuel math round-trips
 ```
 
-#### line 14484
+#### line 15316
 
 ```
  ISM scoop: raw flux = A * n * m_p * v; yield is a small isotope fraction
 ```
 
-#### line 14496
+#### line 15328
 
 ```
  Sustainability verdict consistent with the arithmetic
 ```
 
-#### line 14504
+#### line 15336
 
 ```
  Scoop parity: below ~0.27c the housekeeping burn floor beats the
  beta-proportional scoop yield -- refuelling only sustains underway
 ```
 
-#### line 14512
+#### line 15344
 
 ```
  The x8-heavier pass-7 hull lost the scoop-parity window entirely:
@@ -14635,45 +14950,45 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  Swept minimum net is ~-0.7 kg/day at 0.2-0.3c -- still negative.
 ```
 
-#### line 14531
+#### line 15363
 
 ```
  Fuel-out detection: slow beta + tiny stock exhausts in a few cycles
 ```
 
-#### line 14540
+#### line 15372
 
 ```
  Cruise is net-negative at pass-7 scale, so even a topped-up stock
  does drain -- the plan must REPORT the dry cycle, not hide it.
 ```
 
-#### line 14546
+#### line 15378
 
 ```
  The plan's breakeven clock must include throat traversal whenever the
  plan's own cycle does -- same b0_m in both places.
 ```
 
-#### line 14557
+#### line 15389
 
 ```
  Row integrity: every cycle records displacement and energy
 ```
 
-#### line 14563
+#### line 15395
 
 ```
  --- regression: hostile inputs resolve to honest limits, not crashes ---
 ```
 
-#### line 14606
+#### line 15438
 
 ```
  --- regression round 2: signed-beta and negative-domain leaks -----------
 ```
 
-#### line 14644
+#### line 15480
 
 ```
  --- the two boost integrators must agree -------------------------------
@@ -14682,71 +14997,79 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  lock cruise at 0.893 while boost_profile said 0.857.
 ```
 
-#### line 14731
+#### line 15567
 
 ```
  Buildability parity: every kilogram of the mass budget must be rated --
  no hardware may hide outside the ledger.
 ```
 
-#### line 15006
+#### line 15853
 
 ```
  Infinite travel time for an unknown speed is honest -- nan would be
  fine too, but a TypeError would not be.
 ```
 
-#### line 15147
+#### line 15994
 
 ```
  --- barrier resolves (R1-R15) ---------------------------------------------
 ```
 
-#### line 15217
+#### line 16075
 
 ```
  --- Field Car + gate efficiency (GAP D4, I1-I5) --------------------------
 ```
 
-#### line 15233
+#### line 16091
 
 ```
  --- multi-axis sheath stress (GAP E1-E3) ----------------------------------
 ```
 
-#### line 15246
+#### line 16104
 
 ```
  --- D-series: deployment, scoop, braking, WGS-84, ISM, self-grav, abundance --
 ```
 
-#### line 15301
+#### line 16162
 
 ```
  --- gate-network roster (GAP H4) ------------------------------------------
 ```
 
-#### line 15331
+#### line 16192
 
 ```
  --- portal_traversal parity with gate_dial (GAP G6) ----------------------
 ```
 
-#### line 15376
+#### line 16237
 
 ```
  --- shared-physics sync check (GAP K1) ------------------------------------
 ```
 
-#### line 15396
+#### line 16257
 
 ```
  GAP D5 -- DE440 reader: parse a format-valid synthetic SPK and
  evaluate it EXACTLY (linear Chebyshev test data); unload after
- so the Kepler checks keep their reference ephemeris.
+ so the Kepler checks keep their reference ephemeris.  The reader is
+ inline -- these checks run standalone, warp_physics or not.
 ```
 
-#### line 15432
+#### line 16287
+
+```
+ hostile OPTIONAL-parameter sweep (kwarg injection): the same degrade
+ rules that cover required args must cover defaulted ones
+```
+
+#### line 16389
 
 ```
  =============================================================================
@@ -14756,14 +15079,14 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  panel cannot drift out of step with the model the way a written spec would.
 ```
 
-#### line 15452
+#### line 16409
 
 ```
  Live geometry: bounding boxes, stations, assembly order and explode
  vectors straight from the meshes the SHIP tab renders.
 ```
 
-#### line 15460
+#### line 16417
 
 ```
  world verts = spin@0 + tilt + pivot -- exactly what the
@@ -14771,21 +15094,21 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  carry their station in pivot, so raw verts would misreport
 ```
 
-#### line 15486
+#### line 16443
 
 ```
  A live voyage so every component can report what it actually carried
  over the mission -- stdout silenced so the panel stays clean.
 ```
 
-#### line 15695
+#### line 16652
 
 ```
  live mount text: stations read back from the built meshes so the
  words can never drift from the geometry they describe
 ```
 
-#### line 16114
+#### line 17071
 
 ```
  Governing spec keys derived live: every DIMS key whose name starts
@@ -14793,13 +15116,13 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  link follows it.
 ```
 
-#### line 16659
+#### line 17616
 
 ```
  key -> first source line index, found once up front so each lookup is O(1)
 ```
 
-#### line 17925
+#### line 18882
 
 ```
  =============================================================================
@@ -14807,111 +15130,111 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  =============================================================================
 ```
 
-#### line 17941
+#### line 18898
 
 ```
  pixels3d gives (w, h, 3) view; broadcast the column gradient across width
 ```
 
-#### line 18030
+#### line 18987
 
 ```
  vertical gradient fill via numpy (fast)
 ```
 
-#### line 18047
+#### line 19004
 
 ```
  border: brighter for a cleaner modern edge
 ```
 
-#### line 18050
+#### line 19007
 
 ```
  top-edge highlight: one brighter line for depth (LS.py pattern)
 ```
 
-#### line 18127
+#### line 19086
 
 ```
  active: filled background with a subtle gradient + bright border
 ```
 
-#### line 18139
+#### line 19098
 
 ```
  inactive: subtle dark fill + thin outline
 ```
 
-#### line 18155
+#### line 19114
 
 ```
  An unmaterialized iterable (range(10**9), itertools.count()) would
  be realized by np.asarray into an arbitrarily large array -- cap it.
 ```
 
-#### line 18227
+#### line 19186
 
 ```
  the view controls belong to the ship model; here they do nothing
 ```
 
-#### line 18256
+#### line 19215
 
 ```
  blackbody-ish star colours by spectral class (R, G, B)
 ```
 
-#### line 18265
+#### line 19224
 
 ```
  probability weights: cool stars dominate a real stellar population
 ```
 
-#### line 18273
+#### line 19232
 
 ```
  assign each star a spectral class index by the weighted distribution
 ```
 
-#### line 18343
+#### line 19302
 
 ```
  bright nearby stars get a 2px cross; faint ones a single pixel
 ```
 
-#### line 18377
+#### line 19336
 
 ```
  pulse: +/- 15% intensity at 0.5 Hz (2-second period)
 ```
 
-#### line 18385
+#### line 19344
 
 ```
  sharper core, softer edges: alpha falls as (1-t)^2 for inner,
  (1-t)^1.4 for outer
 ```
 
-#### line 18397
+#### line 19356
 
 ```
  bright inner core: a tight, high-alpha circle for the energy field
 ```
 
-#### line 18441
+#### line 19400
 
 ```
  finer grid for smoother gradient (smaller step = less banding)
 ```
 
-#### line 18447
+#### line 19406
 
 ```
  quadratic falloff for a smoother, more cinematic edge
 ```
 
-#### line 18457
+#### line 19416
 
 ```
  =============================================================================
@@ -14919,63 +15242,63 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  =============================================================================
 ```
 
-#### line 18461
+#### line 19420
 
 ```
  The cross-section cuts EVERY part. Leaving the radiators and the bubble
  whole meant the cutaway was still looking at the outside of the ship.
 ```
 
-#### line 18493
+#### line 19452
 
 ```
  a second, lower-detail copy for the FLIGHT inset: the extra facets
  are invisible at chase distance and cost half the frame budget
 ```
 
-#### line 18502
+#### line 19461
 
 ```
  the portal gate has its own model and its own framing
 ```
 
-#### line 18507
+#### line 19466
 
 ```
  the car-scale twin: whole drive folded into a 4.2 m coupe
 ```
 
-#### line 18542
+#### line 19501
 
 ```
  ------------------------------------------------------------------ setup
 ```
 
-#### line 18546
+#### line 19505
 
 ```
  invalidate the vignette cache so it rebuilds at the new size
 ```
 
-#### line 18588
+#### line 19547
 
 ```
  ----------------------------------------------------------------- events
 ```
 
-#### line 18640
+#### line 19599
 
 ```
  the top-bar tabs are real buttons: switch views on click
 ```
 
-#### line 18757
+#### line 19716
 
 ```
  the user zeroed beta_cmd mid-demo: no boost is possible, say so
 ```
 
-#### line 18765
+#### line 19724
 
 ```
  honest ending #2: no destination array means the magsail needs
@@ -14983,32 +15306,32 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  an hour of real time pretending otherwise
 ```
 
-#### line 18778
+#### line 19737
 
 ```
  drop to a slow clock: an over-driven shell lets go in minutes of
  ship time, and at 30 d/s you would never see it happen
 ```
 
-#### line 18824
+#### line 19783
 
 ```
  ---- drive
 ```
 
-#### line 18881
+#### line 19840
 
 ```
  a reset stands the car down too -- no ghost run or scar left
 ```
 
-#### line 18895
+#### line 19854
 
 ```
  ----------------------------------------------------------------- update
 ```
 
-#### line 18914
+#### line 19873
 
 ```
  the WD-88 run: throttle/brake drive speed, the transition arms
@@ -15017,7 +15340,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  paused: the car freezes mid-run the same way the mission does.
 ```
 
-#### line 18932
+#### line 19891
 
 ```
  cell thermal balance: drive waste + the transition dump, all
@@ -15026,64 +15349,64 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  promised failure, run live.
 ```
 
-#### line 18963
+#### line 19922
 
 ```
  part visibility follows the physical state, in both renderers
 ```
 
-#### line 18975
+#### line 19934
 
 ```
  ------------------------------------------------------------------- draw
 ```
 
-#### line 18991
+#### line 19950
 
 ```
  subtle vignette: focus the eye on the central viewport without a
  hard border (cinematic depth, cached on resolution)
 ```
 
-#### line 19002
+#### line 19961
 
 ```
  top-centre, under the bar: the bottom of the screen belongs to the
  METRIC profile plots and the FLIGHT control strip
 ```
 
-#### line 19010
+#### line 19969
 
 ```
  ---- top bar ----------------------------------------------------------
 ```
 
-#### line 19014
+#### line 19973
 
 ```
  top bar: gradient fill + bottom border for a modern app-bar look
  (the gradient surface is static -- cache it per window width)
 ```
 
-#### line 19066
+#### line 20025
 
 ```
  ---- SHIP mode --------------------------------------------------------
 ```
 
-#### line 19138
+#### line 20097
 
 ```
  the one comparison that matters
 ```
 
-#### line 19183
+#### line 20142
 
 ```
  ---- METRIC mode ------------------------------------------------------
 ```
 
-#### line 19199
+#### line 20158
 
 ```
  A POLAR sheet in the plane containing the direction of travel, with
@@ -15094,37 +15417,37 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  curvature actually lives resolves it at any wall thickness.
 ```
 
-#### line 19261
+#### line 20220
 
 ```
  first pass: additive glow on the high-curvature segments (the wall)
 ```
 
-#### line 19272
+#### line 20231
 
 ```
  second pass: the actual grid lines
 ```
 
-#### line 19279
+#### line 20238
 
 ```
  the ship, and where it is pointed -- with a glow halo
 ```
 
-#### line 19285
+#### line 20244
 
 ```
  ship marker: additive glow + solid dot (LS.py pattern)
 ```
 
-#### line 19445
+#### line 20404
 
 ```
  ---- FLIGHT mode ------------------------------------------------------
 ```
 
-#### line 19455
+#### line 20414
 
 ```
  Relativistic sky view: the forward starfield blueshifts and the
@@ -15135,13 +15458,13 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  physics itself.
 ```
 
-#### line 19465
+#### line 20424
 
 ```
  screen row -> true arrival angle (top = dead ahead)
 ```
 
-#### line 19488
+#### line 20447
 
 ```
  engine glow trail: an additive plume behind the ship when the
@@ -15149,49 +15472,49 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  GmansRun combustion-glow pattern: layered alpha circles, additive.
 ```
 
-#### line 19523
+#### line 20482
 
 ```
  --- mission ------------------------------------------------------
 ```
 
-#### line 19561
+#### line 20520
 
 ```
  --- clocks -------------------------------------------------------
 ```
 
-#### line 19585
+#### line 20544
 
 ```
  --- power and thermal --------------------------------------------
 ```
 
-#### line 19627
+#### line 20586
 
 ```
  --- ledger -------------------------------------------------------
 ```
 
-#### line 19657
+#### line 20616
 
 ```
  --- log ----------------------------------------------------------
 ```
 
-#### line 19727
+#### line 20686
 
 ```
  ---- DILATION mode ----------------------------------------------------
 ```
 
-#### line 19743
+#### line 20702
 
 ```
  nested shells, coloured by the static observer's clock rate
 ```
 
-#### line 19751
+#### line 20710
 
 ```
  Stretch the colour ramp across the range the field ACTUALLY spans.
@@ -15199,79 +15522,79 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  paints everything the same shade and hides the whole point.
 ```
 
-#### line 19769
+#### line 20728
 
 ```
  ship marker with additive glow (consistent with METRIC view)
 ```
 
-#### line 19809
+#### line 20768
 
 ```
  1: the dilation profile across the bubble
 ```
 
-#### line 19838
+#### line 20797
 
 ```
  2: gravitational clock rate along the route
 ```
 
-#### line 19940
+#### line 20899
 
 ```
  ---- PORTAL mode ------------------------------------------------------
 ```
 
-#### line 20000
+#### line 20959
 
 ```
  --- Ford-Roman quantum inequalities + MMP + Visser ----------------
 ```
 
-#### line 20056
+#### line 21015
 
 ```
  --- GATE NETWORK (GAP H4): the registry the ship deploys into ------
 ```
 
-#### line 20083
+#### line 21042
 
 ```
  the ship deploys a pending mouth -- the honest cost
 ```
 
-#### line 20094
+#### line 21053
 
 ```
  the teleporter that actually exists
 ```
 
-#### line 20124
+#### line 21083
 
 ```
  ---- SPECIAL WORKS -- the WD-88 Foldmobile ------------------------------
 ```
 
-#### line 20156
+#### line 21115
 
 ```
  speedometer
 ```
 
-#### line 20169
+#### line 21128
 
 ```
  progress to the trigger line, with the mark drawn honestly
 ```
 
-#### line 20229
+#### line 21188
 
 ```
  run controls
 ```
 
-#### line 20258
+#### line 21217
 
 ```
  TRANSIT panel -- the "same road spot" solve. The landing zone is
@@ -15281,70 +15604,70 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  road WILL be, not on where space used to be.
 ```
 
-#### line 20270
+#### line 21229
 
 ```
  before the run fires, preview the solve as if it fired NOW --
  the same math, just not stamped yet
 ```
 
-#### line 20282
+#### line 21241
 
 ```
  ephemeris drift: the unit can no longer hold the road fix --
  the honest display is the UNARMED outcome, not a frozen solve
 ```
 
-#### line 20323
+#### line 21282
 
 ```
  how the solve works -- two frames, one rotating transform
 ```
 
-#### line 20333
+#### line 21292
 
 ```
  ecliptic mini-map -- the orbit ring, the sun, the two events
 ```
 
-#### line 20350
+#### line 21309
 
 ```
  ---- ENERGY LADDER chart (M) -----------------------------------------
 ```
 
-#### line 20365
+#### line 21324
 
 ```
  axis
 ```
 
-#### line 20397
+#### line 21356
 
 ```
  only the citation name fits beside the axis; the descriptions
  live in the I panel and in --ladder
 ```
 
-#### line 20434
+#### line 21393
 
 ```
  ---- help -------------------------------------------------------------
 ```
 
-#### line 20469
+#### line 21428
 
 ```
  ---- full spec (I) ----------------------------------------------------
 ```
 
-#### line 20510
+#### line 21469
 
 ```
  ------------------------------------------------------------------- loop
 ```
 
-#### line 20521
+#### line 21480
 
 ```
  =============================================================================
@@ -15352,7 +15675,7 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  =============================================================================
 ```
 
-#### line 20581
+#### line 21540
 
 ```
  --- Boundary coercion sweep -------------------------------------------------
@@ -15362,21 +15685,21 @@ Every `#` comment block in `Warpdrive.py` that sits on its own line -- the engin
  it can no longer TypeError its way out of a report or a draw pass.
 ```
 
-#### line 20620
+#### line 21579
 
 ```
  argparse indexes into each token assuming str; a bytes/None/int token
  TypeErrors inside its pattern matching.  Coerce before parsing.
 ```
 
-#### line 20661
+#### line 21620
 
 ```
  GAP D5 -- swap the first-order Kepler ephemeris for the JPL
  tables; an unreadable file keeps the honest fallback.
 ```
 
-*757 comment blocks.*
+*769 comment blocks.*
 
 ## The per-tick pipelines (what `update()` actually runs)
 
@@ -15451,47 +15774,65 @@ The ordered sequence of model calls inside each integrator step, harvested from 
 
 | File | Size | Role |
 |------|------|------|
+| `.venv` | -- | historical run/test artifact (stale) |
+| `.vscode` | -- | historical run/test artifact (stale) |
 | `CUsersNathanAppDataLocalTempallout.txt` | 80535 B | historical run/test artifact (stale) |
 | `CUsersNathanDesktopWarpdrive_r8b.txt` | 4125 B | historical run/test artifact (stale) |
-| `Infornmational.md` | 960770 B | this file |
-| `README.md` | 86667 B | theory, proofs and user guide |
+| `Infornmational.md` | 980603 B | this file |
+| `README.md` | 86416 B | theory, proofs and user guide |
 | `ReferenceCode` | -- | reference material (not part of the model) |
 | `Stargate Program` | -- | historical run/test artifact (stale) |
-| `Warpdrive.py` | 1070111 B | the model + viewer + CLI (everything) |
+| `Warpdrive.py` | 1091362 B | the model + viewer + CLI (everything) |
 | `__pycache__` | -- | python bytecode cache |
 | `_all7.txt` | 86537 B | historical run/test artifact (stale) |
 | `_all7b.txt` | 86537 B | historical run/test artifact (stale) |
 | `_all8.txt` | 86640 B | historical run/test artifact (stale) |
 | `_all_out.txt` | 86222 B | historical run/test artifact (stale) |
 | `_all_out2.txt` | 86276 B | historical run/test artifact (stale) |
+| `_all_test_out.txt` | 104630 B | historical run/test artifact (stale) |
+| `_bad.txt` | 308 B | historical run/test artifact (stale) |
+| `_drift_check.py` | 1886 B | historical run/test artifact (stale) |
 | `_fuzz_props.py` | 7918 B | hostile-input property fuzzer |
-| `_fuzz_stress.py` | 14357 B | hostile-input stress fuzzer |
+| `_fuzz_stress.py` | 14536 B | hostile-input stress fuzzer |
 | `_fz1.txt` | 22 B | historical run/test artifact (stale) |
 | `_fz2.txt` | 30 B | historical run/test artifact (stale) |
-| `_gen_info.py` | 188477 B | this document's generator |
+| `_gen_info.py` | 188478 B | this document's generator |
+| `_hostile_sweep.py` | 4051 B | historical run/test artifact (stale) |
+| `_method_sweep.py` | 5116 B | historical run/test artifact (stale) |
+| `_nan_sweep.py` | 4299 B | historical run/test artifact (stale) |
+| `_num_drift.py` | 9136 B | historical run/test artifact (stale) |
+| `_num_drift_auto.py` | 5786 B | historical run/test artifact (stale) |
+| `_o.txt` | 18708 B | historical run/test artifact (stale) |
 | `_r8_probe.py` | 1532 B | historical run/test artifact (stale) |
+| `_review_scan.py` | 10220 B | historical run/test artifact (stale) |
 | `_scale_audit.py` | 14373 B | independent re-derivation audit |
 | `_selftest_out.txt` | 28210 B | historical run/test artifact (stale) |
 | `_spec7.txt` | 2914 B | historical run/test artifact (stale) |
 | `_st7.txt` | 28368 B | historical run/test artifact (stale) |
 | `_st7b.txt` | 28368 B | historical run/test artifact (stale) |
 | `_st8.txt` | 28455 B | historical run/test artifact (stale) |
+| `_st_after.txt` | 45184 B | historical run/test artifact (stale) |
 | `_sweep_log.txt` | 7121 B | historical run/test artifact (stale) |
+| `_sweep_w.log` | 51 B | historical run/test artifact (stale) |
+| `_v.txt` | 2152 B | historical run/test artifact (stale) |
+| `_vnan.txt` | 2207 B | historical run/test artifact (stale) |
 | `build_state.json` | 52 B | historical run/test artifact (stale) |
 | `gate_idc.json` | 281 B | historical run/test artifact (stale) |
 | `gate_registry.json` | 2125 B | historical run/test artifact (stale) |
-| `howitworks.md` | 36028 B | narrative explanation of the logic |
+| `howitworks.md` | 36122 B | narrative explanation of the logic |
+| `nan_prog.txt` | 5340 B | historical run/test artifact (stale) |
 | `nul` | 0 B | historical run/test artifact (stale) |
 | `officialgoal.md` | 210977 B | historical run/test artifact (stale) |
-| `overview.md` | 27918 B | high-level summary + refit rationale |
+| `overview.md` | 28402 B | high-level summary + refit rationale |
 | `unified_viewer.py` | 4909 B | historical run/test artifact (stale) |
-| `warp_physics.py` | 40468 B | historical run/test artifact (stale) |
+| `warp_physics.py` | 45435 B | historical run/test artifact (stale) |
+| `x` | 2168 B | historical run/test artifact (stale) |
 
 ## The message catalog (every user-facing string)
 
 Every string the model can say at runtime: `print()` output, mission-log `note()`s, viewer `flash()`es and `collapse()` reports -- harvested from the call sites, so the vocabulary of the twin is itself documented.
 
-### `print(...)` output (471 sites)
+### `print(...)` output (472 sites)
 
 -  The portal is a wormhole with two mouths.  WHERE you come out is
 -  where mouth B physically IS.  WHEN you come out depends on the
@@ -15947,17 +16288,18 @@ Every string the model can say at runtime: `print()` output, mission-log `note()
 - '  cannot BOOST at beta %r' % beta
 - '  ' + line
 - '  [%s] %-52s %s' % ('PASS' if ok else 'FAIL', label, detail)
+- '%s' % de440_load(args.de440)['verdict']
 - 'self-test checks: %d' % n
 - pygame is required for the interactive viewer.
 - Install it with:  pip install pygame numpy
 - The headless reports still work: --selftest --metric --ladder
 -                                  --feasibility --voyage
+- numpy missing -- creating .venv beside Warpdrive.py
+- installing numpy into .venv (+pygame-ce for the viewer)
 - '   [%s]  %s' % ('PASS' if passed else 'FAIL', name)
 - '     x%-10.0e  ->  %-14s (%s)' % (factor, fmt_energy(E), fmt_mass(equiv_mass_kg(E)))
 - '           %s' % line
 - '             %s' % line
-- '%s' % _wp.de440_load(args.de440)['verdict']
-- warp_physics module absent; using Kepler fallback
 - '--voyage requires a finite beta, got %r -- using 0.5' % beta
 -      claimed positive-energy superluminal solitons;
 -      shown to violate the NEC after all -- no reduction stands.
@@ -16025,7 +16367,7 @@ A physics-honest digital twin of a warp-drive starship, a traversable wormhole p
 
 ```
 python Warpdrive.py                  # interactive 3D viewer (needs pygame)
-python Warpdrive.py --selftest       # 551 checks
+python Warpdrive.py --selftest       # 580 checks
 python Warpdrive.py --spec           # component-by-component spec sheet
 python Warpdrive.py --send           # portal traversal: send things through
 python Warpdrive.py --portal         # wormhole construction report
@@ -16033,10 +16375,16 @@ python Warpdrive.py --metric         # Alcubierre metric report
 python Warpdrive.py --dilation       # time dilation report
 python Warpdrive.py --feasibility    # feasibility scorecard
 python Warpdrive.py --voyage 0.5     # headless Sol -> Proxima flight
+python Warpdrive.py --flyby          # Sol flyby report (approach, slingshot, departure)
+python Warpdrive.py --ladder         # the amplification ladder: wormhole -> time machine -> CTC
+python Warpdrive.py --de440 PATH     # load a real JPL DE440 SPK kernel (upgrades the ephemeris)
+python Warpdrive.py --selftest-count # print the check count only
 python Warpdrive.py --all            # every report in order
 ```
 
 Headless mode works without pygame. All reports and self-tests run on pure Python + NumPy.
+
+`Warpdrive.py` is a **monolith**: every function it calls is implemented inside the file, so it runs identically with or without `warp_physics.py` on the path. The module's only role is the canonical reference -- `verify_sync` compares 17 shared functions between the two files and is the one check that skips when the module is absent (standalone selftest: 579/579; in-repo: 580/580). The DE440 upgrade needs no extra code: `--de440 PATH` feeds a real JPL SPK kernel (e.g. `de440.bsp`) to the inline NAIF DAF/SPK reader, swapping the first-order Kepler Earth for the actual ephemeris -- ~2 km position accuracy down to metre-class -- and `de440_unload()` restores the Kepler fallback.
 
 ## What this is
 
@@ -16276,7 +16624,7 @@ And you would still arrive at light speed at best. [Self-test: PASS]
 
 ## Math proofs (every formula, verified)
 
-The UI info panel (press `I` in the visualizer) now contains 39 sections -- 10 proof sections with 47+ individual proofs, component-by-component breakdowns (15b/15c) generated live from the mass, buildability and operations ledgers, every DIMS/PLANT/DRIVE key with its source comment (15d), the full WarpCore/Voyage runtime state, envelope check, controls and CLI (15e), the complete model function registry (15f), and the Field Car sections 20b/20c (the car-scale system map and the full same-road-spot ephemeris with the frame-carrying heading solve). The same data plus the barrier table, feasibility scorecard, honesty-audit checks, portal constructions, time-machine constructions, traversal tests, clock ledger, fuel economy, the mesh budget, module tables, the self-test coverage map, every hover spec-card, and the complete info-panel text verbatim (all 39 sections, all proofs) is emitted to `Infornmational.md` via `python _gen_info.py`. Each proof states the formula, the computed value, and the self-test check that verifies it. The self-test has been expanded from 95 to 551 checks, including the parts book (20 billed mass lines + 5 portal parts + 18 car parts, each with material/purpose/ops), the 133-key DIMS glossary (zero unglossed is a failing check), and the eight mission ledgers (`ship_ism_dose_ledger`, `gcr_dose_ledger`, `crew_stores_ledger`, `fuel_boiloff_ledger`, `ism_dust_ledger`, `ship_downlink_ledger`, `nav_drift_ledger`), plus 34 numerical-stability edge-case tests, 13 amplification-mechanism tests (chained wormholes, nested wormholes, Tipler cylinder, Gott cosmic strings, Kerr CTC, max-displacement), 23 multi-jump ledger tests (cycle time, breakeven fixed point, backward/forward recurrences, ISM scoop flux, isotope yield, sustainability, fuel-out detection), 30 hostile-input regression tests (zero/negative walls and throats, out-of-domain separations and masses, signed-|beta| superluminal guards, direction validation, rate-diff and body-size clamping), 1 cross-integrator consistency test pinning the voyage boost lock to the `boost_profile` ceiling, 8 TEST-mode demo state-machine tests, and 30+ Field Car checks (exact 88 mph trigger, derived mass/power/ops ledgers, live thermal balance, injected fault fidelity, hostile speed/thermal/ephemeris inputs, pole and 32,000-year solves, lane-heading carry, and hostile build-detail factors).
+The UI info panel (press `I` in the visualizer) now contains 39 sections -- 10 proof sections with 47+ individual proofs, component-by-component breakdowns (15b/15c) generated live from the mass, buildability and operations ledgers, every DIMS/PLANT/DRIVE key with its source comment (15d), the full WarpCore/Voyage runtime state, envelope check, controls and CLI (15e), the complete model function registry (15f), and the Field Car sections 20b/20c (the car-scale system map and the full same-road-spot ephemeris with the frame-carrying heading solve). The same data plus the barrier table, feasibility scorecard, honesty-audit checks, portal constructions, time-machine constructions, traversal tests, clock ledger, fuel economy, the mesh budget, module tables, the self-test coverage map, every hover spec-card, and the complete info-panel text verbatim (all 39 sections, all proofs) is emitted to `Infornmational.md` via `python _gen_info.py`. Each proof states the formula, the computed value, and the self-test check that verifies it. The self-test has been expanded from 95 to 580 checks, including the parts book (20 billed mass lines + 5 portal parts + 18 car parts, each with material/purpose/ops), the 133-key DIMS glossary (zero unglossed is a failing check), and the eight mission ledgers (`ship_ism_dose_ledger`, `gcr_dose_ledger`, `crew_stores_ledger`, `fuel_boiloff_ledger`, `ism_dust_ledger`, `ship_downlink_ledger`, `nav_drift_ledger`), plus 34 numerical-stability edge-case tests, 13 amplification-mechanism tests (chained wormholes, nested wormholes, Tipler cylinder, Gott cosmic strings, Kerr CTC, max-displacement), 23 multi-jump ledger tests (cycle time, breakeven fixed point, backward/forward recurrences, ISM scoop flux, isotope yield, sustainability, fuel-out detection), 30 hostile-input regression tests (zero/negative walls and throats, out-of-domain separations and masses, signed-|beta| superluminal guards, direction validation, rate-diff and body-size clamping), 1 cross-integrator consistency test pinning the voyage boost lock to the `boost_profile` ceiling, 8 TEST-mode demo state-machine tests, and 30+ Field Car checks (exact 88 mph trigger, derived mass/power/ops ledgers, live thermal balance, injected fault fidelity, hostile speed/thermal/ephemeris inputs, pole and 32,000-year solves, lane-heading carry, and hostile build-detail factors).
 
 ## Hostile-input hardening (post-stress)
 
@@ -17067,7 +17415,7 @@ sigma_unaided ~ 0.5 a_gyro t^2 + v_star-tracker budget -> 15.7 km over the cross
 
 ## Test results
 
-### Self-test: 551 / 551 checks pass
+### Self-test: 580 / 580 checks pass
 
 ```
 python Warpdrive.py --selftest
@@ -17277,7 +17625,7 @@ d_spin = S(t1)p - S(t0)p the sidereal leg (~4,000 km on that hop)
 
 **And the clock face.** `road_solar_hour()` tracks local mean solar time: the same pavement is a different time of day at t1 -- the panel prints it (e.g. 16.1h -> 7.1h across the default hop).
 
-**Honest limits, stated not hidden:** eccentricity carried to first order only (the missing e^2 term is ~2 km in position); lunar perturbation, nutation, polar motion and the equatorial bulge are neglected; radius is the 6,371 km mean. A production run would swap this for JPL DE440 -- the frame structure is the same, only the tables change.
+**Honest limits, stated not hidden:** eccentricity carried to first order only (the missing e^2 term is ~2 km in position); lunar perturbation, nutation, polar motion and the equatorial bulge are neglected; radius is the 6,371 km mean. The upgrade path is implemented: `python Warpdrive.py --de440 PATH` feeds a real JPL DE440 SPK kernel to the inline SPK reader -- the frame structure is the same, only the tables change.
 
 ### The TRANSIT panel -- a live preview, not a post-hoc report
 
@@ -17318,7 +17666,7 @@ The speedometer reads PARKED / ROLLING / ROLLING--ARMING / FIELD TRANSITION / BU
 
 Plus the geometry audit pass: deck fittings ride a `deck_top(z)` helper derived from the loft stations (buried conduit, field drivers, service cap, He-3 filler, sloped louver bank, sail louvers on the chamfer faces, aft-facing RCS bells, magsail clear of the tail, seated charge port, flush headlamp doors, canted steering wheel, roof-mounted whip, elliptical shaping hoops that actually wrap the body sections).
 
-### Field Car self-test coverage (~30 of the 551 checks)
+### Field Car self-test coverage (~30 of the 580 checks)
 
 - Builds finite at every detail factor; the whole car fits inside its own 2.9 m shell; four hub drives stand at the corners
 - Trigger exactness: 87.9 mph held unfired, one-step crossing fires, real 39.33952 m/s
@@ -17431,7 +17779,7 @@ The pass rescales every geometric `DIMS` entry by x2.0 again (`SCALE_S = 0.9172 
 
 **The one thing every pass deliberately did NOT do:** let the thermal barrier flip from FAIL to PASS at 2c. `--selftest` hard-asserts `T_at_2c > rad_limit_k` -- the model is built to keep demonstrating that superluminal flight cooks the radiators, not to quietly erase that finding. At this scale T(2c) = 1961 K vs a 1900 K limit -- still fails, by design, now needing +13.5% radiator area to clear.
 
-Every number here is re-verified by `--selftest` (551/551) after each change -- nothing was hand-typed to make the story work.
+Every number here is re-verified by `--selftest` (580/580) after each change -- nothing was hand-typed to make the story work.
 
 ## The mission ledgers -- what the crossing actually costs
 
@@ -17492,7 +17840,7 @@ hull -> stainless monocoque | ring + 96 coils -> beltline field conduit run | py
 
 ### The same-road-spot solve (the reason the ephemeris unit exists)
 
-The landing zone is fixed to **Earth**, not to space: between departure and arrival the same pavement rides Earth's orbit (~29.79 km/s) and sidereal spin (~0.385 km/s at the road's latitude) to a completely different inertial position. `car_transit()` solves both frames live -- first-order Kepler for heliocentric Earth (e = 0.0167 carried), sidereal rotation about a pole tilted 23.44 deg out of the ecliptic -- and stamps `dep`/`arr` on the same lat/lon/alt. The delta is split into the orbital leg (~2 AU on a half-year hop) and the spin leg (~4,000 km). **And heading:** S(t) rotates the whole local frame, so the lane's east vector lands as S(t1)*east -- the car arrives facing down the lane (45 deg of inertial lane rotation over a 3.7-day hop), not sideways. The TRANSIT panel previews the whole solve live before firing, with an ecliptic mini-map; under the nav fault it shows "EPHEMERIS LOST" instead of a frozen solve -- the one failure the whole machine exists to prevent. Stated limits: first-order e only (~2 km), no lunar perturbation/nutation/polar motion/bulge, mean 6,371 km radius -- a production run would swap in JPL DE440.
+The landing zone is fixed to **Earth**, not to space: between departure and arrival the same pavement rides Earth's orbit (~29.79 km/s) and sidereal spin (~0.385 km/s at the road's latitude) to a completely different inertial position. `car_transit()` solves both frames live -- first-order Kepler for heliocentric Earth (e = 0.0167 carried), sidereal rotation about a pole tilted 23.44 deg out of the ecliptic -- and stamps `dep`/`arr` on the same lat/lon/alt. The delta is split into the orbital leg (~2 AU on a half-year hop) and the spin leg (~4,000 km). **And heading:** S(t) rotates the whole local frame, so the lane's east vector lands as S(t1)*east -- the car arrives facing down the lane (45 deg of inertial lane rotation over a 3.7-day hop), not sideways. The TRANSIT panel previews the whole solve live before firing, with an ecliptic mini-map; under the nav fault it shows "EPHEMERIS LOST" instead of a frozen solve -- the one failure the whole machine exists to prevent. Stated limits: first-order e only (~2 km), no lunar perturbation/nutation/polar motion/bulge, mean 6,371 km radius -- the DE440 upgrade is implemented: `--de440 PATH` loads a real JPL SPK kernel through the inline DAF/SPK reader.
 
 ### Live faults and thermal honesty
 
@@ -17615,8 +17963,9 @@ Quantum teleportation is real (Bennett 1993, Micius satellite 2017, 1400 km). It
 
 | Suite | Count | Result |
 |-------|-------|--------|
-| Self-test | 551/551 | ALL CHECKS PASS (model + portal + field car + parts/dims glossaries + mission ledgers) |
-| Shared physics (stargate twin) | 569/569 | warp_physics.py byte-identical both sides |
+| Self-test | 580/580 | ALL CHECKS PASS (model + portal + field car + parts/dims glossaries + mission ledgers) |
+| Self-test, standalone | 579/579 | all checks pass with warp_physics.py unreachable -- only the sync check itself skips |
+| Shared physics (stargate twin) | 606/606 | warp_physics.py byte-identical both sides |
 | Stargate fuzz harness | 11,832 inputs | 0 crashes (has caught real latent bugs) |
 | Honesty layer | 12/12 | HONEST -- nothing created from nothing |
 | Draw paths | 7/7 | ALL OK |
@@ -17630,11 +17979,14 @@ Quantum teleportation is real (Bennett 1993, Micius satellite 2017, 1400 km). It
 
 | File | Purpose |
 |------|---------|
-| `Warpdrive.py` | The model (Python + Pygame, ~20,700 lines: ship + portal + time machine + the WD-88 Field Car) |
+| `Warpdrive.py` | The model (Python + Pygame, ~21,700 lines: ship + portal + time machine + the WD-88 Field Car). **Monolith**: every function implemented inline -- runs identically with or without `warp_physics.py` on the path |
+| `warp_physics.py` | Canonical physics reference (17 shared functions). Not a runtime dependency -- `verify_sync` cross-checks the monolith's inline copies against it, and is the only check that skips when it's absent |
 | `README.md` | Full formulas, proofs, and computed values |
 | `overview.md` | This file -- what it is, what changed, why |
 | `howitworks.md` | Step-by-step walkthrough of the physics pipeline |
-| `Infornmational.md` | Everything documented, generated live by `_gen_info.py`: components, all 133 spec keys, derived quantities, barriers, feasibility, honesty checks, portals, time machines, state machines, controls, CLI, all functions/classes, mesh budget, self-test map, spec cards and the verbatim info panel (~22,000 lines) |
+| `Infornmational.md` | Everything documented, generated live by `_gen_info.py`: components, all 133 spec keys, derived quantities, barriers, feasibility, honesty checks, portals, time machines, state machines, controls, CLI, all functions/classes, mesh budget, self-test map, spec cards and the verbatim info panel (~22,600 lines) |
+| `Stargate Program/` | The sister monolith (`stargate.py`, ~14,500 lines) -- same physics core, applied to a gate network |
+| `unified_viewer.py` | Menu launcher for both programs (not a dependency) |
 ```
 
 ### `howitworks.md`
@@ -17963,7 +18315,7 @@ The landing zone is fixed to **Earth**, not to space -- between departure and ar
 - **The transit:** p_road(t) = E(t) + S(t)p; dep and arr are the same lat/lon/alt at two instants; the bubble's job is d = arr - dep, split into the orbital leg (~2 AU on a half-year hop) and the spin leg (~4,000 km).
 - **Heading:** S(t) rotates the whole local (east, north, up) frame, so the lane's east vector lands as S(t1)*east -- the car arrives facing down the lane, not sideways (45 deg inertial rotation over a 3.7-day hop; selftest-verified orthonormal to 1e-9).
 - **Velocity:** the car lands road-relative -- still doing 88 mph over the pavement. The ~29.79 km/s orbital + 0.385 km/s spin belongs to the planet and is never booked against the chassis.
-- **Honest limits:** first-order e only (~2 km), no lunar perturbation/nutation/polar motion/bulge, mean radius -- a production run swaps in JPL DE440; the frame structure is unchanged.
+- **Honest limits:** first-order e only (~2 km), no lunar perturbation/nutation/polar motion/bulge, mean radius. The DE440 upgrade is implemented: `--de440 PATH` loads a real JPL SPK kernel via the inline DAF/SPK reader; the frame structure is unchanged, only the tables improve.
 
 The TRANSIT panel previews the whole solve live before firing (`[`/`]` dial the hop, 60 s to 10 yr), draws dep->arr on an ecliptic mini-map, and after the run leaves the TRANSITION TRAIL -- the twin scars on the tarmac, a part that only exists after the event.
 
@@ -18648,6 +19000,7 @@ Every spec key, component, function, class, check domain and section, with where
 | `_detail_seg` | internal helpers |
 | `_dish` | internal helpers |
 | `_earth_rate` | internal helpers |
+| `_ensure_numpy` | internal helpers |
 | `_envelope_points` | internal helpers |
 | `_finite` | internal helpers |
 | `_function_registry_lines` | internal helpers |
@@ -18683,6 +19036,7 @@ Every spec key, component, function, class, check domain and section, with where
 | `_torus_surface` | internal helpers |
 | `_trender` | internal helpers |
 | `_wire_ellipsoid` | internal helpers |
+| `_write_test_spk` | internal helpers |
 | `_xform` | internal helpers |
 | `_xy` | internal helpers |
 | `alcubierre_energy_j` | function registry |
@@ -18696,6 +19050,7 @@ Every spec key, component, function, class, check domain and section, with where
 | `beam_capture_frac` | function registry |
 | `beam_power_w` | function registry |
 | `beam_spot_m` | function registry |
+| `body_pos_de440_m` | function registry |
 | `boost rectenna` | component |
 | `boost_profile` | function registry |
 | `brake_time` | function registry |
@@ -18703,6 +19058,7 @@ Every spec key, component, function, class, check domain and section, with where
 | `build_ship_parts` | function registry |
 | `build_special_parts` | function registry |
 | `buildability_ledger` | function registry |
+| `canonical_dial_verdict` | function registry |
 | `car_casimir_j` | function registry |
 | `car_component_spec` | function registry |
 | `car_fault_effects` | function registry |
@@ -18730,6 +19086,7 @@ Every spec key, component, function, class, check domain and section, with where
 | `conservation_audit` | function registry |
 | `consumables + crew` | component |
 | `contrast_text` | function registry |
+| `cpc_backreaction_window_s` | function registry |
 | `crew decks` | component |
 | `crew hull shell` | component |
 | `crew_stores_ledger` | function registry |
@@ -18740,6 +19097,9 @@ Every spec key, component, function, class, check domain and section, with where
 | `ctc_by_warp_transport` | function registry |
 | `ctc_exists` | function registry |
 | `ctc_onset_s` | function registry |
+| `de440_load` | function registry |
+| `de440_status` | function registry |
+| `de440_unload` | function registry |
 | `deflector` | component |
 | `deployment_mission` | function registry |
 | `destination photon brake` | infrastructure |
@@ -18885,6 +19245,7 @@ Every spec key, component, function, class, check domain and section, with where
 | `DRIVE.wall_min_m` | spec table |
 | `DRIVE::` | spec group |
 | `earth_helio_pos` | function registry |
+| `earth_pos_de440_m` | function registry |
 | `earth_surface_offset` | function registry |
 | `energy_conditions` | function registry |
 | `energy_density` | function registry |
@@ -19044,6 +19405,7 @@ Every spec key, component, function, class, check domain and section, with where
 | `text_shadow` | function registry |
 | `the warp shell as a drive` | infrastructure |
 | `tipler_cylinder_offset` | function registry |
+| `vacuum_polarization_j_m3` | function registry |
 | `vgradient` | function registry |
 | `visser_shell_energy_j` | function registry |
 | `visser_shell_mass_kg` | function registry |
@@ -19059,7 +19421,9 @@ Every spec key, component, function, class, check domain and section, with where
 | `wd88_field_car_spec` | function registry |
 | `wgs84_radius_m` | function registry |
 | `white_2011_test_protocol` | function registry |
+| `white_2011_tracking` | function registry |
 | `wormhole gates and time machines` | infrastructure |
+| `wormhole_construction_ledger` | function registry |
 | `wrap_plain` | function registry |
 | `wrap_text` | function registry |
 | `york_theta` | function registry |
@@ -19233,7 +19597,7 @@ Final: phase=BRAKE, auto_done=False
 
 | Requirement | Status |
 |-------------|--------|
-| Python 3 stdlib | `argparse`, `functools`, `inspect`, `itertools`, `math`, `os`, `re`, `sys`, `warnings` |
+| Python 3 stdlib | `argparse`, `functools`, `inspect`, `itertools`, `math`, `os`, `re`, `struct`, `sys`, `warnings` |
 | `numpy` | required -- mesh vertices are `np.array` and every rotation uses it |
 | `pygame` | optional -- imported inside `try:`; without it every CLI flag and `--selftest` still runs (viewer raises a friendly error) |
 | No build step | the model is a single file; `python Warpdrive.py --selftest` is the entire CI contract |
@@ -19253,12 +19617,14 @@ Each public function's source scanned for its boundary machinery (`_real` NaN co
 | `beam_capture_frac` | - | - | - | - |
 | `beam_power_w` | - | - | - | - |
 | `beam_spot_m` | - | - | - | 7 |
+| `body_pos_de440_m` | - | - | - | - |
 | `boost_profile` | - | - | 4 | 6 |
 | `brake_time` | - | - | - | 1 |
-| `build_portal_parts` | - | 1 | 1 | - |
-| `build_ship_parts` | - | 1 | 1 | - |
+| `build_portal_parts` | 2 | 2 | 3 | 1 |
+| `build_ship_parts` | 2 | 2 | 3 | 1 |
 | `build_special_parts` | 2 | 1 | 2 | - |
 | `buildability_ledger` | - | 8 | - | 5 |
+| `canonical_dial_verdict` | - | - | - | - |
 | `car_casimir_j` | - | 1 | - | 2 |
 | `car_component_spec` | - | - | - | - |
 | `car_fault_effects` | - | - | - | - |
@@ -19272,18 +19638,19 @@ Each public function's source scanned for its boundary machinery (`_real` NaN co
 | `car_transit` | 2 | 1 | - | 9 |
 | `car_trigger_v` | - | - | - | - |
 | `casimir_cassette` | - | 2 | - | - |
-| `casimir_energy_density` | - | - | 1 | 2 |
+| `casimir_energy_density` | 1 | - | 1 | 3 |
 | `casimir_onboard_j` | - | - | - | - |
 | `chain_wormhole_offset` | - | - | 4 | 4 |
 | `check_envelope` | - | - | - | - |
-| `chip` | 2 | 2 | 4 | - |
-| `chronology_horizon_probe` | - | - | - | 1 |
+| `chip` | 2 | 2 | 8 | - |
+| `chronology_horizon_probe` | 2 | - | - | 5 |
 | `clamp` | - | - | 2 | 2 |
-| `classical_condensate_spec` | - | - | - | 1 |
+| `classical_condensate_spec` | 1 | 1 | - | 2 |
 | `clock_ledger` | - | - | 1 | 2 |
 | `cmb_temperature_view` | 2 | 1 | 2 | 1 |
 | `conservation_audit` | - | - | - | - |
 | `contrast_text` | - | - | - | 2 |
+| `cpc_backreaction_window_s` | 1 | 1 | - | 1 |
 | `crew_stores_ledger` | 1 | 2 | 1 | 1 |
 | `crossing_time_s` | - | - | - | 3 |
 | `cruise_load_w` | - | - | 2 | - |
@@ -19291,16 +19658,20 @@ Each public function's source scanned for its boundary machinery (`_real` NaN co
 | `ctc_by_warp_transport` | - | - | 1 | - |
 | `ctc_exists` | 2 | 2 | 1 | 1 |
 | `ctc_onset_s` | - | - | 1 | 4 |
+| `de440_load` | - | - | 2 | - |
+| `de440_status` | - | - | - | - |
+| `de440_unload` | - | - | - | - |
 | `deployment_mission` | - | - | 1 | - |
 | `draw_bubble_glow` | - | 1 | 2 | - |
 | `draw_vignette` | - | 1 | 2 | - |
 | `earth_helio_pos` | 1 | 1 | - | 1 |
+| `earth_pos_de440_m` | - | - | - | - |
 | `earth_surface_offset` | 5 | 3 | - | 1 |
-| `energy_conditions` | - | - | - | - |
+| `energy_conditions` | 1 | 1 | - | - |
 | `energy_density` | 3 | - | - | 2 |
 | `equiv_mass_kg` | - | - | - | - |
 | `feasibility_scorecard` | - | - | - | - |
-| `flat_interior_r` | - | - | 1 | 3 |
+| `flat_interior_r` | 2 | - | 1 | 3 |
 | `fmt_dist` | 1 | - | - | - |
 | `fmt_energy` | 1 | - | - | - |
 | `fmt_mass` | 1 | - | - | - |
@@ -19322,10 +19693,10 @@ Each public function's source scanned for its boundary machinery (`_real` NaN co
 | `info_sections` | - | - | - | 2 |
 | `ism_abundance` | - | - | - | - |
 | `ism_blast_energy_j` | - | - | - | - |
-| `ism_blast_spectrum` | - | - | - | - |
+| `ism_blast_spectrum` | 2 | - | - | - |
 | `ism_d3he_yield_kg_s` | 1 | 2 | 2 | 2 |
 | `ism_dust_ledger` | 3 | 3 | 1 | - |
-| `ism_hull_drag_n` | 2 | 2 | 1 | - |
+| `ism_hull_drag_n` | 2 | 2 | 1 | 2 |
 | `ism_particles_swept` | - | - | 1 | 3 |
 | `ism_radiation_dose_sv_s` | 3 | 3 | 2 | 1 |
 | `ism_scoop_gas_kg_s` | - | - | - | - |
@@ -19340,16 +19711,16 @@ Each public function's source scanned for its boundary machinery (`_real` NaN co
 | `magsail_halving_time_s` | - | - | - | 1 |
 | `main` | 1 | 1 | - | 1 |
 | `mass_budget` | - | - | - | - |
-| `max_boost_beta` | - | - | - | 2 |
-| `max_time_displacement` | - | - | 2 | - |
+| `max_boost_beta` | 3 | 2 | - | 3 |
+| `max_time_displacement` | 2 | - | 2 | - |
 | `mmp_extremal_charge_c` | - | - | - | - |
-| `mmp_summary` | - | - | - | - |
-| `mmp_tidal_mass_kg` | - | - | 1 | 3 |
+| `mmp_summary` | - | - | - | 2 |
+| `mmp_tidal_mass_kg` | 2 | - | - | 5 |
 | `mmp_traversal_time_s` | - | - | 2 | - |
 | `monopole_search_status` | - | - | - | - |
 | `mouth_clock_rate` | 2 | - | 2 | 4 |
 | `mouth_time_offset_s` | 3 | - | - | - |
-| `mt_embedding_z` | - | - | - | - |
+| `mt_embedding_z` | 2 | - | - | 3 |
 | `mt_exotic_energy_j` | 2 | - | 1 | 4 |
 | `mt_flare_out` | - | - | 2 | - |
 | `mt_min_throat_m` | - | - | 2 | 3 |
@@ -19372,14 +19743,14 @@ Each public function's source scanned for its boundary machinery (`_real` NaN co
 | `portal_component_spec` | - | 1 | - | - |
 | `portal_cycle_s` | 3 | - | 3 | 4 |
 | `portal_parts_book` | - | - | - | - |
-| `portal_summary` | - | - | 1 | - |
+| `portal_summary` | 1 | - | 1 | - |
 | `portal_traversal` | 9 | 2 | 1 | 7 |
 | `print_startup_banner` | - | - | - | - |
 | `project` | 3 | 4 | - | 5 |
-| `qcd_trace_anomaly_spec` | - | - | - | 1 |
+| `qcd_trace_anomaly_spec` | 2 | - | - | 1 |
 | `quantum_teleport_facts` | - | - | - | 1 |
 | `radiator_area_m2` | - | - | - | - |
-| `radiator_required_m2` | - | - | 1 | 5 |
+| `radiator_required_m2` | 2 | - | 1 | 5 |
 | `radiator_temp_k` | - | - | 1 | 5 |
 | `report_dilation` | - | - | - | - |
 | `report_feasibility` | - | - | - | 1 |
@@ -19393,18 +19764,18 @@ Each public function's source scanned for its boundary machinery (`_real` NaN co
 | `road_inertial_speed` | 2 | 1 | - | - |
 | `road_solar_hour` | 3 | 2 | - | 1 |
 | `rocket_proper_time_s` | - | - | 1 | 3 |
-| `rot_x` | - | - | - | - |
-| `rot_y` | - | - | - | - |
-| `rot_z` | - | - | - | - |
+| `rot_x` | 1 | 1 | - | 1 |
+| `rot_y` | 1 | 1 | - | 1 |
+| `rot_z` | 1 | 1 | - | 1 |
 | `scoop_breakeven_scale` | - | - | - | - |
-| `self_grav_phi` | - | - | - | - |
-| `selftest` | 2 | 27 | 48 | 242 |
+| `self_grav_phi` | 2 | 1 | - | 3 |
+| `selftest` | 2 | 27 | 48 | 316 |
 | `shape_df` | 3 | - | 1 | 4 |
 | `shape_df_shifted` | 3 | - | 1 | 4 |
 | `shape_f` | 3 | - | 1 | 4 |
-| `sheath_capsule_spec` | - | - | - | - |
-| `sheath_materials` | - | - | - | - |
-| `sheath_stress_spec` | - | - | - | - |
+| `sheath_capsule_spec` | 5 | 1 | - | 5 |
+| `sheath_materials` | - | - | - | 5 |
+| `sheath_stress_spec` | 4 | - | 3 | 2 |
 | `ship_component_spec` | - | - | - | - |
 | `ship_dims_glossary` | - | - | - | - |
 | `ship_downlink_ledger` | 1 | 2 | - | 2 |
@@ -19412,7 +19783,7 @@ Each public function's source scanned for its boundary machinery (`_real` NaN co
 | `ship_mass_kg` | - | - | - | - |
 | `ship_parts_book` | - | - | - | - |
 | `ship_self_dilation` | - | - | - | 3 |
-| `signal_qi_resolve` | - | - | - | 1 |
+| `signal_qi_resolve` | 2 | - | - | 3 |
 | `smes_store_j` | - | - | - | - |
 | `star_aberration` | 2 | 1 | 4 | 1 |
 | `star_doppler` | 2 | 1 | 3 | 1 |
@@ -19421,22 +19792,25 @@ Each public function's source scanned for its boundary machinery (`_real` NaN co
 | `step14_fabrication` | - | - | - | - |
 | `text_shadow` | - | - | - | - |
 | `tipler_cylinder_offset` | - | - | 2 | 8 |
+| `vacuum_polarization_j_m3` | 2 | 1 | - | 1 |
 | `vgradient` | - | - | - | - |
 | `visser_shell_energy_j` | - | - | - | - |
 | `visser_shell_mass_kg` | - | - | - | - |
-| `visser_summary` | - | - | - | - |
+| `visser_summary` | 2 | - | - | - |
 | `voyage_grav_drift_s` | - | - | - | - |
 | `wall_tidal_gradient` | - | - | 2 | 5 |
-| `warp_energy_integral` | - | - | 4 | 5 |
+| `warp_energy_integral` | 2 | - | 5 | 6 |
 | `waste_heat_w` | - | - | - | 4 |
 | `wd88_field_car_spec` | - | - | - | 2 |
-| `wgs84_radius_m` | - | - | - | - |
+| `wgs84_radius_m` | 1 | 1 | - | 1 |
 | `white_2011_test_protocol` | - | - | - | - |
-| `wrap_plain` | - | - | - | - |
+| `white_2011_tracking` | - | - | - | - |
+| `wormhole_construction_ledger` | - | - | - | 1 |
+| `wrap_plain` | 1 | 1 | - | - |
 | `wrap_text` | - | - | - | - |
 | `york_theta` | 3 | - | - | 2 |
 
-127 of 191 public functions carry explicit boundary machinery; the rest are pure arithmetic over already-guarded quantities.
+145 of 201 public functions carry explicit boundary machinery; the rest are pure arithmetic over already-guarded quantities.
 
 ## What the model does NOT model (the abstraction boundary)
 
@@ -19517,7 +19891,7 @@ AST-extracted intra-model calls -- who actually wires the model together, in one
 
 | Function | Calls | Callees |
 |----------|-------|---------|
-| `selftest` | 182 | `_annulus_cylinder`, `_box`, `_coil_count`, `_detail_seg`, `_dish`, `_earth_rate`, `_finite`, `_hull_loft`, ...` |
+| `selftest` | 194 | `_annulus_cylinder`, `_box`, `_coil_count`, `_detail_seg`, `_dish`, `_earth_rate`, `_finite`, `_hull_loft`, ...` |
 | `_info_sections` | 61 | `_component_info_sections`, `alcubierre_energy_j`, `barrier_analysis`, `beam_brake_force_n`, `beam_brake_time_s`, `beam_capture_frac`, `beam_power_w`, `beam_spot_m`, ...` |
 | `_build_ship_parts_impl` | 46 | `_annulus_cylinder`, `_box`, `_coil_arc`, `_deck_plate`, `_dish`, `_finite`, `_hull_loft`, `_mix`, ...` |
 | `_build_special_parts_impl` | 24 | `_annulus_cylinder`, `_box`, `_car_loft`, `_finite`, `_mix`, `_pipe_path`, `_rod`, `_solid_cylinder`, ...` |
@@ -19525,19 +19899,19 @@ AST-extracted intra-model calls -- who actually wires the model together, in one
 | `_build_portal_parts_impl` | 22 | `_annulus_cylinder`, `_box`, `_finite`, `_mix`, `_mt_funnel`, `_numeric_dims`, `_radial`, `_ring_wire`, ...` |
 | `_component_info_sections` | 21 | `_function_registry_lines`, `_runtime_state_lines`, `_spec_key_lines`, `alcubierre_energy_j`, `build_portal_parts`, `build_ship_parts`, `buildability_ledger`, `casimir_onboard_j`, ...` |
 | `feasibility_scorecard` | 20 | `alcubierre_energy_j`, `boost_profile`, `casimir_onboard_j`, `cruise_load_w`, `fmt_energy`, `fmt_power`, `fmt_time`, `ford_roman_wall_limit`, ...` |
+| `portal_summary` | 16 | `_real`, `casimir_onboard_j`, `equiv_mass_kg`, `ford_roman_bound_j_m3`, `ford_roman_max_throat_tau`, `mmp_summary`, `mt_exotic_energy_j`, `mt_flare_out`, ...` |
 | `report_spec` | 16 | `_finite`, `_rule`, `check_envelope`, `cruise_load_w`, `flat_interior_r`, `fmt_energy`, `fmt_mass`, `fmt_power`, ...` |
-| `portal_summary` | 15 | `casimir_onboard_j`, `equiv_mass_kg`, `ford_roman_bound_j_m3`, `ford_roman_max_throat_tau`, `mmp_summary`, `mt_exotic_energy_j`, `mt_flare_out`, `mt_min_throat_m`, ...` |
 
-### Leaves (71 functions that call nothing internal -- pure boundaries)
+### Leaves (62 functions that call nothing internal -- pure boundaries)
 
-`_detail_seg`, `_earth_rate`, `_envelope_points`, `_finite`, `_grp`, `_numeric_dims`, `_prep_mesh`, `_real`, `_rule`, `_sech2`, `_tilt_z`, `_torus_surface`, `_trender`, `_xform`, `beam_spot_m`, `car_fault_effects`, `car_mass_budget`, `car_ops_ledger`, `car_trigger_v`, `casimir_energy_density`, `chain_wormhole_offset`, `chronology_horizon_probe`, `clamp`, `conservation_audit`, `crossing_time_s`, `cruise_load_w`, `ctc_onset_s`, `energy_conditions`, `equiv_mass_kg`, `flat_interior_r`, `ford_roman_bound_j_m3`, `ford_roman_wall_limit`, `fusion_fuel_kg`, `gott_pair_offset`, `horizon_locked`, `ism_abundance`, `ism_particles_swept`, `kerr_ctc_offset`, `magsail_area_m2`, `mmp_extremal_charge_c`, `mmp_tidal_mass_kg`, `mmp_traversal_time_s`, `monopole_search_status`, `mt_embedding_z`, `mt_min_throat_m`, `mt_proper_length`, `mt_redshift_phi`, `mt_shape_b`, `mt_shape_b_prime`, `nested_wormhole_offset`, `plant_electric_w`, `quantum_teleport_facts`, `radiator_area_m2`, `radiator_required_m2`, `rot_x`, `rot_y`, `rot_z`, `scoop_breakeven_scale`, `self_grav_phi`, `sheath_materials`, `sheath_stress_spec`, `ship_dims_glossary`, `smes_store_j`, `step14_fabrication`, `tipler_cylinder_offset`, `visser_shell_mass_kg`, `waste_heat_w`, `wgs84_radius_m`, `white_2011_test_protocol`, `wrap_plain`, `wrap_text`
+`_detail_seg`, `_earth_rate`, `_ensure_numpy`, `_envelope_points`, `_finite`, `_grp`, `_numeric_dims`, `_prep_mesh`, `_real`, `_rule`, `_sech2`, `_tilt_z`, `_torus_surface`, `_trender`, `_write_test_spk`, `_xform`, `beam_spot_m`, `body_pos_de440_m`, `car_fault_effects`, `car_mass_budget`, `car_ops_ledger`, `car_trigger_v`, `chain_wormhole_offset`, `clamp`, `conservation_audit`, `crossing_time_s`, `cruise_load_w`, `ctc_onset_s`, `de440_load`, `de440_status`, `de440_unload`, `equiv_mass_kg`, `ford_roman_bound_j_m3`, `ford_roman_wall_limit`, `fusion_fuel_kg`, `gott_pair_offset`, `horizon_locked`, `ism_abundance`, `ism_particles_swept`, `kerr_ctc_offset`, `magsail_area_m2`, `mmp_extremal_charge_c`, `mmp_traversal_time_s`, `monopole_search_status`, `mt_min_throat_m`, `mt_proper_length`, `mt_redshift_phi`, `mt_shape_b`, `mt_shape_b_prime`, `nested_wormhole_offset`, `plant_electric_w`, `quantum_teleport_facts`, `radiator_area_m2`, `scoop_breakeven_scale`, `ship_dims_glossary`, `smes_store_j`, `tipler_cylinder_offset`, `visser_shell_mass_kg`, `waste_heat_w`, `white_2011_test_protocol`, `white_2011_tracking`, `wrap_text`
 
 ### Reverse map: the most-relied-upon primitives
 
 | Primitive | Called by N functions |
 |-----------|----------------------|
-| `_finite` | 68 |
-| `_real` | 64 |
+| `_real` | 92 |
+| `_finite` | 80 |
 | `fmt_energy` | 19 |
 | `max_boost_beta` | 16 |
 | `casimir_onboard_j` | 15 |
@@ -19561,11 +19935,13 @@ Every optional argument in the public API with its declared default -- `None` me
 | `bar` | `lo` | `None` |
 | `bar` | `hi` | `None` |
 | `beam_brake_time_s` | `mass_kg` | `None` |
+| `body_pos_de440_m` | `epoch_tdb_s` | `None` |
 | `boost_profile` | `mass_kg` | `None` |
 | `brake_time` | `mass_kg` | `None` |
 | `build_portal_parts` | `detail` | `1.0` |
 | `build_ship_parts` | `detail` | `1.0` |
 | `build_special_parts` | `detail` | `1.0` |
+| `canonical_dial_verdict` | `sheathed` | `False` |
 | `car_mph_step` | `cell_k` | `295.0` |
 | `car_mph_step` | `armed` | `True` |
 | `car_thermal_step` | `louver_eff` | `1.0` |
@@ -19589,6 +19965,7 @@ Every optional argument in the public API with its declared default -- `None` me
 | `draw_bubble_glow` | `col` | `None` |
 | `draw_bubble_glow` | `pulse_phase` | `0.0` |
 | `draw_vignette` | `strength` | `0.22` |
+| `earth_pos_de440_m` | `epoch_tdb_s` | `None` |
 | `energy_density` | `R` | `None` |
 | `energy_density` | `delta` | `None` |
 | `flat_interior_r` | `delta` | `None` |
@@ -19692,6 +20069,8 @@ Every optional argument in the public API with its declared default -- `None` me
 | `text_shadow` | `shadow` | `(0, 0, 0)` |
 | `text_shadow` | `offset` | `(1, 1)` |
 | `tipler_cylinder_offset` | `M_kg` | `None` |
+| `visser_shell_energy_j` | `M_kg` | `0.0` |
+| `visser_shell_mass_kg` | `M_kg` | `0.0` |
 | `visser_summary` | `a_m` | `None` |
 | `visser_summary` | `M_kg` | `None` |
 | `voyage_grav_drift_s` | `x_start` | `0.0` |
@@ -19704,7 +20083,7 @@ Every optional argument in the public API with its declared default -- `None` me
 | `york_theta` | `R` | `None` |
 | `york_theta` | `delta` | `None` |
 
-148 defaulted parameters across the API.
+153 defaulted parameters across the API.
 
 ## Dict-return schemas (every structured return)
 
@@ -19718,9 +20097,9 @@ Every public function that returns a dict, with the full key set extracted from 
 
 `plates`, `gap_volume_m3`, `rho_j_m3`, `energy_j`, `plate_area_m2`
 
-### `energy_conditions` -- 12 keys
+### `energy_conditions` -- 18 keys
 
-`NEC`, `WEC`, `DEC`, `SEC`, `class`, `note`, `NEC`, `WEC`, `DEC`, `SEC`, `class`, `note`
+`NEC`, `WEC`, `DEC`, `SEC`, `class`, `note`, `NEC`, `WEC`, `DEC`, `SEC`, `class`, `note`, `NEC`, `WEC`, `DEC`, `SEC`, `class`, `note`
 
 ### `barrier_analysis` -- 8 keys
 
@@ -19802,6 +20181,14 @@ Every public function that returns a dict, with the full key set extracted from 
 
 `mouth_sep_m`, `mouth_sep_ly`, `rate_a`, `rate_b`, `rate_diff`, `elapsed_s`, `offset_s`, `arrival_offset_s`, `light_time_s`, `ctc`, `ctc_margin_s`, `onset_s`, `payload`, `payload_size_m`, `tidal_g`, `min_b0_m`, `survives_tidal`, `b0_m`, `traverse_s`, `qi_hold_s`, `throat_open`, `exotic_j`, `casimir_j`, `shortfall_orders`, `tidal_verdict`, `qi_verdict`, `when_verdict`, `overall`, `can_send`
 
+### `de440_load` -- 14 keys
+
+`ok`, `path`, `segments`, `pairs`, `coverage_tdb_s`, `verdict`, `ok`, `path`, `segments`, `verdict`, `ok`, `path`, `segments`, `verdict`
+
+### `de440_status` -- 3 keys
+
+`loaded`, `path`, `segments`
+
 ### `car_power_budget` -- 3 keys
 
 `loads_w`, `supply_w`, `margin_w`
@@ -19866,6 +20253,14 @@ Every public function that returns a dict, with the full key set extracted from 
 
 `designation`, `trigger_speed_mph`, `trigger_speed_ms`, `trigger_beta`, `mass_shell_kg`, `bubble_radius_m`, `kinetic_energy_j`, `warp_drive_class`, `nec_satisfied`, `superluminal`, `thermal_radiator_m2`, `ephemeris_corrected`, `same_road_spot`, `verdict`, `honesty`
 
+### `sheath_stress_spec` -- 16 keys
+
+`b0_m`, `capsule_m`, `axes`, `worst_axis`, `worst_tidal_g`, `confinement_field_t`, `capsule`, `verdict`, `b0_m`, `capsule_m`, `axes`, `worst_axis`, `worst_tidal_g`, `confinement_field_t`, `capsule`, `verdict`
+
+### `sheath_materials` -- 7 keys
+
+`b0_m`, `capsule_m`, `wall_tidal_g`, `shell_stress_mpa`, `candidates`, `chosen`, `verdict`
+
 ### `deployment_mission` -- 13 keys
 
 `target_site`, `beta`, `sep_m`, `boost_s`, `cruise_s`, `brake_s`, `one_way_s`, `total_s`, `one_way_yr`, `total_yr`, `return_trip`, `site_deployed`, `verdict`
@@ -19886,394 +20281,429 @@ Every public function that returns a dict, with the full key set extracted from 
 
 `distance_m`, `medium`, `count_h`, `count_he`, `count_dust`, `e_h_j`, `e_he_j`, `e_dust_j`, `e_total_j`, `proton_floor_j`, `worse_than_floor`, `verdict`
 
+### `step14_fabrication` -- 10 keys
+
+`step`, `name`, `procedure`, `input_density_gev4`, `required_density_gev4`, `coherent_factor`, `field_amplitude_mev`, `classical`, `status`, `verdict`
+
+### `conservation_audit` -- 4 keys
+
+`checks`, `n_checks`, `all_honest`, `verdict`
+
+### `wormhole_construction_ledger` -- 6 keys
+
+`b0_m`, `rho_req_j_m3`, `e_req_j`, `constructions`, `buildable_count`, `verdict`
+
+### `canonical_dial_verdict` -- 7 keys
+
+`b0_m`, `throat_open`, `tidal_g`, `survives_tidal`, `sheathed`, `can_send`, `verdict`
+
+### `white_2011_tracking` -- 8 keys
+
+`claim`, `status`, `evidence_for`, `evidence_against`, `test_protocol`, `resolvable`, `next_milestone`, `verdict`
+
 ## Source line map (where every definition lives)
 
 Every top-level definition in `Warpdrive.py` with its exact line range -- the navigation index for the whole file, AST-derived.
 
 | Lines | Definition | Kind |
 |-------|-----------|------|
-| 150 | `C_LIGHT` | module constant |
-| 151 | `G_NEWTON` | module constant |
-| 152 | `HBAR` | module constant |
-| 153 | `H_PLANCK` | module constant |
-| 154 | `K_B` | module constant |
-| 155 | `SIGMA_SB` | module constant |
-| 156 | `E_CHARGE` | module constant |
-| 157 | `M_P` | module constant |
-| 158 | `M_E` | module constant |
-| 159 | `MU0` | module constant |
-| 160 | `EPS0` | module constant |
-| 163 | `C2` | module constant |
-| 164 | `C4_OVER_G` | module constant |
-| 170 | `L_PLANCK` | module constant |
-| 171 | `T_PLANCK` | module constant |
-| 172 | `M_PLANCK` | module constant |
-| 173 | `E_PLANCK` | module constant |
-| 176 | `M_SUN` | module constant |
-| 177 | `L_SUN` | module constant |
-| 178 | `M_JUPITER` | module constant |
-| 179 | `M_EARTH` | module constant |
-| 180 | `AU` | module constant |
-| 181 | `LY` | module constant |
-| 182 | `YR` | module constant |
-| 183 | `DAY` | module constant |
-| 184 | `M_MILKY_WAY` | module constant |
-| 185 | `M_UNIVERSE_BARYON` | module constant |
-| 188 | `PROXIMA_LY` | module constant |
-| 189 | `PROXIMA_M` | module constant |
-| 192 | `ISM_N_M3` | module constant |
-| 193 | `ISM_DUST_KG_M3` | module constant |
-| 335 | `SCALE_S` | module constant |
-| 338-348 | `_Dims` | class |
-| 351-357 | `_numeric_dims` | function |
-| 360 | `DIMS` | module constant |
-| 585-599 | `flat_interior_r` | function |
-| 602-621 | `_envelope_points` | function |
-| 624-644 | `check_envelope` | function |
-| 652 | `SHIP_LEN_M` | module constant |
-| 657 | `SHIP_SPAN_M` | module constant |
-| 666 | `PLANT` | module constant |
-| 689 | `DRIVE` | module constant |
-| 702 | `SHELL_STRESS_TAU` | module constant |
-| 708 | `LADDER` | module constant |
-| 728 | `BG_TOP` | module constant |
-| 729 | `BG_BOT` | module constant |
-| 730 | `C_HULL` | module constant |
-| 731 | `C_HULL_DARK` | module constant |
-| 732 | `C_RING` | module constant |
-| 733 | `C_RING_HOT` | module constant |
-| 734 | `C_COIL` | module constant |
-| 735 | `C_COIL_LIVE` | module constant |
-| 736 | `C_CASIMIR` | module constant |
-| 737 | `C_REACTOR` | module constant |
-| 738 | `C_ANTIMAT` | module constant |
-| 739 | `C_SMES` | module constant |
-| 740 | `C_RADIATOR` | module constant |
-| 741 | `C_RAD_HOT` | module constant |
-| 742 | `C_CRYO` | module constant |
-| 743 | `C_PYLON` | module constant |
-| 744 | `C_DEFLECT` | module constant |
-| 745 | `C_RCS` | module constant |
-| 746 | `C_COLLECT` | module constant |
-| 747 | `C_BUBBLE` | module constant |
-| 748 | `C_EXPAND` | module constant |
-| 749 | `C_CONTRACT` | module constant |
-| 750 | `C_TEXT` | module constant |
-| 751 | `C_TEXT_DIM` | module constant |
-| 752 | `C_ACCENT` | module constant |
-| 753 | `C_GOOD` | module constant |
-| 754 | `C_WARN` | module constant |
-| 755 | `C_BAD` | module constant |
-| 756 | `C_EXOTIC` | module constant |
-| 757 | `C_PANEL` | module constant |
-| 758 | `C_PANEL_HI` | module constant |
-| 759 | `C_PANEL_BORDER` | module constant |
-| 760 | `C_STAR` | module constant |
-| 761 | `C_GRID` | module constant |
-| 762 | `C_RIM` | module constant |
-| 783 | `VISUAL_DETAIL` | module constant |
-| 786-788 | `rot_x` | function |
-| 791-793 | `rot_y` | function |
-| 796-798 | `rot_z` | function |
-| 801-851 | `Mesh` | class |
-| 854-909 | `_prep_mesh` | function |
-| 912-1002 | `_prep_part` | function |
-| 1005-1101 | `_prep_global` | function |
-| 1106 | `_SEG_FLOOR` | module constant |
-| 1107 | `_PCHUNK` | module constant |
-| 1110-1116 | `_detail_seg` | function |
-| 1119-1124 | `_coil_count` | function |
-| 1127-1135 | `_finite` | function |
-| 1138-1157 | `_solid_cylinder` | function |
-| 1160-1184 | `_annulus_cylinder` | function |
-| 1187-1222 | `_coil_arc` | function |
-| 1225-1274 | `_deck_plate` | function |
-| 1277-1287 | `_box` | function |
-| 1290-1311 | `_sphere` | function |
-| 1314-1343 | `_torus` | function |
-| 1346-1366 | `_dish` | function |
-| 1369-1408 | `_hull_loft` | function |
-| 1411-1425 | `_ring_wire` | function |
-| 1428-1460 | `_smooth_sections` | function |
-| 1463-1482 | `Part` | class |
-| 1485-1491 | `_grp` | function |
-| 1494-1513 | `_place` | function |
-| 1516-1522 | `_mix` | function |
-| 1525-1531 | `_rgb` | function |
-| 1534-1542 | `_xy` | function |
-| 1545-1572 | `_label` | function |
-| 1575-2614 | `ShipRenderer` | class |
-| 2635-2638 | `clamp` | function |
-| 2641-2649 | `_sech2` | function |
-| 2652-2663 | `shape_f` | function |
-| 2666-2678 | `shape_df` | function |
-| 2681-2699 | `shape_df_shifted` | function |
-| 2702-2717 | `york_theta` | function |
-| 2720-2740 | `energy_density` | function |
-| 2743-2797 | `warp_energy_integral` | function |
-| 2800-2818 | `alcubierre_energy_j` | function |
-| 2821-2825 | `equiv_mass_kg` | function |
-| 2828-2853 | `wall_tidal_gradient` | function |
-| 2856-2868 | `ford_roman_wall_limit` | function |
-| 2873-2882 | `casimir_energy_density` | function |
-| 2885-2898 | `casimir_cassette` | function |
-| 2901-2906 | `casimir_onboard_j` | function |
-| 2911-2929 | `energy_conditions` | function |
-| 2932-2940 | `horizon_locked` | function |
-| 2949-3075 | `barrier_analysis` | function |
-| 3078-3108 | `barrier_scorecard` | function |
-| 3115-3116 | `_torus_surface` | function |
-| 3119-3186 | `mass_budget` | function |
-| 3189-3190 | `ship_mass_kg` | function |
-| 3197-3202 | `lorentz_gamma` | function |
-| 3205-3216 | `kinetic_energy_j` | function |
-| 3223-3231 | `smes_store_j` | function |
-| 3234-3236 | `plant_electric_w` | function |
-| 3239-3252 | `cruise_load_w` | function |
-| 3255-3263 | `waste_heat_w` | function |
-| 3266-3268 | `radiator_area_m2` | function |
-| 3272-3283 | `radiator_temp_k` | function |
-| 3286-3295 | `radiator_required_m2` | function |
-| 3298-3307 | `fusion_fuel_kg` | function |
-| 3310-3325 | `beam_spot_m` | function |
-| 3328-3334 | `beam_capture_frac` | function |
-| 3337-3338 | `beam_power_w` | function |
-| 3341-3385 | `boost_profile` | function |
-| 3388-3416 | `max_boost_beta` | function |
-| 3421-3422 | `magsail_area_m2` | function |
-| 3425-3437 | `magsail_drag_n` | function |
-| 3440-3451 | `magsail_halving_time_s` | function |
-| 3454-3478 | `magsail_decel_time_s` | function |
-| 3481-3496 | `beam_brake_force_n` | function |
-| 3499-3505 | `beam_brake_time_s` | function |
-| 3510-3517 | `ism_particles_swept` | function |
-| 3520-3528 | `ism_blast_energy_j` | function |
-| 3533-3545 | `rocket_proper_time_s` | function |
-| 3548-3553 | `crossing_time_s` | function |
-| 3558-3565 | `_real` | function |
-| 3568-3590 | `_args_real` | function |
-| 3593-3607 | `fmt_energy` | function |
-| 3610-3626 | `fmt_mass` | function |
-| 3629-3644 | `fmt_time` | function |
-| 3647-3656 | `fmt_dist` | function |
-| 3659-3666 | `fmt_power` | function |
-| 3669-3677 | `orders_of_magnitude` | function |
-| 3704-3721 | `lapse_static` | function |
-| 3724-3729 | `static_observer_exists` | function |
-| 3740 | `WELLS` | module constant |
-| 3746 | `GALACTIC_PHI_C2` | module constant |
-| 3752-3763 | `grav_potential_at` | function |
-| 3766-3777 | `grav_rate` | function |
-| 3780 | `EARTH_ORBIT_RATE` | module constant |
-| 3783-3788 | `_earth_rate` | function |
-| 3791-3805 | `ship_self_dilation` | function |
-| 3808-3828 | `clock_ledger` | function |
-| 3831-3844 | `voyage_grav_drift_s` | function |
-| 3847-3862 | `star_aberration` | function |
-| 3865-3879 | `star_doppler` | function |
-| 3882-3904 | `starfield_sky_view` | function |
-| 3907-3932 | `ism_radiation_dose_sv_s` | function |
-| 3935-3947 | `cmb_temperature_view` | function |
-| 3950-3961 | `hull_areal_shield_g_cm2` | function |
-| 3964-3992 | `ship_ism_dose_ledger` | function |
-| 3995-4009 | `ism_hull_drag_n` | function |
-| 4012-4039 | `crew_stores_ledger` | function |
-| 4042-4080 | `ism_dust_ledger` | function |
-| 4083-4115 | `fuel_boiloff_ledger` | function |
-| 4118-4143 | `gcr_dose_ledger` | function |
-| 4146-4193 | `ship_downlink_ledger` | function |
-| 4196-4220 | `nav_drift_ledger` | function |
-| 4249-4259 | `mt_embedding_z` | function |
-| 4262-4276 | `mt_throat_density` | function |
-| 4279-4296 | `mt_exotic_energy_j` | function |
-| 4299-4318 | `mt_tidal_g` | function |
-| 4321-4333 | `mt_min_throat_m` | function |
-| 4336-4343 | `mt_traversal_time_s` | function |
-| 4364-4376 | `mt_shape_b` | function |
-| 4379-4383 | `mt_shape_b_prime` | function |
-| 4386-4395 | `mt_redshift_phi` | function |
-| 4398-4418 | `mt_flare_out` | function |
-| 4421-4437 | `mt_tidal_profile` | function |
-| 4440-4456 | `mt_proper_length` | function |
-| 4471-4489 | `ford_roman_bound_j_m3` | function |
-| 4492-4511 | `ford_roman_max_throat_tau` | function |
-| 4536-4543 | `mmp_extremal_charge_c` | function |
-| 4546-4569 | `mmp_tidal_mass_kg` | function |
-| 4572-4586 | `mmp_traversal_time_s` | function |
-| 4589-4615 | `mmp_summary` | function |
-| 4627-4645 | `visser_shell_mass_kg` | function |
-| 4648-4650 | `visser_shell_energy_j` | function |
-| 4653-4675 | `visser_summary` | function |
-| 4680-4701 | `ctc_onset_s` | function |
-| 4704-4716 | `ctc_by_warp_transport` | function |
-| 4719-4726 | `ctc_by_gravity_well` | function |
-| 4731 | `QT` | module constant |
-| 4740-4755 | `quantum_teleport_facts` | function |
-| 4765-4780 | `chain_wormhole_offset` | function |
-| 4783-4793 | `nested_wormhole_offset` | function |
-| 4796-4817 | `tipler_cylinder_offset` | function |
-| 4820-4838 | `gott_pair_offset` | function |
-| 4841-4865 | `kerr_ctc_offset` | function |
-| 4868-4913 | `max_time_displacement` | function |
-| 4938 | `MULTIJUMP` | module constant |
-| 4952-4961 | `ism_scoop_gas_kg_s` | function |
-| 4964-4988 | `ism_d3he_yield_kg_s` | function |
-| 4991-5004 | `portal_cycle_s` | function |
-| 5007-5018 | `multijump_breakeven_s` | function |
-| 5021-5141 | `multijump_plan` | function |
-| 5144-5195 | `portal_summary` | function |
-| 5229-5254 | `mouth_clock_rate` | function |
-| 5257-5270 | `mouth_time_offset_s` | function |
-| 5273-5288 | `ctc_exists` | function |
-| 5291-5456 | `portal_traversal` | function |
-| 5459-5904 | `report_portal_test` | function |
-| 5907-5936 | `_print_traversal` | function |
-| 5945-5966 | `_xform` | function |
-| 5969-5972 | `_tangential` | function |
-| 5975-5977 | `_radial` | function |
-| 5980-5993 | `build_ship_parts` | function |
-| 5996-6704 | `_build_ship_parts_impl` | function |
-| 6712-6740 | `_mt_funnel` | function |
-| 6743-6755 | `build_portal_parts` | function |
-| 6758-6892 | `_build_portal_parts_impl` | function |
-| 6906 | `CAR_MASS_KG` | module constant |
-| 6907 | `CAR_BUBBLE_R` | module constant |
-| 6908 | `CAR_WALL_M` | module constant |
-| 6909 | `CAR_TRIGGER_MPH` | module constant |
-| 6910 | `CAR_MPH_M_S` | module constant |
-| 6911 | `CAR_CASIMIR_STRIPS` | module constant |
-| 6912 | `CAR_CASIMIR_PLATE` | module constant |
-| 6913 | `CAR_CASIMIR_DEPTH` | module constant |
-| 6914 | `CAR_CASIMIR_STACK` | module constant |
-| 6916 | `SPECIAL_SECTION_KEYS` | module constant |
-| 6918 | `CAR_MODEL_DETAIL` | module constant |
-| 6923-6925 | `car_trigger_v` | function |
-| 6928-6941 | `car_casimir_j` | function |
-| 6949 | `AU_M` | module constant |
-| 6950 | `YEAR_S` | module constant |
-| 6951 | `SIDEREAL_DAY_S` | module constant |
-| 6952 | `EARTH_R_M` | module constant |
-| 6953 | `EARTH_ECC` | module constant |
-| 6954 | `EARTH_OBLIQUITY` | module constant |
-| 6955 | `ROAD_LAT_DEG` | module constant |
-| 6956 | `ROAD_LON_DEG` | module constant |
-| 6959-6975 | `earth_helio_pos` | function |
-| 6978-6994 | `earth_surface_offset` | function |
-| 6997-7003 | `_tilt_z` | function |
-| 7006-7025 | `road_frame` | function |
-| 7028-7034 | `road_inertial_speed` | function |
-| 7037-7095 | `car_mass_budget` | function |
-| 7098 | `CAR_CELL_W` | module constant |
-| 7101-7143 | `car_ops_ledger` | function |
-| 7146-7153 | `car_power_budget` | function |
-| 7156 | `CAR_LouverA_M2` | module constant |
-| 7157 | `CAR_Louver_EPS` | module constant |
-| 7158 | `CAR_THERMAL_JK` | module constant |
-| 7159 | `CAR_TEMP_LIMIT_K` | module constant |
-| 7162-7198 | `car_thermal_step` | function |
-| 7201-7211 | `car_fault_effects` | function |
-| 7214-7239 | `car_mph_step` | function |
-| 7242-7273 | `car_part_mass` | function |
-| 7276 | `_CAR_PART_DEFS` | module constant |
-| 7357-7373 | `car_component_spec` | function |
-| 7376-7380 | `car_parts_book` | function |
-| 7383-7394 | `road_solar_hour` | function |
-| 7397-7416 | `car_transit` | function |
-| 7419-7476 | `_car_loft` | function |
-| 7479-7502 | `_rod` | function |
-| 7505-7551 | `_pipe_path` | function |
-| 7554-7570 | `_wire_ellipsoid` | function |
-| 7573-7589 | `build_special_parts` | function |
-| 7592-10052 | `_build_special_parts_impl` | function |
-| 10059-10290 | `WarpCore` | class |
-| 10298 | `VOYAGE_WARP` | module constant |
-| 10299 | `VOYAGE_WARP_LABEL` | module constant |
-| 10302 | `PHASES` | module constant |
-| 10304 | `PHASE_NOTE` | module constant |
-| 10313-10615 | `Voyage` | class |
-| 10625-10757 | `honesty_audit` | function |
-| 10764-10767 | `_rule` | function |
-| 10770-10900 | `report_spec` | function |
-| 10903-10963 | `report_metric` | function |
-| 10966-10996 | `report_ladder` | function |
-| 10999-11244 | `buildability_ledger` | function |
-| 11247-11351 | `operations_ledger` | function |
-| 11354 | `_SHIP_PART_DEFS` | module constant |
-| 11455-11472 | `ship_component_spec` | function |
-| 11475-11479 | `ship_parts_book` | function |
-| 11482 | `_PORTAL_PART_DEFS` | module constant |
-| 11515-11531 | `portal_component_spec` | function |
-| 11534-11538 | `portal_parts_book` | function |
-| 11541 | `_DIMS_DEFS` | module constant |
-| 11732-11743 | `ship_dims_glossary` | function |
-| 11746-11833 | `feasibility_scorecard` | function |
-| 11836-11903 | `report_feasibility` | function |
-| 11906-11917 | `wrap_plain` | function |
-| 11920-11968 | `report_dilation` | function |
-| 11971-12134 | `report_portal` | function |
-| 12137-12194 | `report_voyage` | function |
-| 12209 | `GEV4_TO_J_M3` | module constant |
-| 12212-12259 | `qcd_trace_anomaly_spec` | function |
-| 12262-12298 | `classical_condensate_spec` | function |
-| 12301-12327 | `sheath_capsule_spec` | function |
-| 12330-12351 | `signal_qi_resolve` | function |
-| 12354-12373 | `monopole_search_status` | function |
-| 12376-12404 | `chronology_horizon_probe` | function |
-| 12407-12426 | `white_2011_test_protocol` | function |
-| 12429-12470 | `wd88_field_car_spec` | function |
-| 12473-12475 | `sheath_stress_spec` | function |
-| 12478-12480 | `sheath_materials` | function |
-| 12483-12510 | `deployment_mission` | function |
-| 12519 | `GATE_SITES_ROSTER` | module constant |
-| 12550-12571 | `gate_network_roster` | function |
-| 12574-12601 | `scoop_breakeven_scale` | function |
-| 12604-12640 | `brake_time` | function |
-| 12643-12657 | `wgs84_radius_m` | function |
-| 12660-12692 | `ism_blast_spectrum` | function |
-| 12695-12701 | `self_grav_phi` | function |
-| 12704-12725 | `ism_abundance` | function |
-| 12728-12730 | `step14_fabrication` | function |
-| 12733-12735 | `conservation_audit` | function |
-| 12743-15429 | `selftest` | function |
-| 15438-16447 | `_component_info_sections` | function |
-| 16450-16552 | `_function_registry_lines` | function |
-| 16555-16644 | `_runtime_state_lines` | function |
-| 16647-16691 | `_spec_key_lines` | function |
-| 16694-17912 | `_info_sections` | function |
-| 17915 | `INFO_SECTIONS` | module constant |
-| 17918-17922 | `info_sections` | function |
-| 17929-17943 | `vgradient` | function |
-| 17946-17950 | `_luminance` | function |
-| 17953-17960 | `contrast_text` | function |
-| 17963-17985 | `text_shadow` | function |
-| 17988 | `_TEXTCACHE` | module constant |
-| 17991-18001 | `_trender` | function |
-| 18004-18056 | `panel` | function |
-| 18059-18088 | `bar` | function |
-| 18091-18105 | `wrap_text` | function |
-| 18108-18145 | `chip` | function |
-| 18148-18185 | `project` | function |
-| 18188-18241 | `MetricCam` | class |
-| 18244-18354 | `Starfield` | class |
-| 18357-18403 | `draw_bubble_glow` | function |
-| 18406-18413 | `log_bar_x` | function |
-| 18416-18454 | `draw_vignette` | function |
-| 18463 | `SECTION_KEYS` | module constant |
-| 18468-20518 | `App` | class |
-| 20525-20578 | `print_startup_banner` | function |
-| 20586 | `_NUMERIC_HELPERS` | module constant |
-| 20619-20724 | `main` | function |
+| 142-193 | `_ensure_numpy` | function |
+| 212 | `C_LIGHT` | module constant |
+| 213 | `G_NEWTON` | module constant |
+| 214 | `HBAR` | module constant |
+| 215 | `H_PLANCK` | module constant |
+| 216 | `K_B` | module constant |
+| 217 | `SIGMA_SB` | module constant |
+| 218 | `E_CHARGE` | module constant |
+| 219 | `M_P` | module constant |
+| 220 | `M_E` | module constant |
+| 221 | `MU0` | module constant |
+| 222 | `EPS0` | module constant |
+| 225 | `C2` | module constant |
+| 226 | `C4_OVER_G` | module constant |
+| 232 | `L_PLANCK` | module constant |
+| 233 | `T_PLANCK` | module constant |
+| 234 | `M_PLANCK` | module constant |
+| 235 | `E_PLANCK` | module constant |
+| 238 | `M_SUN` | module constant |
+| 239 | `L_SUN` | module constant |
+| 240 | `M_JUPITER` | module constant |
+| 241 | `M_EARTH` | module constant |
+| 242 | `AU` | module constant |
+| 243 | `LY` | module constant |
+| 244 | `YR` | module constant |
+| 245 | `DAY` | module constant |
+| 246 | `M_MILKY_WAY` | module constant |
+| 247 | `M_UNIVERSE_BARYON` | module constant |
+| 250 | `PROXIMA_LY` | module constant |
+| 251 | `PROXIMA_M` | module constant |
+| 254 | `ISM_N_M3` | module constant |
+| 255 | `ISM_DUST_KG_M3` | module constant |
+| 397 | `SCALE_S` | module constant |
+| 400-410 | `_Dims` | class |
+| 413-419 | `_numeric_dims` | function |
+| 422 | `DIMS` | module constant |
+| 647-661 | `flat_interior_r` | function |
+| 664-683 | `_envelope_points` | function |
+| 686-706 | `check_envelope` | function |
+| 714 | `SHIP_LEN_M` | module constant |
+| 719 | `SHIP_SPAN_M` | module constant |
+| 728 | `PLANT` | module constant |
+| 751 | `DRIVE` | module constant |
+| 764 | `SHELL_STRESS_TAU` | module constant |
+| 770 | `LADDER` | module constant |
+| 790 | `BG_TOP` | module constant |
+| 791 | `BG_BOT` | module constant |
+| 792 | `C_HULL` | module constant |
+| 793 | `C_HULL_DARK` | module constant |
+| 794 | `C_RING` | module constant |
+| 795 | `C_RING_HOT` | module constant |
+| 796 | `C_COIL` | module constant |
+| 797 | `C_COIL_LIVE` | module constant |
+| 798 | `C_CASIMIR` | module constant |
+| 799 | `C_REACTOR` | module constant |
+| 800 | `C_ANTIMAT` | module constant |
+| 801 | `C_SMES` | module constant |
+| 802 | `C_RADIATOR` | module constant |
+| 803 | `C_RAD_HOT` | module constant |
+| 804 | `C_CRYO` | module constant |
+| 805 | `C_PYLON` | module constant |
+| 806 | `C_DEFLECT` | module constant |
+| 807 | `C_RCS` | module constant |
+| 808 | `C_COLLECT` | module constant |
+| 809 | `C_BUBBLE` | module constant |
+| 810 | `C_EXPAND` | module constant |
+| 811 | `C_CONTRACT` | module constant |
+| 812 | `C_TEXT` | module constant |
+| 813 | `C_TEXT_DIM` | module constant |
+| 814 | `C_ACCENT` | module constant |
+| 815 | `C_GOOD` | module constant |
+| 816 | `C_WARN` | module constant |
+| 817 | `C_BAD` | module constant |
+| 818 | `C_EXOTIC` | module constant |
+| 819 | `C_PANEL` | module constant |
+| 820 | `C_PANEL_HI` | module constant |
+| 821 | `C_PANEL_BORDER` | module constant |
+| 822 | `C_STAR` | module constant |
+| 823 | `C_GRID` | module constant |
+| 824 | `C_RIM` | module constant |
+| 845 | `VISUAL_DETAIL` | module constant |
+| 848-853 | `rot_x` | function |
+| 856-861 | `rot_y` | function |
+| 864-869 | `rot_z` | function |
+| 872-922 | `Mesh` | class |
+| 925-980 | `_prep_mesh` | function |
+| 983-1073 | `_prep_part` | function |
+| 1076-1172 | `_prep_global` | function |
+| 1177 | `_SEG_FLOOR` | module constant |
+| 1178 | `_PCHUNK` | module constant |
+| 1181-1187 | `_detail_seg` | function |
+| 1190-1195 | `_coil_count` | function |
+| 1198-1206 | `_finite` | function |
+| 1209-1228 | `_solid_cylinder` | function |
+| 1231-1255 | `_annulus_cylinder` | function |
+| 1258-1293 | `_coil_arc` | function |
+| 1296-1345 | `_deck_plate` | function |
+| 1348-1358 | `_box` | function |
+| 1361-1382 | `_sphere` | function |
+| 1385-1414 | `_torus` | function |
+| 1417-1437 | `_dish` | function |
+| 1440-1479 | `_hull_loft` | function |
+| 1482-1496 | `_ring_wire` | function |
+| 1499-1531 | `_smooth_sections` | function |
+| 1534-1553 | `Part` | class |
+| 1556-1562 | `_grp` | function |
+| 1565-1584 | `_place` | function |
+| 1587-1593 | `_mix` | function |
+| 1596-1602 | `_rgb` | function |
+| 1605-1613 | `_xy` | function |
+| 1616-1643 | `_label` | function |
+| 1646-2685 | `ShipRenderer` | class |
+| 2706-2709 | `clamp` | function |
+| 2712-2720 | `_sech2` | function |
+| 2723-2734 | `shape_f` | function |
+| 2737-2749 | `shape_df` | function |
+| 2752-2770 | `shape_df_shifted` | function |
+| 2773-2788 | `york_theta` | function |
+| 2791-2811 | `energy_density` | function |
+| 2814-2868 | `warp_energy_integral` | function |
+| 2871-2889 | `alcubierre_energy_j` | function |
+| 2892-2896 | `equiv_mass_kg` | function |
+| 2899-2924 | `wall_tidal_gradient` | function |
+| 2927-2939 | `ford_roman_wall_limit` | function |
+| 2944-2956 | `casimir_energy_density` | function |
+| 2959-2972 | `casimir_cassette` | function |
+| 2975-2980 | `casimir_onboard_j` | function |
+| 2985-3008 | `energy_conditions` | function |
+| 3011-3019 | `horizon_locked` | function |
+| 3028-3154 | `barrier_analysis` | function |
+| 3157-3187 | `barrier_scorecard` | function |
+| 3194-3195 | `_torus_surface` | function |
+| 3198-3265 | `mass_budget` | function |
+| 3268-3269 | `ship_mass_kg` | function |
+| 3276-3281 | `lorentz_gamma` | function |
+| 3284-3295 | `kinetic_energy_j` | function |
+| 3302-3310 | `smes_store_j` | function |
+| 3313-3315 | `plant_electric_w` | function |
+| 3318-3331 | `cruise_load_w` | function |
+| 3334-3342 | `waste_heat_w` | function |
+| 3345-3347 | `radiator_area_m2` | function |
+| 3351-3362 | `radiator_temp_k` | function |
+| 3365-3375 | `radiator_required_m2` | function |
+| 3378-3387 | `fusion_fuel_kg` | function |
+| 3390-3405 | `beam_spot_m` | function |
+| 3408-3414 | `beam_capture_frac` | function |
+| 3417-3418 | `beam_power_w` | function |
+| 3421-3465 | `boost_profile` | function |
+| 3468-3501 | `max_boost_beta` | function |
+| 3506-3507 | `magsail_area_m2` | function |
+| 3510-3522 | `magsail_drag_n` | function |
+| 3525-3536 | `magsail_halving_time_s` | function |
+| 3539-3563 | `magsail_decel_time_s` | function |
+| 3566-3581 | `beam_brake_force_n` | function |
+| 3584-3590 | `beam_brake_time_s` | function |
+| 3595-3602 | `ism_particles_swept` | function |
+| 3605-3613 | `ism_blast_energy_j` | function |
+| 3618-3630 | `rocket_proper_time_s` | function |
+| 3633-3638 | `crossing_time_s` | function |
+| 3643-3650 | `_real` | function |
+| 3653-3675 | `_args_real` | function |
+| 3678-3692 | `fmt_energy` | function |
+| 3695-3711 | `fmt_mass` | function |
+| 3714-3729 | `fmt_time` | function |
+| 3732-3741 | `fmt_dist` | function |
+| 3744-3751 | `fmt_power` | function |
+| 3754-3762 | `orders_of_magnitude` | function |
+| 3789-3806 | `lapse_static` | function |
+| 3809-3814 | `static_observer_exists` | function |
+| 3825 | `WELLS` | module constant |
+| 3831 | `GALACTIC_PHI_C2` | module constant |
+| 3837-3848 | `grav_potential_at` | function |
+| 3851-3862 | `grav_rate` | function |
+| 3865 | `EARTH_ORBIT_RATE` | module constant |
+| 3868-3873 | `_earth_rate` | function |
+| 3876-3890 | `ship_self_dilation` | function |
+| 3893-3913 | `clock_ledger` | function |
+| 3916-3929 | `voyage_grav_drift_s` | function |
+| 3932-3948 | `star_aberration` | function |
+| 3951-3965 | `star_doppler` | function |
+| 3968-3990 | `starfield_sky_view` | function |
+| 3993-4018 | `ism_radiation_dose_sv_s` | function |
+| 4021-4033 | `cmb_temperature_view` | function |
+| 4036-4047 | `hull_areal_shield_g_cm2` | function |
+| 4050-4078 | `ship_ism_dose_ledger` | function |
+| 4081-4099 | `ism_hull_drag_n` | function |
+| 4102-4129 | `crew_stores_ledger` | function |
+| 4132-4170 | `ism_dust_ledger` | function |
+| 4173-4205 | `fuel_boiloff_ledger` | function |
+| 4208-4233 | `gcr_dose_ledger` | function |
+| 4236-4283 | `ship_downlink_ledger` | function |
+| 4286-4310 | `nav_drift_ledger` | function |
+| 4339-4352 | `mt_embedding_z` | function |
+| 4355-4369 | `mt_throat_density` | function |
+| 4372-4389 | `mt_exotic_energy_j` | function |
+| 4392-4411 | `mt_tidal_g` | function |
+| 4414-4426 | `mt_min_throat_m` | function |
+| 4429-4436 | `mt_traversal_time_s` | function |
+| 4457-4469 | `mt_shape_b` | function |
+| 4472-4476 | `mt_shape_b_prime` | function |
+| 4479-4488 | `mt_redshift_phi` | function |
+| 4491-4511 | `mt_flare_out` | function |
+| 4514-4530 | `mt_tidal_profile` | function |
+| 4533-4549 | `mt_proper_length` | function |
+| 4564-4582 | `ford_roman_bound_j_m3` | function |
+| 4585-4604 | `ford_roman_max_throat_tau` | function |
+| 4629-4636 | `mmp_extremal_charge_c` | function |
+| 4639-4669 | `mmp_tidal_mass_kg` | function |
+| 4672-4686 | `mmp_traversal_time_s` | function |
+| 4689-4717 | `mmp_summary` | function |
+| 4729-4747 | `visser_shell_mass_kg` | function |
+| 4750-4752 | `visser_shell_energy_j` | function |
+| 4755-4781 | `visser_summary` | function |
+| 4786-4807 | `ctc_onset_s` | function |
+| 4810-4834 | `cpc_backreaction_window_s` | function |
+| 4837-4845 | `vacuum_polarization_j_m3` | function |
+| 4848-4860 | `ctc_by_warp_transport` | function |
+| 4863-4870 | `ctc_by_gravity_well` | function |
+| 4875 | `QT` | module constant |
+| 4884-4899 | `quantum_teleport_facts` | function |
+| 4909-4924 | `chain_wormhole_offset` | function |
+| 4927-4937 | `nested_wormhole_offset` | function |
+| 4940-4961 | `tipler_cylinder_offset` | function |
+| 4964-4982 | `gott_pair_offset` | function |
+| 4985-5009 | `kerr_ctc_offset` | function |
+| 5012-5058 | `max_time_displacement` | function |
+| 5083 | `MULTIJUMP` | module constant |
+| 5097-5106 | `ism_scoop_gas_kg_s` | function |
+| 5109-5133 | `ism_d3he_yield_kg_s` | function |
+| 5136-5149 | `portal_cycle_s` | function |
+| 5152-5163 | `multijump_breakeven_s` | function |
+| 5166-5286 | `multijump_plan` | function |
+| 5289-5340 | `portal_summary` | function |
+| 5374-5399 | `mouth_clock_rate` | function |
+| 5402-5415 | `mouth_time_offset_s` | function |
+| 5418-5433 | `ctc_exists` | function |
+| 5436-5601 | `portal_traversal` | function |
+| 5604-6049 | `report_portal_test` | function |
+| 6052-6081 | `_print_traversal` | function |
+| 6090-6111 | `_xform` | function |
+| 6114-6117 | `_tangential` | function |
+| 6120-6122 | `_radial` | function |
+| 6125-6140 | `build_ship_parts` | function |
+| 6143-6851 | `_build_ship_parts_impl` | function |
+| 6859-6887 | `_mt_funnel` | function |
+| 6890-6904 | `build_portal_parts` | function |
+| 6907-7041 | `_build_portal_parts_impl` | function |
+| 7055 | `CAR_MASS_KG` | module constant |
+| 7056 | `CAR_BUBBLE_R` | module constant |
+| 7057 | `CAR_WALL_M` | module constant |
+| 7058 | `CAR_TRIGGER_MPH` | module constant |
+| 7059 | `CAR_MPH_M_S` | module constant |
+| 7060 | `CAR_CASIMIR_STRIPS` | module constant |
+| 7061 | `CAR_CASIMIR_PLATE` | module constant |
+| 7062 | `CAR_CASIMIR_DEPTH` | module constant |
+| 7063 | `CAR_CASIMIR_STACK` | module constant |
+| 7065 | `SPECIAL_SECTION_KEYS` | module constant |
+| 7067 | `CAR_MODEL_DETAIL` | module constant |
+| 7072-7074 | `car_trigger_v` | function |
+| 7077-7090 | `car_casimir_j` | function |
+| 7098 | `AU_M` | module constant |
+| 7099 | `YEAR_S` | module constant |
+| 7100 | `SIDEREAL_DAY_S` | module constant |
+| 7101 | `EARTH_R_M` | module constant |
+| 7102 | `EARTH_ECC` | module constant |
+| 7103 | `EARTH_OBLIQUITY` | module constant |
+| 7104 | `ROAD_LAT_DEG` | module constant |
+| 7105 | `ROAD_LON_DEG` | module constant |
+| 7124-7309 | `SPKReader` | class |
+| 7313 | `_DE440` | module constant |
+| 7314 | `MODEL_EPOCH_TDB_S` | module constant |
+| 7317-7340 | `de440_load` | function |
+| 7343-7347 | `de440_unload` | function |
+| 7350-7353 | `de440_status` | function |
+| 7356-7361 | `earth_pos_de440_m` | function |
+| 7364-7385 | `body_pos_de440_m` | function |
+| 7388-7444 | `_write_test_spk` | function |
+| 7447-7462 | `earth_helio_pos` | function |
+| 7465-7481 | `earth_surface_offset` | function |
+| 7484-7490 | `_tilt_z` | function |
+| 7493-7512 | `road_frame` | function |
+| 7515-7521 | `road_inertial_speed` | function |
+| 7524-7582 | `car_mass_budget` | function |
+| 7585 | `CAR_CELL_W` | module constant |
+| 7588-7630 | `car_ops_ledger` | function |
+| 7633-7640 | `car_power_budget` | function |
+| 7643 | `CAR_LouverA_M2` | module constant |
+| 7644 | `CAR_Louver_EPS` | module constant |
+| 7645 | `CAR_THERMAL_JK` | module constant |
+| 7646 | `CAR_TEMP_LIMIT_K` | module constant |
+| 7649-7685 | `car_thermal_step` | function |
+| 7688-7698 | `car_fault_effects` | function |
+| 7701-7726 | `car_mph_step` | function |
+| 7729-7760 | `car_part_mass` | function |
+| 7763 | `_CAR_PART_DEFS` | module constant |
+| 7844-7860 | `car_component_spec` | function |
+| 7863-7867 | `car_parts_book` | function |
+| 7870-7881 | `road_solar_hour` | function |
+| 7884-7903 | `car_transit` | function |
+| 7906-7963 | `_car_loft` | function |
+| 7966-7989 | `_rod` | function |
+| 7992-8038 | `_pipe_path` | function |
+| 8041-8057 | `_wire_ellipsoid` | function |
+| 8060-8076 | `build_special_parts` | function |
+| 8079-10539 | `_build_special_parts_impl` | function |
+| 10546-10777 | `WarpCore` | class |
+| 10785 | `VOYAGE_WARP` | module constant |
+| 10786 | `VOYAGE_WARP_LABEL` | module constant |
+| 10789 | `PHASES` | module constant |
+| 10791 | `PHASE_NOTE` | module constant |
+| 10800-11102 | `Voyage` | class |
+| 11112-11244 | `honesty_audit` | function |
+| 11251-11254 | `_rule` | function |
+| 11257-11387 | `report_spec` | function |
+| 11390-11450 | `report_metric` | function |
+| 11453-11483 | `report_ladder` | function |
+| 11486-11731 | `buildability_ledger` | function |
+| 11734-11838 | `operations_ledger` | function |
+| 11841 | `_SHIP_PART_DEFS` | module constant |
+| 11942-11959 | `ship_component_spec` | function |
+| 11962-11966 | `ship_parts_book` | function |
+| 11969 | `_PORTAL_PART_DEFS` | module constant |
+| 12002-12018 | `portal_component_spec` | function |
+| 12021-12025 | `portal_parts_book` | function |
+| 12028 | `_DIMS_DEFS` | module constant |
+| 12219-12230 | `ship_dims_glossary` | function |
+| 12233-12320 | `feasibility_scorecard` | function |
+| 12323-12390 | `report_feasibility` | function |
+| 12393-12406 | `wrap_plain` | function |
+| 12409-12457 | `report_dilation` | function |
+| 12460-12623 | `report_portal` | function |
+| 12626-12683 | `report_voyage` | function |
+| 12698 | `GEV4_TO_J_M3` | module constant |
+| 12701-12750 | `qcd_trace_anomaly_spec` | function |
+| 12753-12791 | `classical_condensate_spec` | function |
+| 12794-12828 | `sheath_capsule_spec` | function |
+| 12831-12855 | `signal_qi_resolve` | function |
+| 12858-12877 | `monopole_search_status` | function |
+| 12880-12924 | `chronology_horizon_probe` | function |
+| 12927-12946 | `white_2011_test_protocol` | function |
+| 12949-12990 | `wd88_field_car_spec` | function |
+| 12993-13039 | `sheath_stress_spec` | function |
+| 13042-13083 | `sheath_materials` | function |
+| 13086-13113 | `deployment_mission` | function |
+| 13122 | `GATE_SITES_ROSTER` | module constant |
+| 13153-13174 | `gate_network_roster` | function |
+| 13177-13204 | `scoop_breakeven_scale` | function |
+| 13207-13243 | `brake_time` | function |
+| 13246-13263 | `wgs84_radius_m` | function |
+| 13266-13299 | `ism_blast_spectrum` | function |
+| 13302-13313 | `self_grav_phi` | function |
+| 13316-13338 | `ism_abundance` | function |
+| 13341-13375 | `step14_fabrication` | function |
+| 13378-13415 | `conservation_audit` | function |
+| 13418-13476 | `wormhole_construction_ledger` | function |
+| 13479-13503 | `canonical_dial_verdict` | function |
+| 13506-13529 | `white_2011_tracking` | function |
+| 13537-16386 | `selftest` | function |
+| 16395-17404 | `_component_info_sections` | function |
+| 17407-17509 | `_function_registry_lines` | function |
+| 17512-17601 | `_runtime_state_lines` | function |
+| 17604-17648 | `_spec_key_lines` | function |
+| 17651-18869 | `_info_sections` | function |
+| 18872 | `INFO_SECTIONS` | module constant |
+| 18875-18879 | `info_sections` | function |
+| 18886-18900 | `vgradient` | function |
+| 18903-18907 | `_luminance` | function |
+| 18910-18917 | `contrast_text` | function |
+| 18920-18942 | `text_shadow` | function |
+| 18945 | `_TEXTCACHE` | module constant |
+| 18948-18958 | `_trender` | function |
+| 18961-19013 | `panel` | function |
+| 19016-19045 | `bar` | function |
+| 19048-19062 | `wrap_text` | function |
+| 19065-19104 | `chip` | function |
+| 19107-19144 | `project` | function |
+| 19147-19200 | `MetricCam` | class |
+| 19203-19313 | `Starfield` | class |
+| 19316-19362 | `draw_bubble_glow` | function |
+| 19365-19372 | `log_bar_x` | function |
+| 19375-19413 | `draw_vignette` | function |
+| 19422 | `SECTION_KEYS` | module constant |
+| 19427-21477 | `App` | class |
+| 21484-21537 | `print_startup_banner` | function |
+| 21545 | `_NUMERIC_HELPERS` | module constant |
+| 21578-21680 | `main` | function |
 
 ## Source anatomy (what the file is made of)
 
 | Line class | Count | Share |
 |------------|-------|-------|
-| code | 15859 | 76.5% |
-| docstring | 1905 | 9.2% |
-| comment | 1644 | 7.9% |
-| blank | 1320 | 6.4% |
+| code | 16586 | 76.5% |
+| docstring | 2043 | 9.4% |
+| comment | 1678 | 7.7% |
+| blank | 1377 | 6.4% |
 
-`Warpdrive.py` = 20728 lines total.
+`Warpdrive.py` = 21684 lines total.
 
 ## The six tabs, drawn (per-tab render pipelines)
 
@@ -20388,6 +20818,15 @@ All `self.*` state per class, AST-extracted: attribute, the method that first as
 | `self.section_keys` | `__init__` | `set(section_keys)` |
 | `self.selected` | `__init__` | `None` |
 | `self.view` | `__init__` | `'full'` |
+
+### `SPKReader` -- 4 attributes
+
+| Attribute | First set in | Initial value |
+|-----------|--------------|---------------|
+| `self.data` | `__init__` | `b''` |
+| `self.endian` | `__init__` | `'<'` |
+| `self.internal_name` | `__init__` | `''` |
+| `self.segments` | `__init__` | `[]` |
 
 ### `WarpCore` -- 22 attributes
 
@@ -20505,61 +20944,75 @@ Where the model catches and what it does instead -- the dynamic complement to th
 
 | Line | Enclosing function | Catches | Falls back to |
 |------|--------------------|---------|---------------|
-| 140 | `module` | `ImportError` | `_wp = None` |
-| 778 | `module` | `Exception` | `pygame = None` |
-| 872 | `_prep_mesh` | `TypeError` | `return` |
-| 1375 | `_hull_loft` | `TypeError` | `return ([], [])` |
-| 1430 | `_smooth_sections` | `TypeError` | `return []` |
-| 1486 | `_grp` | `(TypeError, AttributeError)` | `pass` |
-| 1496 | `_place` | `(ValueError, TypeError)` | `piv = np.zeros(3)` |
-| 1505 | `_place` | `(TypeError, AttributeError)` | `pass` |
-| 1519 | `_mix` | `(TypeError, ValueError, IndexError, KeyError)` | `return (0, 0, 0)` |
-| 1528 | `_rgb` | `(TypeError, ValueError, IndexError, KeyError)` | `return fallback` |
-| 1536 | `_xy` | `(TypeError, IndexError, KeyError)` | `return None` |
-| 3562 | `_real` | `(TypeError, ValueError)` | `return float('nan')` |
-| 5950 | `_xform` | `(ValueError, TypeError)` | `return np.empty((0, 3))` |
-| 6931 | `car_casimir_j` | `Exception` | `return float('nan')` |
-| 7508 | `_pipe_path` | `(ValueError, TypeError)` | `return ([], [])` |
-| 14592 | `selftest` | `ValueError` | `bad_dir = True` |
-| 16654 | `_spec_key_lines` | `Exception` | `src_lines = []` |
-| 18161 | `project` | `(ValueError, TypeError)` | `pts = np.zeros((0, 3))` |
-| 18173 | `project` | `(ValueError, TypeError)` | `pan = np.zeros(2)` |
-| 810 | `__init__` | `(ValueError, TypeError)` | `self.verts = np.zeros((0, 3))` |
-| 817 | `__init__` | `TypeError` | `_faces = []` |
-| 829 | `__init__` | `(ValueError, TypeError)` | `piv = np.zeros(3)` |
-| 1474 | `__init__` | `(ValueError, TypeError)` | `self.explode = np.zeros(3)` |
-| 1601 | `__init__` | `Exception` | `self._lo = []` |
-| 12388 | `chronology_horizon_probe` | `Exception` | `rho_vac = float('nan')` |
-| 13780 | `selftest` | `Exception` | `_bad_detail_ok = False` |
-| 15025 | `selftest` | `Exception` | `_pt_ok = False` |
-| 15042 | `selftest` | `Exception` | `_mv = False` |
-| 16522 | `_function_registry_lines` | `(TypeError, ValueError)` | `sig = '(...)'` |
-| 18157 | `project` | `TypeError` | `pts = []` |
-| 1088 | `_prep_global` | `Exception` | `pass` |
-| 1608 | `__init__` | `Exception` | `pass` |
-| 1786 | `render` | `(TypeError, ValueError, AttributeError)` | `qang = ()` |
-| 1796 | `render` | `(TypeError, ValueError)` | `qglow = None` |
-| 1948 | `render` | `Exception` | `self._cache = None` |
-| 15045 | `selftest` | `SystemExit` | `pass` |
-| 15049 | `selftest` | `SystemExit` | `pass` |
-| 16502 | `_function_registry_lines` | `(TypeError, ValueError)` | `sig = '(...)'` |
-| 18641 | `_chip_click` | `ValueError` | `return` |
-| 1925 | `render` | `Exception` | `self._lo = []` |
-| 2009 | `render` | `Exception` | `glob = None` |
-| 2515 | `_paint` | `Exception` | `pass` |
-| 16543 | `_function_registry_lines` | `(TypeError, ValueError)` | `sig = '(...)'` |
-| 1855 | `render` | `Exception` | `pass` |
-| 2091 | `render` | `(TypeError, ValueError, IndexError)` | `pass` |
-| 2270 | `render` | `(TypeError, ValueError, IndexError, OverflowError)` | `g = 0.0` |
-| 2421 | `render` | `(TypeError, ValueError, IndexError)` | `pass` |
+| 202 | `module` | `ImportError` | `_wp = None` |
+| 840 | `module` | `Exception` | `pygame = None` |
+| 143 | `_ensure_numpy` | `ModuleNotFoundError` | `pass` |
+| 943 | `_prep_mesh` | `TypeError` | `return` |
+| 1446 | `_hull_loft` | `TypeError` | `return ([], [])` |
+| 1501 | `_smooth_sections` | `TypeError` | `return []` |
+| 1557 | `_grp` | `(TypeError, AttributeError)` | `pass` |
+| 1567 | `_place` | `(ValueError, TypeError)` | `piv = np.zeros(3)` |
+| 1576 | `_place` | `(TypeError, AttributeError)` | `pass` |
+| 1590 | `_mix` | `(TypeError, ValueError, IndexError, KeyError)` | `return (0, 0, 0)` |
+| 1599 | `_rgb` | `(TypeError, ValueError, IndexError, KeyError)` | `return fallback` |
+| 1607 | `_xy` | `(TypeError, IndexError, KeyError)` | `return None` |
+| 3647 | `_real` | `(TypeError, ValueError)` | `return float('nan')` |
+| 6095 | `_xform` | `(ValueError, TypeError)` | `return np.empty((0, 3))` |
+| 7080 | `car_casimir_j` | `Exception` | `return float('nan')` |
+| 7373 | `body_pos_de440_m` | `(TypeError, ValueError)` | `return None` |
+| 7995 | `_pipe_path` | `(ValueError, TypeError)` | `return ([], [])` |
+| 12897 | `chronology_horizon_probe` | `TypeError` | `fracs = []` |
+| 15424 | `selftest` | `ValueError` | `bad_dir = True` |
+| 17611 | `_spec_key_lines` | `Exception` | `src_lines = []` |
+| 19120 | `project` | `(ValueError, TypeError)` | `pts = np.zeros((0, 3))` |
+| 19132 | `project` | `(ValueError, TypeError)` | `pan = np.zeros(2)` |
+| 185 | `_ensure_numpy` | `(subprocess.CalledProcessError, OSError)` | `continue` |
+| 881 | `__init__` | `(ValueError, TypeError)` | `self.verts = np.zeros((0, 3))` |
+| 888 | `__init__` | `TypeError` | `_faces = []` |
+| 900 | `__init__` | `(ValueError, TypeError)` | `piv = np.zeros(3)` |
+| 1545 | `__init__` | `(ValueError, TypeError)` | `self.explode = np.zeros(3)` |
+| 1672 | `__init__` | `Exception` | `self._lo = []` |
+| 7143 | `load` | `OSError` | `return None` |
+| 7153 | `load` | `_struct.error` | `return None` |
+| 7205 | `_segment_data` | `_struct.error` | `return None` |
+| 7303 | `position` | `(TypeError, ValueError)` | `return None` |
+| 12904 | `chronology_horizon_probe` | `Exception` | `rho_vac = float('nan')` |
+| 14612 | `selftest` | `Exception` | `_bad_detail_ok = False` |
+| 15872 | `selftest` | `Exception` | `_pt_ok = False` |
+| 15889 | `selftest` | `Exception` | `_mv = False` |
+| 17479 | `_function_registry_lines` | `(TypeError, ValueError)` | `sig = '(...)'` |
+| 19116 | `project` | `TypeError` | `pts = []` |
+| 159 | `_ensure_numpy` | `(subprocess.CalledProcessError, OSError)` | `uv = shutil.which('uv')` |
+| 170 | `_ensure_numpy` | `(subprocess.CalledProcessError, OSError)` | `uv = shutil.which('uv')` |
+| 1159 | `_prep_global` | `Exception` | `pass` |
+| 1679 | `__init__` | `Exception` | `pass` |
+| 1857 | `render` | `(TypeError, ValueError, AttributeError)` | `qang = ()` |
+| 1867 | `render` | `(TypeError, ValueError)` | `qglow = None` |
+| 2019 | `render` | `Exception` | `self._cache = None` |
+| 7168 | `load` | `_struct.error` | `return None` |
+| 15892 | `selftest` | `SystemExit` | `pass` |
+| 15896 | `selftest` | `SystemExit` | `pass` |
+| 17459 | `_function_registry_lines` | `(TypeError, ValueError)` | `sig = '(...)'` |
+| 19600 | `_chip_click` | `ValueError` | `return` |
+| 1996 | `render` | `Exception` | `self._lo = []` |
+| 2080 | `render` | `Exception` | `glob = None` |
+| 2586 | `_paint` | `Exception` | `pass` |
+| 7178 | `load` | `_struct.error` | `return None` |
+| 17500 | `_function_registry_lines` | `(TypeError, ValueError)` | `sig = '(...)'` |
+| 1926 | `render` | `Exception` | `pass` |
+| 2162 | `render` | `(TypeError, ValueError, IndexError)` | `pass` |
+| 2341 | `render` | `(TypeError, ValueError, IndexError, OverflowError)` | `g = 0.0` |
+| 2492 | `render` | `(TypeError, ValueError, IndexError)` | `pass` |
 
-60 try blocks, 3 explicit `raise` statements -- the model almost never raises into user code; it degrades and reports.
+72 try blocks, 5 explicit `raise` statements -- the model almost never raises into user code; it degrades and reports.
 
 Explicit raises:
 
-- L2773 in `warp_energy_integral`: `ValueError('samples must be a finite count, got %r' % samples)`
-- L5042 in `multijump_plan`: `ValueError("direction must be 'backward' or 'forward', got %r" % (direction,))`
-- L1664 in `set_view`: `ValueError('unknown view %r' % (mode,))`
+- L191 in `_ensure_numpy`: `ModuleNotFoundError('numpy is required and auto-install failed; run: python -...`
+- L5187 in `multijump_plan`: `ValueError("direction must be 'backward' or 'forward', got %r" % (direction,))`
+- L1735 in `set_view`: `ValueError('unknown view %r' % (mode,))`
+- L164 in `_ensure_numpy`: `re-raise`
+- L175 in `_ensure_numpy`: `re-raise`
 
 ## Magic-number inventory (every coefficient that isn't a spec key)
 
@@ -20582,6 +21035,7 @@ Every numeric literal written inside a function body -- the modelling choices th
 | `_detail_seg` | 256 |
 | `_dish` | 5, 28, 256, 1e-09 |
 | `_emit` | 72 |
+| `_eval` | 3, 6, 60 |
 | `_function_registry_lines` | 74 |
 | `_hull_loft` | 24, 513 |
 | `_info_sections` | 4.4, 9.81, 12, 24, 48, 100, 117, 1000, 1.274e+07, 4.184e+12, 1e+15, 1e+24, 1e-15, 1e-08, 0.001, 0.01, +12 more |
@@ -20597,6 +21051,7 @@ Every numeric literal written inside a function body -- the modelling choices th
 | `_paint` | 1.2, 3, 46, 0.02, 0.12, 0.27, 0.4, 0.62, 0.65 |
 | `_pipe_path` | 3, 10, 1e-09, 0.95 |
 | `_place` | 3 |
+| `_pos_wrt` | 4 |
 | `_prep_global` | 3 |
 | `_prep_mesh` | 96 |
 | `_prep_part` | 3.5 |
@@ -20607,6 +21062,7 @@ Every numeric literal written inside a function body -- the modelling choices th
 | `_runtime_state_lines` | 74, 0.55 |
 | `_sech2` | 350 |
 | `_section_cut` | 0.15 |
+| `_segment_data` | 8 |
 | `_smooth_sections` | 3, 4, 5, 64, 512, 513, 0.5 |
 | `_solid_cylinder` | 32 |
 | `_spec_card` | 5, 6, 9, 14, 16, 17, 28, 36, 42, 62, 640 |
@@ -20621,6 +21077,7 @@ Every numeric literal written inside a function body -- the modelling choices th
 | `_torus_surface` | 4 |
 | `_trender` | 6000 |
 | `_wire_ellipsoid` | 3, 4, 40, 0.18, 0.55 |
+| `_write_test_spk` | 3, 6, 8, 10, 16, 24, 40, 50, 76, 88, 96, 100, 150, 200, 385, 399, +13 more |
 | `_xform` | 3 |
 | `alcubierre_energy_j` | 12 |
 | `auto_step` | 1.05 |
@@ -20630,10 +21087,11 @@ Every numeric literal written inside a function body -- the modelling choices th
 | `beam_capture_frac` | 1000 |
 | `beam_spot_m` | 2.44, 1000, 1e-06 |
 | `begin_brake` | 0.02 |
+| `body_pos_de440_m` | 1000 |
 | `boost_profile` | 3, 100, 200, 0.999 |
 | `brake_time` | 3, 8.4e+06, 0.01, 0.3, 0.6 |
-| `build_portal_parts` | 4, 6 |
-| `build_ship_parts` | 4, 6 |
+| `build_portal_parts` | 4, 6, 16, 96 |
+| `build_ship_parts` | 4, 6, 16, 96 |
 | `build_special_parts` | 4, 6, 64, 0.02 |
 | `buildability_ledger` | 12, 35, 100, 500, 1000, 1e+06, 1e+09, 1e-09, 1e-06, 0.5 |
 | `car_casimir_j` | 1e-09 |
@@ -20645,14 +21103,15 @@ Every numeric literal written inside a function body -- the modelling choices th
 | `car_thermal_step` | 4, 10, 120, 295, 6000, 0.25 |
 | `car_transit` | 3 |
 | `casimir_cassette` | 1e-09 |
-| `casimir_energy_density` | 4, 720, 1e-12 |
-| `chip` | 3, 6, 7, 9, 10, 14, 20, 40, 80, 230, 255, 0.15 |
+| `casimir_energy_density` | 4, 720, 1e+75, 1e-12 |
+| `chip` | 3, 6, 7, 9, 10, 14, 20, 40, 80, 230, 255, 1e+07, 0.15 |
 | `chronology_horizon_probe` | 1e+100, 1e+113, 0.99, 0.999, 0.9999 |
 | `classical_condensate_spec` | 125, 365.2, 8.64e+04, 4.5e+06, 3.4e+14, 0.62 |
 | `clock_ledger` | 1 |
 | `cmb_temperature_view` | 2.725, 1 |
 | `col_for` | 2.6 |
 | `contrast_text` | 10, 14, 20, 0.45 |
+| `cpc_backreaction_window_s` | 3 |
 | `crew_stores_ledger` | 365.2 |
 | `cruise_load_w` | 1e+06, 0.2, 0.8 |
 | `ctc_by_warp_transport` | 1 |
@@ -20681,6 +21140,7 @@ Every numeric literal written inside a function body -- the modelling choices th
 | `draw_view_tabs` | 4, 8, 14, 18, 42 |
 | `draw_vignette` | 6, 80, 255, 0.22, 0.45, 0.55 |
 | `earth_helio_pos` | 3 |
+| `earth_pos_de440_m` | 10, 399 |
 | `earth_surface_offset` | 3 |
 | `energy_density` | 4, 8, 1e-12 |
 | `feasibility_scorecard` | 8.5, 9.81, 0.5, 0.99 |
@@ -20708,6 +21168,7 @@ Every numeric literal written inside a function body -- the modelling choices th
 | `ism_dust_ledger` | 4.247, 1000, 4.184e+09, 0.001, 0.5, 1 |
 | `ism_hull_drag_n` | 1 |
 | `ism_radiation_dose_sv_s` | 5, 60, 938.3, 6.4e-14, 1 |
+| `load` | 3, 4, 5, 6, 8, 16, 24, 76, 88, 96, 1024 |
 | `log_bar_x` | 80 |
 | `lorentz_gamma` | 1 |
 | `magsail_area_m2` | 1000 |
@@ -20717,7 +21178,7 @@ Every numeric literal written inside a function body -- the modelling choices th
 | `max_time_displacement` | 1.01, 10, 100, 1e+21, 0.45, 0.99, 0.999 |
 | `mmp_extremal_charge_c` | 4 |
 | `mmp_summary` | 3, 4 |
-| `mmp_tidal_mass_kg` | 3, 4, 9.81, 1e-09 |
+| `mmp_tidal_mass_kg` | 3, 4, 9.81 |
 | `mmp_traversal_time_s` | 3 |
 | `monopole_search_status` | 100, 1000, 1e+10, 1e-16, 1e-14 |
 | `mouth_clock_rate` | 1 |
@@ -20746,7 +21207,6 @@ Every numeric literal written inside a function body -- the modelling choices th
 | `project` | 3, 560, 1e+06, 1e+09, 0.05 |
 | `qcd_trace_anomaly_spec` | 8, 9, 0.012, 0.3 |
 | `quantum_teleport_facts` | 1.38e+10 |
-| `radiator_required_m2` | 4 |
 | `radiator_temp_k` | 0.25 |
 | `render` | 1.1, 1.6, 3, 3.5, 4, 5, 6, 14, 15, 16, 30, 44, 62, 72, 120, 210, +21 more |
 | `report_dilation` | 1.6, 0.02, 0.25, 0.5, 0.75, 0.9, 0.98, 0.99 |
@@ -20762,14 +21222,14 @@ Every numeric literal written inside a function body -- the modelling choices th
 | `row` | 100 |
 | `run` | 60, 1000, 0.05 |
 | `scoop_breakeven_scale` | 1e+06, 1.673e-27, 0.001 |
-| `selftest` | 1.01, 1.05, 1.25, 1.5, 2.01, 2.2, 2.44, 2.5, 2.725, 3, 3.35, 3.5, 3.7, 4, 5, 5.5, +142 more |
+| `selftest` | 1.01, 1.05, 1.25, 1.5, 2.01, 2.2, 2.44, 2.5, 2.725, 3, 3.35, 3.5, 3.7, 4, 5, 5.5, +144 more |
 | `set_beta` | 4 |
 | `shape_df` | 1e-30 |
 | `shape_df_shifted` | 1e-300 |
 | `shape_f` | 1e-30 |
 | `sheath_capsule_spec` | 3, 4, 9.81, 1e+30, 1.602e-13, 0.25 |
-| `sheath_materials` | 3.35 |
-| `sheath_stress_spec` | 6, 130 |
+| `sheath_materials` | 3, 3.35, 3000, 5500, 8000, 1.2e+04, 1.75e+04, 2.49e+04, 1e+06 |
+| `sheath_stress_spec` | 4, 6, 130, 1000, 0.25, 0.5 |
 | `ship_component_spec` | 3 |
 | `ship_downlink_ledger` | 4, 4.247, 10, 20, 34, 1e+07, 8.4e+09, 6.626e-34, 1.381e-23, 1e-06, 0.55 |
 | `ship_ism_dose_ledger` | 5, 60, 100 |
@@ -20777,23 +21237,25 @@ Every numeric literal written inside a function body -- the modelling choices th
 | `star_aberration` | 1 |
 | `star_doppler` | 1e-30, 1 |
 | `starfield_sky_view` | 1.05, 3, 24, 0.95, 1 |
-| `step14_fabrication` | 3.35 |
+| `step14_fabrication` | 3.35, 14, 54, 1e+10 |
 | `text_shadow` | 255 |
 | `tick` | 4, 5, 8, 0.22 |
 | `update` | 1.2, 3, 4, 5, 6, 9, 60, 290, 295, 3600, 4000, 3e+04, 4e+04, 0.03, 0.05, 0.15, +3 more |
+| `vacuum_polarization_j_m3` | 4 |
 | `vgradient` | 3 |
 | `visser_summary` | 3, 9.81 |
 | `voyage_grav_drift_s` | 64, 0.5 |
 | `wall_tidal_gradient` | 24, 72, 73, 1e-300 |
-| `warp_energy_integral` | 3, 4, 14, 4000, 1e-300, 0.999 |
+| `warp_energy_integral` | 3, 4, 14, 4000, 1e+06, 1e-300, 0.999 |
 | `wd88_field_car_spec` | 3, 88, 1.2e+06, 0.447 |
 | `wgs84_radius_m` | 6.378e+06, 0.006694 |
 | `white_2011_test_protocol` | 1e+38, 1e-20, 1e-19 |
 | `width_for` | 0.45 |
+| `wormhole_construction_ledger` | 5.3e+09 |
 | `york_theta` | 1e-12 |
 | `zoom_at` | 120, 2600, 4000, 1e-06, 0.055 |
 
-1754 distinct literals across 225 functions -- these are the free parameters of the model, every one inspectable above.
+1827 distinct literals across 234 functions -- these are the free parameters of the model, every one inspectable above.
 
 ## Return-type inventory (what each function hands back)
 
@@ -20871,14 +21333,14 @@ AST-inferred from the return expressions: `number` for arithmetic results, `dict
 | `cmb_temperature_view` | call, value |
 | `hull_areal_shield_g_cm2` | call, value |
 | `ship_ism_dose_ledger` | dict |
-| `ism_hull_drag_n` | float, value |
+| `ism_hull_drag_n` | call, float, value |
 | `crew_stores_ledger` | dict |
 | `ism_dust_ledger` | dict |
 | `fuel_boiloff_ledger` | dict |
 | `gcr_dose_ledger` | dict |
 | `ship_downlink_ledger` | dict |
 | `nav_drift_ledger` | dict |
-| `mt_embedding_z` | float, value |
+| `mt_embedding_z` | call, float, value |
 | `mt_throat_density` | call, value |
 | `mt_exotic_energy_j` | call, value |
 | `mt_tidal_g` | call, value |
@@ -20893,13 +21355,15 @@ AST-inferred from the return expressions: `number` for arithmetic results, `dict
 | `ford_roman_bound_j_m3` | call, value |
 | `ford_roman_max_throat_tau` | call, float, value |
 | `mmp_extremal_charge_c` | value |
-| `mmp_tidal_mass_kg` | call, value |
+| `mmp_tidal_mass_kg` | call, float, value |
 | `mmp_traversal_time_s` | value |
 | `mmp_summary` | dict |
 | `visser_shell_mass_kg` | float, value |
 | `visser_shell_energy_j` | value |
 | `visser_summary` | dict |
 | `ctc_onset_s` | call, value |
+| `cpc_backreaction_window_s` | call, value |
+| `vacuum_polarization_j_m3` | call, value |
 | `ctc_by_warp_transport` | dict |
 | `ctc_by_gravity_well` | dict |
 | `quantum_teleport_facts` | dict |
@@ -20924,6 +21388,11 @@ AST-inferred from the return expressions: `number` for arithmetic results, `dict
 | `build_portal_parts` | call |
 | `car_trigger_v` | value |
 | `car_casimir_j` | call, value |
+| `de440_load` | dict |
+| `de440_unload` | None |
+| `de440_status` | dict |
+| `earth_pos_de440_m` | call |
+| `body_pos_de440_m` | NoneType, tuple |
 | `earth_helio_pos` | call |
 | `earth_surface_offset` | call |
 | `road_frame` | tuple |
@@ -20953,7 +21422,7 @@ AST-inferred from the return expressions: `number` for arithmetic results, `dict
 | `ship_dims_glossary` | value |
 | `feasibility_scorecard` | value |
 | `report_feasibility` | None |
-| `wrap_plain` | bool |
+| `wrap_plain` | bool, list |
 | `report_dilation` | None |
 | `report_portal` | None |
 | `report_voyage` | tuple |
@@ -20965,18 +21434,21 @@ AST-inferred from the return expressions: `number` for arithmetic results, `dict
 | `chronology_horizon_probe` | dict |
 | `white_2011_test_protocol` | dict |
 | `wd88_field_car_spec` | dict |
-| `sheath_stress_spec` | call |
-| `sheath_materials` | call |
+| `sheath_stress_spec` | dict |
+| `sheath_materials` | dict |
 | `deployment_mission` | dict |
 | `gate_network_roster` | dict |
 | `scoop_breakeven_scale` | dict |
 | `brake_time` | dict |
-| `wgs84_radius_m` | value |
+| `wgs84_radius_m` | call, value |
 | `ism_blast_spectrum` | dict |
-| `self_grav_phi` | value |
+| `self_grav_phi` | call, value |
 | `ism_abundance` | value |
-| `step14_fabrication` | call |
-| `conservation_audit` | call |
+| `step14_fabrication` | dict |
+| `conservation_audit` | dict |
+| `wormhole_construction_ledger` | dict |
+| `canonical_dial_verdict` | dict |
+| `white_2011_tracking` | dict |
 | `selftest` | bool, call, float, tuple |
 | `info_sections` | value |
 | `vgradient` | None |
@@ -21009,6 +21481,9 @@ AST-inferred from the return expressions: `number` for arithmetic results, `dict
 | `render` | None |
 | `nextord` | value |
 | `nextord` | value |
+| `load` | NoneType, value |
+| `position` | NoneType, call |
+| `rec` | value |
 | `s` | call |
 | `nextord` | value |
 | `deck_top` | value |
@@ -21139,12 +21614,12 @@ Live timings on this machine -- the expensive paths measured, not guessed.
 | `shape_f(R)` one evaluation | 0.0 ms |
 | `warp_energy_integral()` 4000-sample Simpson | 0.0 ms |
 | `alcubierre_energy_j(beta=1)` | 0.0 ms |
-| `mass_budget()` full 17-component ledger | 0.1 ms |
-| `build_ship_parts()` 460-mesh tessellation | 592.5 ms |
-| `build_portal_parts()` 36-mesh tessellation | 16.2 ms |
-| `barrier_analysis()` all 8 barriers | 84.0 ms |
-| `honesty_audit()` 12 conservation checks | 194.0 ms |
-| `report_voyage(0.5)` full mission integration | 183.4 ms |
+| `mass_budget()` full 17-component ledger | 0.2 ms |
+| `build_ship_parts()` 460-mesh tessellation | 1161.3 ms |
+| `build_portal_parts()` 36-mesh tessellation | 44.9 ms |
+| `barrier_analysis()` all 8 barriers | 395.3 ms |
+| `honesty_audit()` 12 conservation checks | 772.7 ms |
+| `report_voyage(0.5)` full mission integration | 612.6 ms |
 
 ## Per-key physics (what each control actually does to the state)
 
@@ -21296,14 +21771,14 @@ Everything that happens just from `import Warpdrive`:
 
 Every imported module, its call-site count (AST), and the job it performs -- the dependency contract at use, not just at import.
 
-| `math` | 573 call sites | every transcendental in the file -- tanh, sin/cos, sqrt, pi, log -- the physics engine |
+| `math` | 636 call sites | every transcendental in the file -- tanh, sin/cos, sqrt, pi, log -- the physics engine |
 | `re` | 5 call sites | spec-key comment parsing and signature text handling in the self-documenting sections |
 | `itertools` | 3 call sites | `islice` caps hull-loft section lists at 513 -- the mesh-detail bound |
 | `inspect` | 2 call sites | `signature()` inside `_numeric_args` -- the decorator reads each function's params to coerce args |
 | `functools` | 1 call sites | `wraps` preserving identity on the `_numeric_args` boundary decorator |
 | `argparse` | 1 call sites | the 12-flag CLI in main() |
-| `sys` | 4 call sites | argv dispatch and exit codes |
-| `os` | 1 call sites | PYGAME_HIDE_SUPPORT_PROMPT at import |
+| `sys` | 10 call sites | argv dispatch and exit codes |
+| `os` | 11 call sites | PYGAME_HIDE_SUPPORT_PROMPT at import |
 | `warnings` | 1 call sites | filterwarnings('ignore') at import |
 | `numpy` | 397 call sites | every vertex array, rotation matrix and mesh -- the geometry engine |
 | `pygame` | 190 call sites | optional viewer; everything renders through it when present |
@@ -21321,6 +21796,7 @@ Every imported module, its call-site count (AST), and the job it performs -- the
 
 Every name assigned inside each function body -- the derivation steps themselves made visible. `e_add`, `g`, `v_new`, `v_cap` in `_step` is the boost integration; these names are the model's scratch work.
 
+- `_ensure_numpy` (6): `here`, `vdir`, `vpy`, `in_venv`, `extra`, `uv`
 - `_numeric_dims` (2): `k`, `v`
 - `flat_interior_r` (2): `delta`, `R`
 - `_envelope_points` (3): `d`, `Rr`, `nose`
@@ -21445,6 +21921,8 @@ Every name assigned inside each function body -- the derivation steps themselves
 - `visser_shell_energy_j` (2): `a_m`, `M_kg`
 - `visser_summary` (5): `a_m`, `M_kg`, `m_shell`, `e_shell`, `rs`
 - `ctc_onset_s` (2): `mouth_sep_m`, `rate_diff`
+- `cpc_backreaction_window_s` (2): `mouth_sep_m`, `D`
+- `vacuum_polarization_j_m3` (4): `mouth_sep_m`, `eps_s`, `D`, `eps`
 - `ctc_by_warp_transport` (1): `beta`
 - `ctc_by_gravity_well` (4): `phi_over_c2`, `mouth_sep_m`, `sep`, `rate`
 - `quantum_teleport_facts` (2): `bits`, `seconds`
@@ -21475,7 +21953,12 @@ Every name assigned inside each function body -- the derivation steps themselves
 - `build_portal_parts` (5): `detail`, `VISUAL_DETAIL`, `_SEG_FLOOR`, `_old_vd`, `_old_sf`
 - `_build_portal_parts_impl` (30): `d`, `_k`, `parts`, `_o`, `b0`, `rmin`, `ps`, `meshes`, `i`, `rho_max`, `safe`, `tv`, `tf`, `fv`, `ff`, `a`, `mm`, `_r_out`, `sign`, `nm`, `tv2`, `tf2`, `r0`, `r1` ...
 - `car_casimir_j` (6): `gap`, `pitch`, `rho`, `n_gaps`, `v`, `e`
-- `earth_helio_pos` (6): `t_s`, `t`, `M`, `r`, `th`, `ep`
+- `de440_load` (5): `path`, `kern`, `pairs`, `cov`, `s`
+- `de440_status` (1): `k`
+- `earth_pos_de440_m` (2): `t_s`, `epoch_tdb_s`
+- `body_pos_de440_m` (8): `target`, `center`, `t_s`, `epoch_tdb_s`, `kern`, `epoch`, `v`, `t`
+- `_write_test_spk` (24): `path`, `e_sun`, `e_emb`, `emb_ssb`, `sun_ssb`, `arrays`, `pairs`, `hdr`, `nm`, `srec`, `nrec`, `addr`, `off`, `mid`, `radius`, `cx`, `cy`, `cz`, `i`, `name`, `fh`, `arr`, `tgt`, `ctr`
+- `earth_helio_pos` (6): `t_s`, `t`, `ep`, `M`, `r`, `th`
 - `earth_surface_offset` (11): `t_s`, `lat_deg`, `lon_deg`, `t`, `lat`, `lon`, `th`, `ex`, `ey`, `ez`, `eps`
 - `_tilt_z` (2): `v`, `eps`
 - `road_frame` (11): `t_s`, `lat_deg`, `lon_deg`, `nan3`, `t`, `lat`, `lon`, `th`, `up`, `east`, `north`
@@ -21516,12 +21999,12 @@ Every name assigned inside each function body -- the derivation steps themselves
 - `report_voyage` (11): `beta`, `dest_array`, `braked`, `guard`, `stall`, `_sig`, `line`, `core`, `v`, `_now`, `need`
 - `qcd_trace_anomaly_spec` (11): `b0_m`, `coherent_factor`, `BETA_0`, `ALPHA_S`, `F2_COND`, `f2_vac`, `trace_vac`, `trace_coherent`, `rho_needed_j_m3`, `rho_needed_gev4`, `factor_needed`
 - `classical_condensate_spec` (10): `b0_m`, `mu_gev`, `rho_needed_j_m3`, `rho_needed_gev4`, `phi_gev`, `E_total_j`, `hold_load_w`, `fuel_kg`, `fuel_j`, `hold_s`
-- `sheath_capsule_spec` (9): `payload_mass_kg`, `payload_size_m`, `b0_m`, `plasma_n`, `a_tidal`, `A`, `p`, `B`, `kT_j`
+- `sheath_capsule_spec` (10): `payload_mass_kg`, `payload_size_m`, `b0_m`, `plasma_n`, `a_tidal`, `_rshell`, `A`, `p`, `B`, `kT_j`
 - `signal_qi_resolve` (6): `b0_m`, `wavelength_m`, `tau_cross`, `tau_qi`, `rho_throat`, `rho_qi`
-- `chronology_horizon_probe` (9): `sep_m`, `b0_m`, `fractions`, `results`, `f`, `saturating`, `offset`, `rho_vac`, `r`
+- `chronology_horizon_probe` (12): `sep_m`, `b0_m`, `fractions`, `results`, `horizon_s`, `f`, `saturating`, `fracs`, `offset`, `eps`, `rho_vac`, `r`
 - `wd88_field_car_spec` (6): `v88`, `beta88`, `M_shell_kg`, `gamma88`, `ke_j`, `R_bubble`
-- `sheath_stress_spec` (4): `b0_m`, `capsule_m`, `kT_mev`, `axes`
-- `sheath_materials` (2): `b0_m`, `capsule_m`
+- `sheath_stress_spec` (15): `b0_m`, `capsule_m`, `kT_mev`, `axes`, `capsule`, `g_wall`, `rho`, `axes_stress`, `ax_n`, `i`, `worst`, `p_worst`, `B_worst`, `frac`, `a`
+- `sheath_materials` (9): `b0_m`, `capsule_m`, `g_wall`, `rho`, `stress_pa`, `stress_mpa`, `candidates`, `usable`, `c`
 - `deployment_mission` (11): `target_site`, `beta`, `sep_m`, `return_trip`, `boost`, `cruise_t`, `brake_beam`, `brake_mag`, `brake_t`, `one_way_s`, `total_s`
 - `gate_network_roster` (7): `ra`, `rows`, `name`, `s`, `rb`, `drift_us_day`, `r`
 - `scoop_breakeven_scale` (5): `rho_ism`, `R`, `scoop_kg_m`, `burn_kg_m_pass7`, `ratio`
@@ -21530,8 +22013,11 @@ Every name assigned inside each function body -- the derivation steps themselves
 - `ism_blast_spectrum` (19): `distance_m`, `R`, `medium`, `volume_m3`, `n_h`, `n_he`, `n_dust`, `m_h`, `m_he`, `m_dust`, `v`, `count_h`, `count_he`, `count_dust`, `e_h`, `e_he`, `e_dust`, `e_total`, `proton_only`
 - `self_grav_phi` (2): `mass_kg`, `radius_m`
 - `ism_abundance` (3): `region`, `table`, `row`
-- `step14_fabrication` (1): `b0_m`
-- `selftest` (385): `results`, `R`, `_dims_snapshot`, `worst`, `delta`, `E`, `tf`, `tb`, `t`, `t2`, `bcap`, `ke_max`, `ke_09`, `ke_06`, `ke_099`, `bp_max`, `bp_09`, `cap_05`, `cap_10`, `lap`, `dr`, `_sv`, `_d05`, `_idl` ...
+- `step14_fabrication` (4): `b0_m`, `spec`, `factor`, `field_mev`
+- `conservation_audit` (1): `checks`
+- `wormhole_construction_ledger` (8): `b0_m`, `rho_req`, `e_req`, `qi_tau`, `traverse`, `ladder`, `buildable`, `e`
+- `canonical_dial_verdict` (8): `b0_m`, `payload_g_limit`, `payload_size_m`, `source_qi_bound`, `sheathed`, `throat_open`, `tidal_g`, `survives`
+- `selftest` (387): `results`, `R`, `_dims_snapshot`, `worst`, `delta`, `E`, `tf`, `tb`, `t`, `t2`, `bcap`, `ke_max`, `ke_09`, `ke_06`, `ke_099`, `bp_max`, `bp_09`, `cap_05`, `cap_10`, `lap`, `dr`, `_sv`, `_d05`, `_idl` ...
 - `_component_info_sections` (86): `mb`, `total`, `ops`, `led`, `_parts`, `_R_INT`, `_p`, `_pname`, `_ml`, `_DEF`, `_WHY`, `_UNIT`, `_PER`, `_MOUNT`, `_trp`, `_rcs`, `_MAT`, `_STORES`, `_MASSDER`, `_ANALOG`, `_PHASE`, `_CASC`, `_THERM`, `_CONN` ...
 - `_function_registry_lines` (19): `domains`, `mod`, `funcs`, `out`, `assigned`, `rest`, `priv`, `n`, `cn`, `title`, `prefixes`, `members`, `f`, `doc`, `first`, `ln`, `cls`, `sig`, `docf`
 - `_runtime_state_lines` (8): `env`, `out`, `name`, `role`, `ln`, `n`, `r`, `z`
@@ -21546,7 +22032,7 @@ Every name assigned inside each function body -- the derivation steps themselves
 - `panel` (19): `surf`, `x`, `y`, `w`, `h`, `alpha`, `cache`, `key`, `grad`, `hi_col`, `s`, `t`, `r`, `g`, `b`, `a`, `arr`, `rgb`, `v`
 - `bar` (21): `surf`, `font`, `x`, `y`, `w`, `h`, `frac`, `color`, `label`, `valtext`, `mark`, `lo`, `hi`, `fr`, `f`, `img`, `val`, `col`, `vr`, `v`, `px`
 - `wrap_text` (7): `font`, `text`, `maxpx`, `word`, `out`, `cur`, `trial`
-- `chip` (19): `surf`, `font`, `x`, `y`, `text`, `on`, `col_on`, `r`, `col`, `img`, `xr`, `yr`, `w`, `h`, `s`, `row`, `bord`, `t`, `a`
+- `chip` (19): `surf`, `font`, `x`, `y`, `text`, `on`, `col_on`, `xr`, `yr`, `r`, `col`, `img`, `w`, `h`, `s`, `row`, `bord`, `t`, `a`
 - `project` (12): `pts`, `az`, `el`, `dist`, `cx`, `cy`, `focal`, `pan`, `Rc`, `cam`, `z`, `nanv`
 - `draw_bubble_glow` (17): `surf`, `cx`, `cy`, `r`, `intensity`, `col`, `pulse_phase`, `pulse`, `layers`, `s`, `i`, `core_a`, `cx_s`, `cy_s`, `t`, `radius`, `a`
 - `log_bar_x` (6): `value_j`, `x0`, `x1`, `lo_exp`, `hi_exp`, `e`
@@ -21580,6 +22066,15 @@ Every name assigned inside each function body -- the derivation steps themselves
 - `_leg` (3): `avail_kg_s`, `frac`, `f`
 - `_loft_mean_r` (6): `cap_frac`, `c`, `pr`, `pa`, `z`, `r`
 - `_r_at` (6): `z0`, `_i`, `z1`, `r1`, `z2`, `r2`
+- `__init__` (1): `self`
+- `load` (21): `cls`, `path`, `k`, `fmt`, `ss`, `rec`, `_`, `base`, `nsum`, `off`, `fh`, `raw`, `nd`, `ni`, `fward`, `bward`, `nxt`, `_prev`, `ic`, `t0`, `t1`
+- `_segment_data` (4): `self`, `seg`, `n`, `off`
+- `_cheby` (8): `coefs`, `tau`, `n`, `b1`, `b2`, `t2`, `i`, `b0`
+- `_eval` (18): `self`, `seg`, `t`, `arr`, `comp`, `nwords`, `rec`, `nc`, `tau`, `out`, `init`, `intlen`, `rs`, `mid`, `radius`, `n_rec`, `idx`, `j`
+- `_find` (5): `self`, `target`, `center`, `t`, `seg`
+- `_pos_wrt` (9): `self`, `target`, `center`, `t`, `depth`, `seg`, `v`, `mid`, `pm`
+- `position` (4): `self`, `target`, `center`, `t`
+- `rec` (5): `mid`, `radius`, `cx`, `cy`, `cz`
 - `s` (2): `names`, `n`
 - `deck_top` (7): `z`, `k`, `z0`, `_`, `t0`, `z1`, `t1`
 - `__init__` (1): `self`
@@ -21679,12 +22174,13 @@ if/elif/else, loops, and comprehension counts per function -- where the model's 
 |----------|----|-----|-------|------|-----|--------|
 | `_build_special_parts_impl` | 3 | 238 | 0 | 1 | 0 | 4 |
 | `render` | 134 | 22 | 0 | 12 | 10 | 4 |
-| `selftest` | 13 | 18 | 1 | 93 | 15 | 5 |
+| `selftest` | 13 | 18 | 1 | 95 | 15 | 5 |
 | `_component_info_sections` | 19 | 31 | 0 | 17 | 1 | 2 |
 | `_build_ship_parts_impl` | 25 | 24 | 2 | 9 | 0 | 8 |
 | `_key` | 37 | 0 | 0 | 0 | 0 | 0 |
-| `main` | 19 | 0 | 0 | 1 | 0 | 5 |
 | `update` | 21 | 2 | 0 | 0 | 0 | 1 |
+| `main` | 18 | 0 | 0 | 1 | 0 | 5 |
+| `load` | 7 | 2 | 0 | 0 | 4 | 11 |
 | `_step` | 22 | 1 | 0 | 0 | 0 | 1 |
 | `_prep_global` | 11 | 9 | 0 | 0 | 1 | 1 |
 | `_function_registry_lines` | 3 | 9 | 0 | 5 | 3 | 1 |
@@ -21694,6 +22190,8 @@ if/elif/else, loops, and comprehension counts per function -- where the model's 
 | `_prep_part` | 6 | 6 | 0 | 4 | 0 | 2 |
 | `draw_metric` | 3 | 8 | 0 | 4 | 0 | 2 |
 | `_deck_plate` | 2 | 9 | 0 | 3 | 0 | 3 |
+| `_pos_wrt` | 8 | 1 | 0 | 0 | 0 | 7 |
+| `_eval` | 7 | 1 | 1 | 1 | 0 | 6 |
 | `_pipe_path` | 4 | 5 | 0 | 2 | 1 | 3 |
 | `_car_loft` | 2 | 8 | 0 | 3 | 0 | 2 |
 | `update` | 13 | 1 | 0 | 0 | 0 | 0 |
@@ -21707,16 +22205,13 @@ if/elif/else, loops, and comprehension counts per function -- where the model's 
 | `draw_profiles` | 2 | 1 | 0 | 9 | 0 | 0 |
 | `draw_portal_panel` | 3 | 8 | 0 | 1 | 0 | 0 |
 | `draw_bubble_glow` | 7 | 1 | 0 | 0 | 0 | 4 |
+| `_ensure_numpy` | 5 | 1 | 0 | 0 | 4 | 2 |
 | `project` | 6 | 0 | 0 | 0 | 3 | 2 |
 | `multijump_plan` | 7 | 1 | 0 | 0 | 0 | 3 |
+| `max_boost_beta` | 6 | 1 | 0 | 0 | 0 | 4 |
 | `_xform` | 5 | 0 | 0 | 0 | 1 | 5 |
 | `_test_tick` | 6 | 0 | 0 | 0 | 0 | 5 |
 | `_spec_key_lines` | 2 | 4 | 1 | 0 | 1 | 3 |
-| `portal_traversal` | 9 | 0 | 0 | 0 | 0 | 1 |
-| `draw_vignette` | 5 | 2 | 0 | 0 | 0 | 3 |
-| `draw_flight` | 8 | 2 | 0 | 0 | 0 | 0 |
-| `_mt_funnel` | 1 | 5 | 0 | 2 | 0 | 2 |
-| `_coil_arc` | 1 | 7 | 0 | 0 | 0 | 2 |
 
 (top 40 by total -- the rest are linear pass-throughs)
 
@@ -21728,28 +22223,28 @@ The dependency map above shows reads; this is the write side -- every site that 
 
 | Line | Writer | Key |
 |------|--------|-----|
-| 14932 | `selftest` | `DIMS.'coils'` |
-| 14933 | `selftest` | `DIMS.'magsail_r_km'` |
-| 14934 | `selftest` | `DIMS.'casimir_pitch_nm'` |
-| 14935 | `selftest` | `DIMS.'bubble_r_m'` |
-| 14936 | `selftest` | `DIMS.'ring_sectors'` |
-| 14937 | `selftest` | `DIMS.'hull_decks'` |
-| 14938 | `selftest` | `DIMS.'portal_coils'` |
-| 14939 | `selftest` | `DIMS.'coil_temp_k'` |
-| 14940 | `selftest` | `DIMS.'crew'` |
-| 14941 | `selftest` | `DIMS.'coil_turns'` |
-| 14964 | `selftest` | `PLANT.'conversion_eff'` |
-| 14965 | `selftest` | `PLANT.'d3he_j_kg'` |
-| 14966 | `selftest` | `PLANT.'beam_aperture_km'` |
-| 14982 | `selftest` | `DIMS.'radiators'` |
-| 14995 | `selftest` | `DIMS.'collector_deploy_km'` |
-| 15063 | `selftest` | `DIMS.'collector_deploy_km'` |
-| 15070 | `selftest` | `DIMS.'collector_deploy_km'` |
-| 15106 | `selftest` | `DIMS.'hull_density'` |
-| 18571 | `set_wall` | `DIMS.'wall_thick_m'` |
-| 18723 | `_toggle_test` | `DIMS.'wall_thick_m'` |
-| 18669 | `_chip_click` | `DIMS.'wall_thick_m'` |
-| 18880 | `_key` | `DIMS.'wall_thick_m'` |
+| 15768 | `selftest` | `DIMS.'coils'` |
+| 15769 | `selftest` | `DIMS.'magsail_r_km'` |
+| 15770 | `selftest` | `DIMS.'casimir_pitch_nm'` |
+| 15771 | `selftest` | `DIMS.'bubble_r_m'` |
+| 15772 | `selftest` | `DIMS.'ring_sectors'` |
+| 15773 | `selftest` | `DIMS.'hull_decks'` |
+| 15774 | `selftest` | `DIMS.'portal_coils'` |
+| 15775 | `selftest` | `DIMS.'coil_temp_k'` |
+| 15776 | `selftest` | `DIMS.'crew'` |
+| 15777 | `selftest` | `DIMS.'coil_turns'` |
+| 15800 | `selftest` | `PLANT.'conversion_eff'` |
+| 15801 | `selftest` | `PLANT.'d3he_j_kg'` |
+| 15802 | `selftest` | `PLANT.'beam_aperture_km'` |
+| 15829 | `selftest` | `DIMS.'radiators'` |
+| 15842 | `selftest` | `DIMS.'collector_deploy_km'` |
+| 15910 | `selftest` | `DIMS.'collector_deploy_km'` |
+| 15917 | `selftest` | `DIMS.'collector_deploy_km'` |
+| 15953 | `selftest` | `DIMS.'hull_density'` |
+| 19530 | `set_wall` | `DIMS.'wall_thick_m'` |
+| 19682 | `_toggle_test` | `DIMS.'wall_thick_m'` |
+| 19628 | `_chip_click` | `DIMS.'wall_thick_m'` |
+| 19839 | `_key` | `DIMS.'wall_thick_m'` |
 
 Reads: `App` writes `wall_thick_m` at the three places the wall can change (set_wall, reset restore, TEST prep); every other DIMS/PLANT write lives in `selftest` as corrupt/restore fixtures for the hostile-input checks -- production code treats the spec as read-only.
 
@@ -21757,17 +22252,17 @@ Reads: `App` writes `wall_thick_m` at the three places the wall can change (set_
 
 | Line | Creditor | Ledger key |
 |------|----------|------------|
-| 14908 | `selftest` | `'beam_in'` |
-| 10136 | `_thermal` | `'radiated'` |
-| 10257 | `update` | `'plant_out'` |
-| 10258 | `update` | `'fuel_kg'` |
-| 10422 | `_step` | `'beam_in'` |
-| 10492 | `_step` | `'kinetic'` |
-| 10493 | `_step` | `'kinetic_peak'` |
-| 10512 | `_step` | `'ism_particles'` |
-| 10220 | `update` | `_lk` |
-| 10463 | `_step` | `'magsail_regen'` |
-| 10465 | `_step` | `'brake_dissipated'` |
+| 15744 | `selftest` | `'beam_in'` |
+| 10623 | `_thermal` | `'radiated'` |
+| 10744 | `update` | `'plant_out'` |
+| 10745 | `update` | `'fuel_kg'` |
+| 10909 | `_step` | `'beam_in'` |
+| 10979 | `_step` | `'kinetic'` |
+| 10980 | `_step` | `'kinetic_peak'` |
+| 10999 | `_step` | `'ism_particles'` |
+| 10707 | `update` | `_lk` |
+| 10950 | `_step` | `'magsail_regen'` |
+| 10952 | `_step` | `'brake_dissipated'` |
 
 Two crediting sites only: `WarpCore.update` books plant/radiator/fuel/exotic; `Voyage._step` books beam-in/kinetic/ISM/braking -- matching the two-ledgers architecture the honesty audit verifies.
 
@@ -21794,19 +22289,19 @@ How many digits each kind of number is allowed -- the `%`-format census across t
 
 | Spec | Sites | Typical use |
 |------|-------|-------------|
-| `%s` | 390 | preformatted values, notes, prose |
-| `%.0f` | 324 | counts, Kelvin, masses, years |
-| `%.1f` | 221 | temps, seconds, metres, percentages |
-| `%.2f` | 199 | betas, seconds, sizes |
-| `%d` | 120 | integer counts, indices |
-| `%.2e` | 81 | tidal/shear extremes |
+| `%s` | 395 | preformatted values, notes, prose |
+| `%.0f` | 325 | counts, Kelvin, masses, years |
+| `%.1f` | 222 | temps, seconds, metres, percentages |
+| `%.2f` | 200 | betas, seconds, sizes |
+| `%d` | 133 | integer counts, indices |
+| `%.2e` | 86 | tidal/shear extremes |
 | `%.3g` | 79 | physics magnitudes (forces, densities) |
-| `%.3e` | 62 | scientific notation energies |
+| `%.3e` | 78 | scientific notation energies |
 | `%.3f` | 53 | betas, fractions |
 | `%.4f` | 43 | emergent beta, rates |
 | `%.4e` | 40 | order-sensitive quantities |
 | `%.6f` | 30 | shape-function values |
-| `%.1e` | 19 |  |
+| `%.1e` | 20 |  |
 | `%.4g` | 18 |  |
 | `%.0e` | 12 |  |
 | `%02d` | 8 | section numbering |
@@ -21826,7 +22321,7 @@ How many digits each kind of number is allowed -- the `%`-format census across t
 | `%.6g` | 1 |  |
 | `%.1g` | 1 |  |
 
-1738 format sites total.
+1781 format sites total.
 
 ## Call-site argument map (what each caller passes)
 
@@ -21834,217 +22329,225 @@ For the load-bearing functions, every call site and its literal arguments -- who
 
 ### `shape_f` -- 13 call sites
 
-- L3717: `(r, R, delta)`
-- L10920: `(r, R, d0)`
-- L12758: `(0.0, R, 1.0)`
-- L12759: `(0.0, R, 1.0)`
-- L12760: `(R + 40.0, R, 1.0)`
-- L12761: `(R + 40.0, R, 1.0)`
-- L12762: `(R, R, 1.0)`
-- L12763: `(R, R, 1.0)`
-- L14244: `(R, R, delta_ext)`
-- L14695: `(0.0, 45.86, _nan)`
-- L15013: `(1.0)`
-- L15013: `(1.0, None)`
-- L19324: `(r, R, delta)`
+- L3802: `(r, R, delta)`
+- L11407: `(r, R, d0)`
+- L13552: `(0.0, R, 1.0)`
+- L13553: `(0.0, R, 1.0)`
+- L13554: `(R + 40.0, R, 1.0)`
+- L13555: `(R + 40.0, R, 1.0)`
+- L13556: `(R, R, 1.0)`
+- L13557: `(R, R, 1.0)`
+- L15076: `(R, R, delta_ext)`
+- L15531: `(0.0, 45.86, _nan)`
+- L15860: `(1.0)`
+- L15860: `(1.0, None)`
+- L20283: `(r, R, delta)`
 
 ### `york_theta` -- 4 call sites
 
-- L12790: `(+R, 1.0, 1.0, R, 1.0)`
-- L12791: `(-R, 1.0, 1.0, R, 1.0)`
-- L16751: `(R, 1.0, 1.0, R, d0)`
-- L19219: `(z, abs(y), b, R, delta)`
+- L13584: `(+R, 1.0, 1.0, R, 1.0)`
+- L13585: `(-R, 1.0, 1.0, R, 1.0)`
+- L17708: `(R, 1.0, 1.0, R, d0)`
+- L20178: `(z, abs(y), b, R, delta)`
 
 ### `alcubierre_energy_j` -- 43 call sites
 
-- L2979: `(1.0, R, d0)`
-- L3007: `(1.0, R, delta_max)`
-- L6444: `(1.0, d['bubble_r_m'], 1.0)`
-- L6461: `(1.0, d['bubble_r_m'], ford_roman_wall_limit(1.0))`
-- L7601: `(1.0, CAR_BUBBLE_R, CAR_WALL_M)`
-- L10267: `(max(self.beta, 1.0), DIMS['bubble_r_m'], self.wall_m)`
-- L10927: `(1.0, R, delta)`
-- L10936: `(b, R, d0)`
-- L10958: `(1.0, R, 1.0)`
-- L10959: `(1.0, R, ford_roman_wall_limit(1.0))`
-- L10970: `(1.0, DIMS['bubble_r_m'], 1e-15)`
-- L11754: `(1.0, R, 1.0)`
-- L11820: `(1.0, R, ford_roman_wall_limit(1.0))`
-- L11891: `(1.0, DIMS['bubble_r_m'], 1.0)`
-- L12775: `(10.0, 100.0, 1e-15)`
-- L12780: `(1.0, R, 1.0)`
-- L12781: `(1.0, R, 1.0)`
-- L13422: `(1.0, 100.0, 1.0)`
-- L13423: `(2.0, 100.0, 1.0)`
-- L13428: `(1.0, 100.0, 1.0)`
-- L13429: `(1.0, 100.0, 0.1)`
-- L13435: `(1.0, 100.0, 1.0)`
-- L13604: `(1.0, CAR_BUBBLE_R, CAR_WALL_M)`
-- L13605: `(1.0, CAR_BUBBLE_R, CAR_WALL_M)`
-- L13611: `(1.0, CAR_BUBBLE_R, CAR_WALL_M)`
-- L13614: `(1.0, CAR_BUBBLE_R, CAR_WALL_M)`
-- L14300: `(1.0, 100.0, 10.0)`
-- L14301: `(1.0, 100.0, 0.01)`
-- L16313: `(1.0)`
-- L16320: `(1.0)`
-- L16700: `(1.0, R, 1.0)`
-- L16701: `(1.0, R, ford_roman_wall_limit(1.0))`
-- L16766: `(1.0, R, 12.0)`
-- L16769: `(1.0, R, 1e-15)`
-- L19143: `(1.0, DIMS['bubble_r_m'], self.core.wall_m)`
-- L19377: `(b, R, delta)`
-- L19378: `(b, R, ford_roman_wall_limit(max(1.)`
-- L20180: `(1.0, CAR_BUBBLE_R, CAR_WALL_M)`
-- L20182: `(1.0, DIMS['bubble_r_m'], self.core.wall_m)`
-- L20374: `(1.0, DIMS['bubble_r_m'], 1e-15)`
-- L20427: `(1.0, DIMS['bubble_r_m'], self.core.wall_m)`
-- L20548: `(1.0, DIMS['bubble_r_m'], 1.0)`
-- L20552: `(1.0, DIMS['bubble_r_m'], 1.0)`
+- L3058: `(1.0, R, d0)`
+- L3086: `(1.0, R, delta_max)`
+- L6591: `(1.0, d['bubble_r_m'], 1.0)`
+- L6608: `(1.0, d['bubble_r_m'], ford_roman_wall_limit(1.0))`
+- L8088: `(1.0, CAR_BUBBLE_R, CAR_WALL_M)`
+- L10754: `(max(self.beta, 1.0), DIMS['bubble_r_m'], self.wall_m)`
+- L11414: `(1.0, R, delta)`
+- L11423: `(b, R, d0)`
+- L11445: `(1.0, R, 1.0)`
+- L11446: `(1.0, R, ford_roman_wall_limit(1.0))`
+- L11457: `(1.0, DIMS['bubble_r_m'], 1e-15)`
+- L12241: `(1.0, R, 1.0)`
+- L12307: `(1.0, R, ford_roman_wall_limit(1.0))`
+- L12378: `(1.0, DIMS['bubble_r_m'], 1.0)`
+- L13569: `(10.0, 100.0, 1e-15)`
+- L13574: `(1.0, R, 1.0)`
+- L13575: `(1.0, R, 1.0)`
+- L14254: `(1.0, 100.0, 1.0)`
+- L14255: `(2.0, 100.0, 1.0)`
+- L14260: `(1.0, 100.0, 1.0)`
+- L14261: `(1.0, 100.0, 0.1)`
+- L14267: `(1.0, 100.0, 1.0)`
+- L14436: `(1.0, CAR_BUBBLE_R, CAR_WALL_M)`
+- L14437: `(1.0, CAR_BUBBLE_R, CAR_WALL_M)`
+- L14443: `(1.0, CAR_BUBBLE_R, CAR_WALL_M)`
+- L14446: `(1.0, CAR_BUBBLE_R, CAR_WALL_M)`
+- L15132: `(1.0, 100.0, 10.0)`
+- L15133: `(1.0, 100.0, 0.01)`
+- L17270: `(1.0)`
+- L17277: `(1.0)`
+- L17657: `(1.0, R, 1.0)`
+- L17658: `(1.0, R, ford_roman_wall_limit(1.0))`
+- L17723: `(1.0, R, 12.0)`
+- L17726: `(1.0, R, 1e-15)`
+- L20102: `(1.0, DIMS['bubble_r_m'], self.core.wall_m)`
+- L20336: `(b, R, delta)`
+- L20337: `(b, R, ford_roman_wall_limit(max(1.)`
+- L21139: `(1.0, CAR_BUBBLE_R, CAR_WALL_M)`
+- L21141: `(1.0, DIMS['bubble_r_m'], self.core.wall_m)`
+- L21333: `(1.0, DIMS['bubble_r_m'], 1e-15)`
+- L21386: `(1.0, DIMS['bubble_r_m'], self.core.wall_m)`
+- L21507: `(1.0, DIMS['bubble_r_m'], 1.0)`
+- L21511: `(1.0, DIMS['bubble_r_m'], 1.0)`
 
 ### `beam_power_w` -- 10 call sites
 
-- L3372: `(max(1.0, x))`
-- L3495: `(r)`
-- L10252: `(max(1.0, rng))`
-- L10414: `(max(1.0, self.x_m))`
-- L14679: `(float('nan'))`
-- L17697: `(0.01 * LY)`
-- L17698: `(0.1 * LY)`
-- L17699: `(0.2 * LY)`
-- L17700: `(0.5 * LY)`
-- L17701: `(0.62 * LY)`
+- L3452: `(max(1.0, x))`
+- L3580: `(r)`
+- L10739: `(max(1.0, rng))`
+- L10901: `(max(1.0, self.x_m))`
+- L15515: `(float('nan'))`
+- L18654: `(0.01 * LY)`
+- L18655: `(0.1 * LY)`
+- L18656: `(0.2 * LY)`
+- L18657: `(0.5 * LY)`
+- L18658: `(0.62 * LY)`
 
 ### `beam_brake_force_n` -- 7 call sites
 
-- L3502: `(0.02 * LY)`
-- L10449: `(self.remaining_m + 0.002 * L)`
-- L10561: `(0.02 * LY)`
-- L13341: `(0.02 * LY)`
-- L14680: `(float('nan'))`
-- L16923: `(0.02 * LY)`
-- L17303: `(0.02 * LY)`
+- L3587: `(0.02 * LY)`
+- L10936: `(self.remaining_m + 0.002 * L)`
+- L11048: `(0.02 * LY)`
+- L14142: `(0.02 * LY)`
+- L15516: `(float('nan'))`
+- L17880: `(0.02 * LY)`
+- L18260: `(0.02 * LY)`
 
 ### `magsail_drag_n` -- 10 call sites
 
-- L6669: `(0.5)`
-- L6670: `(0.5)`
-- L10447: `(self.beta)`
-- L13330: `(0.5)`
-- L13338: `(0.5)`
-- L13338: `(1.0)`
-- L14290: `(0.0)`
-- L14291: `(1.0)`
-- L16913: `(0.5)`
-- L17317: `(0.5)`
+- L6816: `(0.5)`
+- L6817: `(0.5)`
+- L10934: `(self.beta)`
+- L14131: `(0.5)`
+- L14139: `(0.5)`
+- L14139: `(1.0)`
+- L15122: `(0.0)`
+- L15123: `(1.0)`
+- L17870: `(0.5)`
+- L18274: `(0.5)`
 
 ### `kinetic_energy_j` -- 63 call sites
 
-- L3362: `(beta, m)`
-- L6248: `(0.5)`
-- L6250: `(0.5)`
-- L6288: `(0.5)`
-- L6570: `(0.5)`
-- L10115: `(_real(self.beta))`
-- L10423: `(min(self.beta, 0.999999))`
-- L10492: `(min(self.beta, 0.999999))`
-- L10984: `(0.5)`
-- L11783: `(0.5)`
-- L11890: `(0.5)`
-- L12807: `(0.6)`
-- L12808: `(0.6)`
-- L12810: `(1.0)`
-- L12861: `(bcap)`
-- L12862: `(0.9)`
-- L12863: `(0.6)`
-- L12868: `(0.99)`
-- L12879: `(0.9)`
-- L14260: `(0.0)`
-- L14262: `(1.0)`
-- L14264: `(1.5)`
-- L14616: `(-5.0)`
-- L14617: `(5.0)`
-- L16788: `(0.1)`
-- L16789: `(0.5)`
-- L16790: `(0.9)`
-- L16885: `(bcap)`
-- L17254: `(0.5)`
-- L17682: `(bcap)`
-- L17683: `(0.9)`
-- L17683: `(bcap)`
-- L17684: `(0.99)`
-- L17684: `(bcap)`
-- L17714: `(bcap)`
-- L17715: `(0.86)`
-- L17716: `(0.9)`
-- L17717: `(0.86)`
-- L17717: `(bcap)`
-- L17746: `(bcap)`
+- L3442: `(beta, m)`
+- L6395: `(0.5)`
+- L6397: `(0.5)`
+- L6435: `(0.5)`
+- L6717: `(0.5)`
+- L10602: `(_real(self.beta))`
+- L10910: `(min(self.beta, 0.999999))`
+- L10979: `(min(self.beta, 0.999999))`
+- L11471: `(0.5)`
+- L12270: `(0.5)`
+- L12377: `(0.5)`
+- L13601: `(0.6)`
+- L13602: `(0.6)`
+- L13604: `(1.0)`
+- L13655: `(bcap)`
+- L13656: `(0.9)`
+- L13657: `(0.6)`
+- L13662: `(0.99)`
+- L13673: `(0.9)`
+- L15092: `(0.0)`
+- L15094: `(1.0)`
+- L15096: `(1.5)`
+- L15448: `(-5.0)`
+- L15449: `(5.0)`
+- L17745: `(0.1)`
+- L17746: `(0.5)`
 - L17747: `(0.9)`
-- L17747: `(bcap)`
-- L17748: `(0.95)`
-- L17748: `(bcap)`
-- L17749: `(0.99)`
-- L17749: `(bcap)`
-- L17750: `(0.999)`
-- L17750: `(bcap)`
-- L17763: `(bcap)`
-- L17780: `(bcap)`
-- L19147: `(0.5)`
-- L20380: `(0.5)`
-- L20545: `(0.5)`
+- L17842: `(bcap)`
+- L18211: `(0.5)`
+- L18639: `(bcap)`
+- L18640: `(0.9)`
+- L18640: `(bcap)`
+- L18641: `(0.99)`
+- L18641: `(bcap)`
+- L18671: `(bcap)`
+- L18672: `(0.86)`
+- L18673: `(0.9)`
+- L18674: `(0.86)`
+- L18674: `(bcap)`
+- L18703: `(bcap)`
+- L18704: `(0.9)`
+- L18704: `(bcap)`
+- L18705: `(0.95)`
+- L18705: `(bcap)`
+- L18706: `(0.99)`
+- L18706: `(bcap)`
+- L18707: `(0.999)`
+- L18707: `(bcap)`
+- L18720: `(bcap)`
+- L18737: `(bcap)`
+- L20106: `(0.5)`
+- L21339: `(0.5)`
+- L21504: `(0.5)`
 
 ### `mouth_clock_rate` -- 20 call sites
 
-- L4882: `(phi_over_c2, beta)`
-- L5330: `(mouth_a_phi_c2, mouth_a_beta)`
-- L5331: `(mouth_b_phi_c2, mouth_b_beta)`
-- L12558: `(-6.95e-10, 0.0)`
-- L12561: `(s['phi_c2'], s['beta'])`
-- L13174: `(0.0, 0.0)`
-- L13177: `(-0.1, 0.0)`
-- L13180: `(0.0, 0.5)`
-- L13184: `(-1e-08, 0.0001)`
-- L13470: `(phi_c2_test, 0.5)`
-- L14268: `(-0.5, 0.0)`
-- L14269: `(-0.5, 0.0)`
-- L14271: `(0.0, 1.0)`
-- L14272: `(0.0, 1.0)`
-- L14274: `(-0.49, 0.0)`
-- L14275: `(-0.49, 0.0)`
-- L17590: `(-0.3, 0.99)`
-- L17592: `(-0.3, 0.99)`
-- L17595: `(-0.45, 0.999)`
-- L17597: `(-0.45, 0.999)`
+- L5027: `(phi_over_c2, beta)`
+- L5475: `(mouth_a_phi_c2, mouth_a_beta)`
+- L5476: `(mouth_b_phi_c2, mouth_b_beta)`
+- L13161: `(-6.95e-10, 0.0)`
+- L13164: `(s['phi_c2'], s['beta'])`
+- L13975: `(0.0, 0.0)`
+- L13978: `(-0.1, 0.0)`
+- L13981: `(0.0, 0.5)`
+- L13985: `(-1e-08, 0.0001)`
+- L14302: `(phi_c2_test, 0.5)`
+- L15100: `(-0.5, 0.0)`
+- L15101: `(-0.5, 0.0)`
+- L15103: `(0.0, 1.0)`
+- L15104: `(0.0, 1.0)`
+- L15106: `(-0.49, 0.0)`
+- L15107: `(-0.49, 0.0)`
+- L18547: `(-0.3, 0.99)`
+- L18549: `(-0.3, 0.99)`
+- L18552: `(-0.45, 0.999)`
+- L18554: `(-0.45, 0.999)`
 
-### `mt_tidal_g` -- 14 call sites
+### `mt_tidal_g` -- 17 call sites
 
-- L4673: `(a_m)`
-- L5169: `(b0)`
-- L5353: `(b0_m, payload_size_m)`
-- L12313: `(b0_m, payload_size_m)`
-- L13119: `(b0)`
-- L13412: `(b0, 2.0)`
-- L13413: `(b0, 2.0)`
-- L13418: `(b0_min, 2.0)`
-- L13419: `(b0_min, 2.0)`
-- L14581: `(0.0)`
-- L14641: `(12.0, -1.0)`
-- L14689: `(12.0, _nan)`
-- L14724: `(b0)`
+- L4779: `(a_m)`
+- L5314: `(b0)`
+- L5498: `(b0_m, payload_size_m)`
+- L12810: `(b0_m, payload_size_m)`
+- L13002: `(b0_m, capsule_m)`
+- L13049: `(b0_m, capsule_m)`
+- L13492: `(b0_m, payload_size_m)`
+- L13920: `(b0)`
+- L14244: `(b0, 2.0)`
+- L14245: `(b0, 2.0)`
+- L14250: `(b0_min, 2.0)`
+- L14251: `(b0_min, 2.0)`
+- L15413: `(0.0)`
+- L15477: `(12.0, -1.0)`
+- L15525: `(12.0, _nan)`
+- L15560: `(b0)`
 
-### `warp_energy_integral` -- 11 call sites
+### `warp_energy_integral` -- 16 call sites
 
-- L2816: `(R, delta)`
-- L12768: `(R, delta)`
-- L13434: `(100.0, 1.0)`
-- L14565: `(R, 0.0)`
-- L14566: `(R, 0.0)`
-- L14568: `(R, d0, 1)`
-- L14569: `(R, d0, 0)`
-- L14638: `(-5.0, d0)`
-- L14639: `(0.0, d0)`
-- L14690: `(_nan, 0.2)`
-- L14691: `(45.86, _nan)`
+- L2887: `(R, delta)`
+- L13562: `(R, delta)`
+- L14266: `(100.0, 1.0)`
+- L15397: `(R, 0.0)`
+- L15398: `(R, 0.0)`
+- L15400: `(R, d0, 1)`
+- L15401: `(R, d0, 0)`
+- L15474: `(-5.0, d0)`
+- L15475: `(0.0, d0)`
+- L15526: `(_nan, 0.2)`
+- L15527: `(45.86, _nan)`
+- L16333: `()`
+- L16334: `()`
+- L16335: `()`
+- L16337: `()`
+- L16338: `()`
 
 ## Special-forms census (every exotic construct)
 
@@ -22052,11 +22555,11 @@ The unusual syntax in the file, AST-counted -- what's exotic and what's delibera
 
 | Form | Count | Detail |
 |------|-------|--------|
-| dunder methods | 9 | `__getitem__`, `__init__` |
-| decorators | 8 | `_wrapped`@functools.wraps(fn), `mode`@property, `exotic`@property, `warp`@property, `beta`@property, `remaining_m`@property, `auto_done`@property, `size`@staticmethod |
+| dunder methods | 10 | `__getitem__`, `__init__` |
+| decorators | 10 | `_wrapped`@functools.wraps(fn), `load`@classmethod, `_cheby`@staticmethod, `mode`@property, `exotic`@property, `warp`@property, `beta`@property, `remaining_m`@property, `auto_done`@property, `size`@staticmethod |
 | `global` | 10 | `EARTH_ORBIT_RATE`, `INFO_SECTIONS`, `VISUAL_DETAIL`, `_SEG_FLOOR` |
-| `ternary` | 568 | the house style -- clamps and coercions inline |
-| `lambda` | 8 | sort keys and tiny adapters only |
+| `ternary` | 596 | the house style -- clamps and coercions inline |
+| `lambda` | 9 | sort keys and tiny adapters only |
 | `assert` | 0 | NONE -- selftest uses check(), never bare assert |
 | `yield` | 0 | NONE -- no generators; all sequences materialized |
 | `del` | 1 | one site |
@@ -22070,7 +22573,7 @@ Single inheritance in the file: `_Dims(dict)`. No metaclasses, no mixins, no ABC
 
 | Suite | Count |
 |-------|-------|
-| `--selftest` | 551/551 checks |
+| `--selftest` | 580/580 checks |
 | `_scale_audit.py` | 70/70 independent recomputations from DIMS |
 | Honesty audit | 12/12 conservation checks |
 | Info panel | 39 sections (press I in the viewer) |
@@ -22081,11 +22584,11 @@ Single inheritance in the file: `_Dims(dict)`. No metaclasses, no mixins, no ABC
 | Surface | Items | Present | Missing |
 |---------|-------|---------|---------|
 | spec keys (DIMS+PLANT+DRIVE) | 133 | 133 | none |
-| public functions | 191 | 191 | none |
-| private functions | 51 | 51 | none |
-| classes | 9 | 9 | none |
+| public functions | 201 | 201 | none |
+| private functions | 53 | 53 | none |
+| classes | 10 | 10 | none |
 | component names | 26 | 26 | none |
 | info-panel section titles | 39 | 39 | none |
-| literal self-test labels | 517 | 517 | none |
+| literal self-test labels | 546 | 546 | none |
 
 Every enumerated surface is fully present: no spec key, function, class, component, panel section, or check label is absent from this document.
