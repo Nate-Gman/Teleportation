@@ -2396,7 +2396,7 @@ Every part the viewer draws, with its live tessellation. Vertex and facet counts
 
 ## Self-test coverage map (every check label)
 
-All `check()` call sites in `selftest()`, in order; labels inside loops expand once per case (6 template sites expand the 389 calls to 417 executed checks).
+All `check()` call sites in `selftest()`, in order; labels inside loops expand once per case (the template sites expand the 513 calls to 551 executed checks).
 
 1. f -> 1 deep inside the bubble
 2. f -> 0 far outside
@@ -7305,10 +7305,12 @@ The exact text each headless report prints, captured live. These are the same by
   boost rectenna          mine        17592.9 kg   model        17592.9 kg   OK
   magsail loop            mine     12800000.0 kg   model     12800000.0 kg   OK
   consumables + crew      mine        76800.0 kg   model        76800.0 kg   OK
-  ORPHAN components: ['fuel load', 'fuel tank', 'ship comms dish']
+  fuel load               mine        30000.0 kg   model        30000.0 kg   OK
+  fuel tank               mine         3600.0 kg   model         3600.0 kg   OK
+  ship comms dish         mine         6283.2 kg   model         6283.2 kg   OK
 
 -- totals --
-  total dry mass: 1081381 t (doc: 1,081,381 t)
+  total fueled mass: 1081421 t (doc: 1,081,421 t)
 
 -- scale-factor consistency --
   SCALE_S = 1.8344 ; interior 182.24 m of 183.44 m bubble
@@ -7360,10 +7362,7 @@ The exact text each headless report prints, captured live. These are the same by
 -- component counts vs pass-7 spec --
 
 ==============================================================================
- 68/71 independent checks passed
-  FAIL orphan components in mass_budget : got ['fuel load', 'fuel tank', 'ship comms dish'] want [] ()
-  FAIL dry mass = sum of components (model) : got 1081421180.0119843 want 1081381296.826677 (rel tol 1.0e-09)
-  FAIL model KE agrees : got 9.021134251792223e+25 want 9.020801549256247e+25 (rel tol 1.0e-09)
+ 73/73 independent checks passed
 ==============================================================================
 ```
 
@@ -9579,7 +9578,7 @@ the scale at which it breaks even.
 ```
 Ship/gate self-gravity potential (GAP D8).
 
-phi = -G * mass / radius. For the gate at 555 t over 10 m:
+phi = -G * mass / radius. For the gate at 557 t over 10 m:
 phi/c^2 ~ -4.1e-35 -- negligible but honest to include.
 ```
 
@@ -15401,10 +15400,10 @@ The ordered sequence of model calls inside each integrator step, harvested from 
 
 ## The independent audit's own checks
 
-`_scale_audit.py` re-derives everything independently; these are its `check()`/`close()` call sites in source order -- loops expand them to the 70 executed checks (one per component, per envelope part, per count).
+`_scale_audit.py` re-derives everything independently; these are its `check()`/`close()` call sites in source order -- loops expand them to the 73 executed checks (one per component, per envelope part, per count).
 
-1. dry mass = sum of components (model)
-2. documented dry mass 1,081,381 t
+1. fueled mass = sum of components (model)
+2. documented fueled mass 1,081,421 t
 3. bubble_r = 100 m x SCALE_S
 4. ring_major_d = 2 x bubble_r
 5. hull_wall = 0.22 x hull_d/16 (hoop-stress t ~ r)
@@ -15454,7 +15453,7 @@ The ordered sequence of model calls inside each integrator step, harvested from 
 |------|------|------|
 | `CUsersNathanAppDataLocalTempallout.txt` | 80535 B | historical run/test artifact (stale) |
 | `CUsersNathanDesktopWarpdrive_r8b.txt` | 4125 B | historical run/test artifact (stale) |
-| `Infornmational.md` | 952776 B | this file |
+| `Infornmational.md` | 960770 B | this file |
 | `README.md` | 86667 B | theory, proofs and user guide |
 | `ReferenceCode` | -- | reference material (not part of the model) |
 | `Stargate Program` | -- | historical run/test artifact (stale) |
@@ -15469,9 +15468,9 @@ The ordered sequence of model calls inside each integrator step, harvested from 
 | `_fuzz_stress.py` | 14357 B | hostile-input stress fuzzer |
 | `_fz1.txt` | 22 B | historical run/test artifact (stale) |
 | `_fz2.txt` | 30 B | historical run/test artifact (stale) |
-| `_gen_info.py` | 188483 B | this document's generator |
+| `_gen_info.py` | 188477 B | this document's generator |
 | `_r8_probe.py` | 1532 B | historical run/test artifact (stale) |
-| `_scale_audit.py` | 14005 B | independent re-derivation audit |
+| `_scale_audit.py` | 14373 B | independent re-derivation audit |
 | `_selftest_out.txt` | 28210 B | historical run/test artifact (stale) |
 | `_spec7.txt` | 2914 B | historical run/test artifact (stale) |
 | `_st7.txt` | 28368 B | historical run/test artifact (stale) |
@@ -15482,7 +15481,8 @@ The ordered sequence of model calls inside each integrator step, harvested from 
 | `gate_idc.json` | 281 B | historical run/test artifact (stale) |
 | `gate_registry.json` | 2125 B | historical run/test artifact (stale) |
 | `howitworks.md` | 36028 B | narrative explanation of the logic |
-| `officialgoal.md` | 210685 B | historical run/test artifact (stale) |
+| `nul` | 0 B | historical run/test artifact (stale) |
+| `officialgoal.md` | 210977 B | historical run/test artifact (stale) |
 | `overview.md` | 27918 B | high-level summary + refit rationale |
 | `unified_viewer.py` | 4909 B | historical run/test artifact (stale) |
 | `warp_physics.py` | 40468 B | historical run/test artifact (stale) |
@@ -21139,12 +21139,12 @@ Live timings on this machine -- the expensive paths measured, not guessed.
 | `shape_f(R)` one evaluation | 0.0 ms |
 | `warp_energy_integral()` 4000-sample Simpson | 0.0 ms |
 | `alcubierre_energy_j(beta=1)` | 0.0 ms |
-| `mass_budget()` full 17-component ledger | 0.2 ms |
-| `build_ship_parts()` 460-mesh tessellation | 929.5 ms |
-| `build_portal_parts()` 36-mesh tessellation | 24.5 ms |
-| `barrier_analysis()` all 8 barriers | 153.3 ms |
-| `honesty_audit()` 12 conservation checks | 306.6 ms |
-| `report_voyage(0.5)` full mission integration | 312.8 ms |
+| `mass_budget()` full 17-component ledger | 0.1 ms |
+| `build_ship_parts()` 460-mesh tessellation | 592.5 ms |
+| `build_portal_parts()` 36-mesh tessellation | 16.2 ms |
+| `barrier_analysis()` all 8 barriers | 84.0 ms |
+| `honesty_audit()` 12 conservation checks | 194.0 ms |
+| `report_voyage(0.5)` full mission integration | 183.4 ms |
 
 ## Per-key physics (what each control actually does to the state)
 
@@ -22070,7 +22070,7 @@ Single inheritance in the file: `_Dims(dict)`. No metaclasses, no mixins, no ABC
 
 | Suite | Count |
 |-------|-------|
-| `--selftest` | 417/417 physics checks |
+| `--selftest` | 551/551 checks |
 | `_scale_audit.py` | 70/70 independent recomputations from DIMS |
 | Honesty audit | 12/12 conservation checks |
 | Info panel | 39 sections (press I in the viewer) |

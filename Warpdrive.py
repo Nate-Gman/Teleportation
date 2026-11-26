@@ -134,6 +134,66 @@ import warnings
 warnings.filterwarnings("ignore")
 os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
 
+# numpy is the one hard dependency. If it is absent we provision it rather
+# than dying on the import: a bare interpreter re-executes into a .venv
+# beside this file (creating and populating it first when necessary), while
+# an interpreter that is already a venv -- or a ``import Warpdrive`` module
+# context from the audit tools -- gets numpy pip-installed directly.
+def _ensure_numpy():
+    try:
+        import numpy                                          # noqa: F401
+        return
+    except ModuleNotFoundError:
+        pass
+    import shutil
+    import subprocess
+    here = os.path.dirname(os.path.abspath(__file__))
+    vdir = os.path.join(here, ".venv")
+    vpy = os.path.join(vdir, "Scripts" if os.name == "nt" else "bin",
+                       "python.exe" if os.name == "nt" else "python")
+    in_venv = sys.prefix != sys.base_prefix
+    if (__name__ == "__main__" and not in_venv
+            and not os.environ.get("_WD_REEXEC")):
+        if not os.path.exists(vpy):
+            print("numpy missing -- creating .venv beside Warpdrive.py")
+            try:
+                subprocess.check_call([sys.executable, "-m", "venv", vdir])
+            except (subprocess.CalledProcessError, OSError):
+                uv = shutil.which("uv")
+                if uv is None:
+                    raise
+                subprocess.check_call([uv, "venv", vdir])
+        if subprocess.call([vpy, "-c", "import numpy"],
+                           stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL):
+            print("installing numpy into .venv (+pygame-ce for the viewer)")
+            try:
+                subprocess.check_call([vpy, "-m", "pip", "install", "numpy"])
+            except (subprocess.CalledProcessError, OSError):
+                uv = shutil.which("uv")
+                if uv is None:
+                    raise
+                subprocess.check_call([uv, "pip", "install",
+                                       "--python", vpy, "numpy"])
+            subprocess.call([vpy, "-m", "pip", "install", "pygame-ce"],
+                            stdout=subprocess.DEVNULL,
+                            stderr=subprocess.DEVNULL)
+        sys.exit(subprocess.call([vpy, os.path.abspath(__file__)]
+                                 + sys.argv[1:],
+                                 env=dict(os.environ, _WD_REEXEC="1")))
+    for extra in ([], ["--break-system-packages"]):
+        try:
+            subprocess.check_call([sys.executable, "-m", "pip", "install"]
+                                  + extra + ["numpy"])
+            return
+        except (subprocess.CalledProcessError, OSError):
+            continue
+    raise ModuleNotFoundError(
+        "numpy is required and auto-install failed; "
+        "run: python -m pip install numpy")
+
+
+_ensure_numpy()
 import numpy as np
 
 # Shared physics module (GAP K1): identical math, imported not duplicated.
